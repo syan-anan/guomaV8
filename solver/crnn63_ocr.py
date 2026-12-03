@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Case-sensitive CRNN63 inference used as a gray release for OCR types."""
 import json
+import os
 import pathlib
 import re
 
@@ -10,7 +11,7 @@ import numpy as np
 
 HEIGHT, WIDTH = 48, 160
 MODEL_PATH = pathlib.Path(__file__).resolve().parent.parent / "cnn" / "crnn63_ocr.onnx"
-META_PATH = MODEL_PATH.with_suffix(".json")
+META_PATH = pathlib.Path(os.environ.get("CRNN63_META") or MODEL_PATH.with_suffix(".json")).resolve()
 
 _metadata = {"chars": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "blank": 62}
 _session = None
@@ -435,14 +436,18 @@ def _apply_luminance_policy(gray, policy):
     return image
 
 
-def _preprocess(raw, policy=None):
+def _preprocess(raw, policy=None, letterbox=False):
     image = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_GRAYSCALE)
     if image is None:
         from PIL import Image
         import io
         image = np.asarray(Image.open(io.BytesIO(raw)).convert("L"), dtype=np.uint8)
     image = _apply_luminance_policy(image, policy)
-    image = cv2.resize(image, (WIDTH, HEIGHT), interpolation=cv2.INTER_AREA)
+    if letterbox:
+        # 保比例缩放 + 右侧补背景色；路线里没开 letterbox_preprocess 的题型完全不受影响
+        image = _letterbox(image, HEIGHT, WIDTH)
+    else:
+        image = cv2.resize(image, (WIDTH, HEIGHT), interpolation=cv2.INTER_AREA)
     return (image.astype(np.float32) / 255.0)[None, None, :, :]
 
 
@@ -1155,6 +1160,133 @@ def char_fix(text, image_source, type_code=None):
             return text, 0
         return "".join(out), changed
     return text, 0
+_length_arbiter_sessions = {}
+
+
+def _length_arbiter_session(path):
+    session = _length_arbiter_sessions.get(str(path))
+    if session is None:
+        import onnxruntime as _ort
+        session = _ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+        _length_arbiter_sessions[str(path)] = session
+    return session
+
+
+def length_arbitrate(text, image_source, type_code=None):
+    """Length arbitration. Only replaces the text when the current length disagrees with
+    the length model and the alternate digit reader matches the predicted length."""
+    if not text:
+        return text, 0
+    _ensure_metadata()
+    branches = _metadata.get("length_arbiters") or []
+    if not branches:
+        return text, 0
+    try:
+        raw = _read_bytes(image_source)
+        gray = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_GRAYSCALE)
+        if gray is None:
+            return text, 0
+        height, width = gray.shape[:2]
+    except Exception:
+        return text, 0
+    key = str(int(type_code)) if type_code is not None else None
+    base_dir = pathlib.Path(MODEL_PATH).resolve().parent
+    for branch in branches:
+        when = branch.get("when") or {}
+        if when.get("width") is not None and int(when["width"]) != int(width):
+            continue
+        if when.get("height") is not None and int(when["height"]) != int(height):
+            continue
+        types = branch.get("types")
+        if types and key not in [str(t) for t in types]:
+            continue
+        try:
+            chars = branch.get("chars") or _metadata["chars"]
+            blank = int(branch.get("blank", _metadata.get("blank", len(chars))))
+            digit_session = _length_arbiter_session(base_dir / branch["digit_model"])
+            length_session = _length_arbiter_session(base_dir / branch["length_model"])
+            resized = cv2.resize(gray, (WIDTH, HEIGHT), interpolation=cv2.INTER_AREA)
+            tensor = (resized.astype(np.float32) / 255.0)[None, None, :, :]
+            raw_length = length_session.run(None, {"input": tensor})[0][0]
+            predicted = int(np.argmax(raw_length)) + int(branch.get("length_base", 3))
+            if len(text) == predicted:
+                continue
+            if predicted <= len(text) and not branch.get("allow_shorter"):
+                continue
+            tokens = np.argmax(digit_session.run(None, {"input": tensor})[0][0], axis=-1)
+            alternate = []; previous = None
+            for token in tokens:
+                token = int(token)
+                if token != blank and token != previous:
+                    alternate.append(chars[token])
+                previous = token
+            candidate = "".join(alternate)
+            if candidate and len(candidate) == predicted:
+                return candidate, 1
+        except Exception:
+            continue
+    return text, 0
+
+
+def solo_arbitrate(text, image_source, type_code=None):
+    """Geometry-gated solo reader. Replaces the text only when the alternate reader's
+    length matches the length model and its mean character confidence clears the gate."""
+    if not text:
+        return text, 0
+    _ensure_metadata()
+    branches = _metadata.get("solo_arbiters") or []
+    if not branches:
+        return text, 0
+    try:
+        raw = _read_bytes(image_source)
+        gray = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_GRAYSCALE)
+        if gray is None:
+            return text, 0
+        height, width = gray.shape[:2]
+    except Exception:
+        return text, 0
+    key = str(int(type_code)) if type_code is not None else None
+    base_dir = pathlib.Path(MODEL_PATH).resolve().parent
+    for branch in branches:
+        when = branch.get("when") or {}
+        if when.get("width") is not None and int(when["width"]) != int(width):
+            continue
+        if when.get("height") is not None and int(when["height"]) != int(height):
+            continue
+        types = branch.get("types")
+        if types and key not in [str(t) for t in types]:
+            continue
+        try:
+            chars = branch.get("chars") or _metadata["chars"]
+            blank = int(branch.get("blank", _metadata.get("blank", len(chars))))
+            reader = _length_arbiter_session(base_dir / branch["model"])
+            length_session = _length_arbiter_session(base_dir / branch["length_model"])
+            resized = cv2.resize(gray, (WIDTH, HEIGHT), interpolation=cv2.INTER_AREA)
+            tensor = (resized.astype(np.float32) / 255.0)[None, None, :, :]
+            predicted = int(np.argmax(length_session.run(None, {"input": tensor})[0][0])) + int(branch.get("length_base", 3))
+            logits = reader.run(None, {"input": tensor})[0][0]
+            shifted = np.exp(logits - logits.max(axis=-1, keepdims=True), dtype=np.float64)
+            probabilities = shifted / shifted.sum(axis=-1, keepdims=True)
+            tokens = probabilities.argmax(axis=-1)
+            out = []; scores = []; previous = None
+            for step, token in enumerate(tokens):
+                token = int(token)
+                if token != blank and token != previous:
+                    out.append(chars[token]); scores.append(float(probabilities[step][token]))
+                previous = token
+            candidate = "".join(out)
+            if not candidate or len(candidate) != predicted:
+                continue
+            confidence = sum(scores) / len(scores) if scores else 0.0
+            if confidence < float(branch.get("min_confidence", 0.95)):
+                continue
+            if candidate != text:
+                return candidate, 1
+        except Exception:
+            continue
+    return text, 0
+
+
 _casehead_sessions = {}
 CASEHEAD_SKIP = {}
 
@@ -1372,7 +1504,8 @@ def case_pattern_fix(text, image_source, type_code=None):
         return text, 0
     _ensure_metadata()
     heads = _metadata.get("case_pattern_heads") or []
-    if not heads:
+    chain = _metadata.get("case_pattern_chain") or []
+    if not heads and not chain:
         return text, 0
     try:
         raw = _read_bytes(image_source)
@@ -1386,107 +1519,126 @@ def case_pattern_fix(text, image_source, type_code=None):
         return text, 0
     key = str(int(type_code)) if type_code is not None else None
     base_dir = pathlib.Path(MODEL_PATH).resolve().parent
+    key = str(int(type_code)) if type_code is not None else None
+    base_dir = pathlib.Path(MODEL_PATH).resolve().parent
+    flips = 0
     for head in heads:
-        when = head.get("when") or {}
-        if when.get("width") is not None and int(when["width"]) != int(width):
-            continue
-        if when.get("height") is not None and int(when["height"]) != int(height):
-            continue
-        lum_lt = when.get("luminance_lt")
-        lum_gt = when.get("luminance_gt")
-        if lum_lt is not None or lum_gt is not None:
-            mean_lum = float(gray.mean())
-            if lum_lt is not None and not (mean_lum < float(lum_lt)):
-                continue
-            if lum_gt is not None and not (mean_lum > float(lum_gt)):
-                continue
-        types = head.get("types")
-        if types and key not in [str(t) for t in types]:
-            continue
-        aim_h = int(head.get("height") or HEIGHT)
-        aim_w = int(head.get("width") or WIDTH)
-        gate = head.get("gate")
-        fused = {}
-        collected = []
-        usable = True
-        for member in _casehead_members(head):
-            mpath = pathlib.Path(member.get("model", ""))
-            if not mpath.is_absolute():
-                mpath = base_dir / mpath
-            if not mpath.exists():
-                _casehead_report("missing_model", model=mpath.name)
-                usable = False
-                break
-            sess = _casehead_session(mpath)
-            mh = int(member.get("height") or aim_h)
-            mw = int(member.get("width") or aim_w)
-            align = member.get("align") or "ctc_ul"
-            if align == "viterbi_forced":
-                positions = _casehead_reader_positions(sess, gray, mh, mw, text)
-            else:
-                chars = member.get("chars") or head.get("chars") or "UL"
-                blank = int(member.get("blank", head.get("blank", len(chars))))
-                positions = _casehead_ctc_positions(sess, gray, aim_h, aim_w, chars, blank, text,
-                                                   force_align=bool(member.get("force_align", head.get("force_align"))))
-            if positions is None:
-                if gate == "sample_conf":
-                    continue
-                usable = False
-                break
-            if gate == "sample_conf":
-                confs = [max(v[0], v[1]) / max(1e-9, v[0] + v[1]) for v in positions.values()]
-                collected.append((sum(confs) / max(1, len(confs)), positions, member))
-                continue
-            weight = float(member.get("weight", 1.0))
-            only_below = member.get("only_below")
-            for position, (pu, pl) in positions.items():
-                slot = fused.setdefault(position, [0.0, 0.0])
-                if only_below is not None:
-                    tot0 = slot[0] + slot[1]
-                    if tot0 > 0 and max(slot) / tot0 >= float(only_below):
-                        continue
-                slot[0] += weight * pu
-                slot[1] += weight * pl
-        picked = None
-        if gate == "sample_conf":
-            if collected:
-                collected.sort(key=lambda item: -item[0])
-                picked = collected[0][2]
-                fused = {k: [v[0], v[1]] for k, v in collected[0][1].items()}
-                _casehead_report("gate_pick", conf=round(collected[0][0], 4),
-                                 n=len(collected))
-            else:
-                usable = False
-        if not usable:
-            continue
-        src = picked if picked else head
-        tau = float(src.get("min_position_confidence", head.get("min_position_confidence", 0.9)))
-        tau_up = float(src.get("min_confidence_up", head.get("min_confidence_up", tau)))
-        tau_lo = float(src.get("min_confidence_lo", head.get("min_confidence_lo", tau)))
-        out = list(text)
-        changed = 0
-        for position, (pu, pl) in fused.items():
-            if not (0 <= position < len(text)):
-                continue
-            current = text[position]
-            if not current.isalpha():
-                continue
-            total = pu + pl
-            if total <= 0:
-                continue
-            confidence = pu / total
-            want_upper = confidence >= 0.5
-            need = tau_up if want_upper else tau_lo
-            if max(confidence, 1.0 - confidence) >= need and (current.isupper() != want_upper):
-                out[position] = current.upper() if want_upper else current.lower()
-                changed += 1
-        if changed == 0:
-            _casehead_report("no_change")
-            continue
-        candidate = "".join(out)
-        if candidate.casefold() != text.casefold():
-            _casehead_report("casefold_drift")
+        cand, changed = _case_head_apply(text, gray, head, key, base_dir)
+        if changed:
+            text = cand
+            flips += changed
+            break
+    for step in chain:
+        cand, changed = _case_head_apply(text, gray, step, key, base_dir)
+        if changed:
+            text = cand
+            flips += changed
+    return text, flips
+
+
+def _case_head_apply(text, gray, head, key, base_dir):
+    """Apply one case head to text; returns (new_text, changed)."""
+    width = gray.shape[1]
+    height = gray.shape[0]
+    when = head.get("when") or {}
+    if when.get("width") is not None and int(when["width"]) != int(width):
+        return text, 0
+    if when.get("height") is not None and int(when["height"]) != int(height):
+        return text, 0
+    lum_lt = when.get("luminance_lt")
+    lum_gt = when.get("luminance_gt")
+    if lum_lt is not None or lum_gt is not None:
+        mean_lum = float(gray.mean())
+        if lum_lt is not None and not (mean_lum < float(lum_lt)):
             return text, 0
-        _casehead_report("fired", changed=changed)
-        return candidate, changed
-    return text, 0
+        if lum_gt is not None and not (mean_lum > float(lum_gt)):
+            return text, 0
+    types = head.get("types")
+    if types and key not in [str(t) for t in types]:
+        return text, 0
+    aim_h = int(head.get("height") or HEIGHT)
+    aim_w = int(head.get("width") or WIDTH)
+    gate = head.get("gate")
+    fused = {}
+    collected = []
+    usable = True
+    for member in _casehead_members(head):
+        mpath = pathlib.Path(member.get("model", ""))
+        if not mpath.is_absolute():
+            mpath = base_dir / mpath
+        if not mpath.exists():
+            _casehead_report("missing_model", model=mpath.name)
+            usable = False
+            break
+        sess = _casehead_session(mpath)
+        mh = int(member.get("height") or aim_h)
+        mw = int(member.get("width") or aim_w)
+        align = member.get("align") or "ctc_ul"
+        if align == "viterbi_forced":
+            positions = _casehead_reader_positions(sess, gray, mh, mw, text)
+        else:
+            chars = member.get("chars") or head.get("chars") or "UL"
+            blank = int(member.get("blank", head.get("blank", len(chars))))
+            positions = _casehead_ctc_positions(sess, gray, aim_h, aim_w, chars, blank, text,
+                                               force_align=bool(member.get("force_align", head.get("force_align"))))
+        if positions is None:
+            if gate == "sample_conf":
+                continue
+            usable = False
+            break
+        if gate == "sample_conf":
+            confs = [max(v[0], v[1]) / max(1e-9, v[0] + v[1]) for v in positions.values()]
+            collected.append((sum(confs) / max(1, len(confs)), positions, member))
+            continue
+        weight = float(member.get("weight", 1.0))
+        only_below = member.get("only_below")
+        for position, (pu, pl) in positions.items():
+            slot = fused.setdefault(position, [0.0, 0.0])
+            if only_below is not None:
+                tot0 = slot[0] + slot[1]
+                if tot0 > 0 and max(slot) / tot0 >= float(only_below):
+                    continue
+            slot[0] += weight * pu
+            slot[1] += weight * pl
+    picked = None
+    if gate == "sample_conf":
+        if collected:
+            collected.sort(key=lambda item: -item[0])
+            picked = collected[0][2]
+            fused = {k: [v[0], v[1]] for k, v in collected[0][1].items()}
+            _casehead_report("gate_pick", conf=round(collected[0][0], 4),
+                             n=len(collected))
+        else:
+            usable = False
+    if not usable:
+        return text, 0
+    src = picked if picked else head
+    tau = float(src.get("min_position_confidence", head.get("min_position_confidence", 0.9)))
+    tau_up = float(src.get("min_confidence_up", head.get("min_confidence_up", tau)))
+    tau_lo = float(src.get("min_confidence_lo", head.get("min_confidence_lo", tau)))
+    out = list(text)
+    changed = 0
+    for position, (pu, pl) in fused.items():
+        if not (0 <= position < len(text)):
+            return text, 0
+        current = text[position]
+        if not current.isalpha():
+            return text, 0
+        total = pu + pl
+        if total <= 0:
+            return text, 0
+        confidence = pu / total
+        want_upper = confidence >= 0.5
+        need = tau_up if want_upper else tau_lo
+        if max(confidence, 1.0 - confidence) >= need and (current.isupper() != want_upper):
+            out[position] = current.upper() if want_upper else current.lower()
+            changed += 1
+    if changed == 0:
+        _casehead_report("no_change")
+        return text, 0
+    candidate = "".join(out)
+    if candidate.casefold() != text.casefold():
+        _casehead_report("casefold_drift")
+        return text, 0
+    _casehead_report("fired", changed=changed)
+    return candidate, changed

@@ -51,7 +51,7 @@ class CalendarPickerSolver:
             
         # Fallback: adaptive threshold on gray image
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        _, th = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 11, 2)
+        th = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 11, 2)
         cnts_f, _ = cv2.findContours(th, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
         boxes_f = [cv2.boundingRect(c) for c in cnts_f if 100 < cv2.contourArea(c) < 10000]
         

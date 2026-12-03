@@ -67,7 +67,11 @@ def _ensure_color_mode(img, mode):
     if img.ndim == 2:
         return cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
     if img.shape[2] == 4:
-        return cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
+        # 透明底 PNG（CMS 算术验证码常见）直接丢 alpha 会变成黑底，
+        # 整张图被当成一块前景。按白底合成，才是人眼看到的样子。
+        alpha = (img[:, :, 3:4].astype(np.float32) / 255.0)
+        rgb = img[:, :, :3].astype(np.float32)
+        return (rgb * alpha + 255.0 * (1.0 - alpha)).astype(np.uint8)
     if img.shape[2] == 3:
         return img
     raise ValueError(f"未知通道数: {img.shape}")

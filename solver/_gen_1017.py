@@ -104,7 +104,7 @@ def solve_combo_1017_v8(img_src):
     return _instance.solve(img_src)
 '''
 import io, os
-os.makedirs(r"H:\qinglong\syandaV8\solver\engines", exist_ok=True)
-with io.open(r"H:\qinglong\syandaV8\solver\engines\_1017_image_text_combo.py", "w", encoding="utf-8") as f:
+os.makedirs(r"H:\qinglong\ddddocr\solver\engines", exist_ok=True)
+with io.open(r"H:\qinglong\ddddocr\solver\engines\_1017_image_text_combo.py", "w", encoding="utf-8") as f:
     f.write(code)
-print("1017 written:", os.path.getsize(r"H:\qinglong\syandaV8\solver\engines\_1017_image_text_combo.py"))
+print("1017 written:", os.path.getsize(r"H:\qinglong\ddddocr\solver\engines\_1017_image_text_combo.py"))

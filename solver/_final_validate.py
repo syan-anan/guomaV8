@@ -1,7 +1,7 @@
 import sys, os, cv2, numpy as np, base64, io
 from PIL import Image
-sys.path.insert(0, 'H:/qinglong/syandaV8')
-sys.path.insert(0, 'H:/qinglong/syandaV8/solver')
+sys.path.insert(0, 'H:/qinglong/syandmV8')
+sys.path.insert(0, 'H:/qinglong/syandmV8/solver')
 from master_controller import MasterController
 
 mc = MasterController()

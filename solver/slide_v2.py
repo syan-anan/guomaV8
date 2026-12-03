@@ -29,6 +29,8 @@ def _detect_gap_fused_raw(bg_src, gap_src=None):
         return {"distance": round(best[0]), "y": best[1], "method": "canny", "confidence": 0.65}
     
     gap_rgba = _load(gap_src, "unchanged")
+    if gap_rgba is not None and gap_rgba.ndim == 2:
+        gap_rgba = cv2.cvtColor(gap_rgba, cv2.COLOR_GRAY2BGR)
     bg_gray_match = bg_gray.copy()
     results = []
     

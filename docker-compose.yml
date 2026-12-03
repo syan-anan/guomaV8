@@ -1,19 +1,27 @@
-version: "3.8"
-
 services:
-  captcha-solver:
-    build: .
-    image: captcha-solver:latest
+  captcha:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: captcha-solver:d6-rel-f2c63d232cd39afe
     container_name: captcha-solver
     restart: unless-stopped
     ports:
       - "15666:15666"
-    env_file:
-      - .env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "15666"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+      CACHE_LIMIT: "${CACHE_LIMIT:-1000}"
+      INFER_TIMEOUT: "${INFER_TIMEOUT:-30000}"
+      RATE_LIMIT_PER_MINUTE: "${RATE_LIMIT_PER_MINUTE:-120}"
+    mem_limit: 2g
+    cpus: "2.0"
     volumes:
       - ./logs:/app/logs
-      - ./__cache:/app/__cache
-    deploy:
-      resources:
-        limits:
-          memory: 2G
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:15666/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3

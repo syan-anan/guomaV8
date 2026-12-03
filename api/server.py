@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from collections import defaultdict, deque
 from typing import Optional, List
 from fastapi import FastAPI, Form, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import uvicorn
 from solver.registry import REGISTRY, solve
@@ -127,7 +128,7 @@ class SolveResponse(BaseModel):
 
 def _build_params(type_code, req):
     params = {}
-    if type_code in (1001, 1002, 1003, 1009, 1014, 1024, 1025, 1026):
+    if type_code in (1001, 1002, 1003, 1009, 1014, 1024, 1025, 1026, 1027) and not (type_code == 1014 and (req.extra or {}).get("ques")):
         params["img"] = req.image
     elif type_code in (1004, 1010, 1011, 1012, 1020):
         params["bg"] = req.image
@@ -148,6 +149,9 @@ def _build_params(type_code, req):
     elif type_code in (1018, 1019):
         params["img"] = req.image
         params["pos"] = (req.extra or {}).get("positions")
+    elif type_code == 1014:
+        params["img"] = req.image
+        params["ques"] = (req.extra or {}).get("ques")
     elif type_code in (1016, 1021):
         params["img"] = req.image
         params["count"] = (req.extra or {}).get("count", 3)
@@ -194,11 +198,20 @@ async def metrics():
                  "error_requests": _stats["err"], "by_type": by_type,
                  "cache": {"size": len(_cache), "hit": _cache_hit, "miss": _cache_miss}})
 
+
+@app.get("/ready")
+async def ready():
+    """就绪探针：核心模型缺失/空文件 -> 503，避免假在线。"""
+    from solver.modelcheck import verify_models
+    ok, detail = verify_models()
+    return JSONResponse(status_code=200 if ok else 503,
+                        content={"ready": ok, "version": APP_VERSION, "problems": detail})
+
 @app.post("/solve", response_model=SolveResponse)
 async def solve_captcha(req: SolveRequest, request: Request):
      client_ip = request.headers.get("X-Forwarded-For", request.client.host if request.client else "unknown")
      if not _rate_limit(client_ip):
-         return error(ErrorCode.RATE_LIMIT, "请求过于频繁，请稍后再试")
+         return error(ErrorCode.RATE_LIMIT, "请求过于频繁，请稍后再试", req.type)
      return _cached_solve(req)
 
 @app.post("/solve/retry", response_model=SolveResponse)
