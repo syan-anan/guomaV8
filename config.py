@@ -26,7 +26,22 @@ os.environ.setdefault("ONNXRUNTIME_CACHE", str(CACHE / "onnx"))
 
 HOST = os.getenv("HOST", "0.0.0.0")
 PORT = int(os.getenv("PORT", "15666"))
-APP_VERSION = os.getenv("APP_VERSION", "D3")
+
+
+def _resolve_version():
+    """env override > VERSION file > built-in fallback."""
+    env_version = os.getenv("APP_VERSION")
+    if env_version:
+        return env_version
+    version_file = ROOT / "VERSION"
+    if version_file.exists():
+        file_version = version_file.read_text(encoding="utf-8", errors="ignore").strip()
+        if file_version:
+            return file_version
+    return "D7"
+
+
+APP_VERSION = _resolve_version()
 OCR_RETRY = int(os.getenv("OCR_RETRY", "3"))
 SLIDE_SCALES = [1.0, 0.9, 0.8]
 ADMIN_KEY = os.getenv("ADMIN_KEY", "changeme")

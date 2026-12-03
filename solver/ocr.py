@@ -7,7 +7,9 @@ from collections import Counter
 from solver.utils import b64_to_bytes as _b64
 from solver.cnn import cnn_ocr, merge_engines
 from solver.crnn_ocr import crnn_ocr
-CNN_ENABLED = False  # 弱 CNN 暂禁，训练好单字符模型后再开
+from solver import crnn63_ocr as crnn63_ocr_module
+from solver.crnn63_ocr import crnn63_ocr
+CNN_ENABLED = True
 
 _models = {}
 def _get_model(name):
@@ -17,9 +19,6 @@ def _get_model(name):
         else:
             _models[name] = ddddocr.DdddOcr(beta=True, show_ad=False)
     return _models[name]
-
-
-
 
 def preload_ocr_models():
     """预热 OCR 模型，避免首次请求冷启动。"""
@@ -89,6 +88,21 @@ def _classify_prob(img_bytes, model_name):
 def _clean_seq(s):
     return re.sub(r"[^A-Za-z0-9]", "", s).upper()
 
+
+def _clean_case_sensitive(s, type_code):
+    """Case-preserving cleaner used for dark-background captchas, whose answers are
+    case-sensitive. The legacy pipeline uppercased everything, which makes any answer
+    containing lowercase letters impossible to match.
+
+    The digit/letter confusion maps are the same domain priors the legacy _post_fix
+    applied (a 1003 answer is always letters, a 1002 answer always digits), but they no
+    longer destroy the case of the characters that were already correct."""
+    if type_code == 1002:
+        return re.sub(r"[^0-9]", "", s.translate(_DIGIT_LETTER_MAP))
+    if type_code == 1003:
+        return re.sub(r"[^A-Za-z]", "", s.translate(_LETTER_DIGIT_MAP))
+    return re.sub(r"[^A-Za-z0-9]", "", s)
+
 def _char_vote(results, min_len=2):
     valid = []
     for r in results:
@@ -112,6 +126,7 @@ def _char_vote(results, min_len=2):
 
 _LETTER_DIGIT_MAP = str.maketrans({"0":"O","1":"I","2":"Z","5":"S","8":"B"})
 _DIGIT_LETTER_MAP = str.maketrans({"O":"0","I":"1","S":"5","Z":"2","B":"8","L":"1","l":"1","o":"0"})
+ARITHMETIC_RE = re.compile(r"^\s*(\d+)\s*([+\-x×*/÷])\s*(\d+)\s*(?:=|＝).*$", re.IGNORECASE)
 
 def _post_fix(text, type_code):
     if not text or text == "NONE": return text
@@ -133,6 +148,17 @@ def _decode_src(img_src):
         b = img_src.read()
     return _bytes_to_cv(b)
 
+def _src_bytes(img_src):
+    """原始编码字节，未经 cv2 解码-重编码循环。"""
+    if isinstance(img_src, str):
+        if len(img_src) > 200 or "," in img_src:
+            return _b64(img_src)
+        with open(img_src, "rb") as f:
+            return f.read()
+    if isinstance(img_src, bytes):
+        return img_src
+    return img_src.read()
+
 def fuse_crnn(dd, dc, ct, cc):
     """融合规则：R_len_conf（最优规则 63.9%）"""
     dd = (dd or "").strip().upper()
@@ -151,6 +177,28 @@ def fuse_crnn(dd, dc, ct, cc):
     if Ld > Lc and dc >= 0.5:
         return dd, dc, "dd"
     return dd, dc, "dd"
+
+
+def _arithmetic_answer(text):
+    """Evaluate simple OCR-visible arithmetic like 9x4=? or 12+3=?."""
+    match = ARITHMETIC_RE.match(str(text or "").replace("−", "-").replace("＝", "="))
+    if not match:
+        return None
+    left, operator, right = int(match.group(1)), match.group(2).lower(), int(match.group(3))
+    try:
+        if operator == "+":
+            value = left + right
+        elif operator == "-":
+            value = left - right
+        elif operator in ("x", "×", "*"):
+            value = left * right
+        elif operator in ("/", "÷"):
+            value = left // right if right and left % right == 0 else left / right
+        else:
+            return None
+    except Exception:
+        return None
+    return str(int(value)) if float(value).is_integer() else str(value)
 
 def _full_vote(img, type_code, extra_results=None):
     """现有全量逻辑：7 变体 x 2 模型投票。extra_results 可追加额外识别串。"""
@@ -172,7 +220,7 @@ def _full_vote(img, type_code, extra_results=None):
     return {"code": 0, "text": clean, "raw": best, "confidence": conf, "votes": votes, "agreement": votes}
 
 def _finalize(result, t0, img_bytes):
-    if result.get("text"):
+    if result.get("text") and result.get("engine") != "crnn63":
         _ct, _cc = crnn_ocr(img_bytes)
         if _ct:
             _mt, _mc, _srcn = fuse_crnn(result.get("text"), result.get("confidence", 0.0), _ct, _cc)
@@ -183,6 +231,165 @@ def _finalize(result, t0, img_bytes):
     result["cost_ms"] = round((time.perf_counter()-t0)*1000, 1)
     return result
 
+def _use_crnn63(result, img_bytes, type_code):
+    """给已识别结果叠加 case-sensitive CRNN63。
+
+    该模型在 1001-1003 灰度样本上明显更强；置信度高时直接采用，
+    中等置信度仅在主链路较弱时接管，避免低分结果破坏高确定性样本。
+    """
+    if result.get("code") != 0:
+        return result
+    try:
+        raw, conf = crnn63_ocr(img_bytes, type_code)
+        clean = _post_fix(_clean_seq(raw), type_code)
+        if not raw or not clean:
+            return result
+        cur_conf = float(result.get("confidence") or 0.0)
+        routed = crnn63_ocr_module._metadata.get("type_models", {}).get(str(type_code), {})
+        prefer_full = bool(routed.get("ocr_prefer_full"))
+        # Dark-background captchas: the ddddocr engines are effectively blind here, so once a
+        # route declares a dark specialist path the CRNN63 answer must win unconditionally.
+        dark_input = False
+        if (routed.get("dark_ensemble") or []) and routed.get("dark_threshold") is not None:
+            try:
+                dark_tensor = crnn63_ocr_module._preprocess(img_bytes)
+                dark_input = float(np.asarray(dark_tensor).mean()) * 255.0 < float(routed["dark_threshold"])
+            except Exception:
+                dark_input = False
+        switch_max_length = routed.get("switch_max_length")
+        forced_fallback = switch_max_length is not None and len(clean) <= int(switch_max_length)
+        # Route-scoped arithmetic guard (type_models.<type>.arithmetic_guard).
+        # A CRNN retrained on digit-only corpora can become over-confident on
+        # arithmetic captchas that were routed to the same type, which would
+        # suppress the ddddocr arithmetic rescue below.  When the route opts in,
+        # read the raw image with the beta engine first and prefer a valid
+        # arithmetic answer; a plain digit captcha yields no operator, so the
+        # guard is a no-op there.
+        if routed.get("arithmetic_guard") and int(type_code) == 1002:
+            try:
+                guard_text = _classify(img_bytes, "beta")
+                guard_answer = _arithmetic_answer(guard_text)
+            except Exception:
+                guard_text, guard_answer = "", None
+            if guard_answer is not None:
+                result["raw"] = guard_text
+                result["text"] = guard_answer
+                result["confidence"] = round(float(conf), 4)
+                result["engine"] = "crnn63+arithmetic_guard"
+                return result
+        take = conf >= 0.90 or (conf >= 0.70 and cur_conf < 0.70)
+        if dark_input:
+            take = True
+        if prefer_full:
+            take = True
+        if forced_fallback:
+            take = False
+        if not take and len(clean) == len(str(result.get("text") or "")) and conf > cur_conf + 0.05:
+            take = True
+        if take:
+            result["raw"] = raw
+            if dark_input:
+                case_sensitive = _clean_case_sensitive(raw, type_code)
+                result["text"] = case_sensitive or clean
+            else:
+                result["text"] = clean
+            result["confidence"] = round(float(conf), 4)
+            result["engine"] = "crnn63"
+            if type_code == 1002:
+                arithmetic = _arithmetic_answer(raw)
+                if arithmetic is not None:
+                    result["text"] = arithmetic
+                    result["engine"] = "crnn63+arithmetic"
+            if type_code == 1001 and conf < 0.65 and not dark_input:
+                rescued = crnn63_ocr_module._fallback_text(img_bytes, type_code)
+                if len(rescued) >= 2:
+                    result["text"] = rescued
+                    result["raw"] = rescued
+                    result["engine"] = "crnn63+ddddocr"
+        else:
+            result["engine"] = "dd"
+            if type_code == 1002:
+                evidence = f"{result.get('raw','')}{result.get('text','')}"
+                if any(not char.isdigit() for char in evidence):
+                    beta_text = _get_model("beta").classification(img_bytes)
+                    arithmetic = _arithmetic_answer(beta_text)
+                    if arithmetic is not None:
+                        result["text"] = arithmetic
+                        result["raw"] = beta_text
+                        result["engine"] = "ddddocr+arithmetic"
+    except Exception:
+        pass
+    return result
+
+def _apply_case_arbiter(result, original_bytes, type_code):
+    """Casefold arbiter. No-op when the route has no case_arbiters."""
+    try:
+        return crnn63_ocr_module._case_arbitrate(original_bytes, result, type_code)
+    except Exception:
+        return result
+
+
+def _apply_case_pattern_heads(result, original_bytes, type_code):
+    """Case-pattern heads/chain. No-op when the route has neither."""
+    try:
+        text = result.get("text") or ""
+        if not text:
+            return result
+        fixed, changed = crnn63_ocr_module.case_pattern_fix(text, original_bytes, type_code)
+        if changed and fixed:
+            result["case_pattern_fix"] = changed
+            result["text"] = fixed
+            result["raw"] = fixed
+            result["engine"] = (str(result.get("engine") or "") + "+casepat").lstrip("+")
+    except Exception:
+        pass
+    return result
+
+
+def _apply_length_arbiter(result, original_bytes, type_code):
+    """Length arbitration. No-op when the route has no length_arbiters."""
+    try:
+        text = result.get("text") or ""
+        if not text:
+            return result
+        fixed, changed = crnn63_ocr_module.length_arbitrate(text, original_bytes, type_code)
+        if changed and fixed:
+            result = dict(result)
+            result["length_fix"] = changed
+            result["text"] = fixed
+            result["raw"] = fixed
+            result["engine"] = (str(result.get("engine") or "") + "+lengthfix").lstrip("+")
+    except Exception:
+        pass
+    return result
+
+
+def _apply_solo_arbiter(result, original_bytes, type_code):
+    """Geometry-gated solo reader. No-op when the route has no solo_arbiters."""
+    try:
+        text = result.get("text") or ""
+        if not text:
+            return result
+        fixed, changed = crnn63_ocr_module.solo_arbitrate(text, original_bytes, type_code)
+        if changed and fixed:
+            result = dict(result)
+            result["solo_fix"] = changed
+            result["text"] = fixed
+            result["raw"] = fixed
+            result["engine"] = (str(result.get("engine") or "") + "+solo").lstrip("+")
+    except Exception:
+        pass
+    return result
+
+
+def _post_chain(result, original_bytes, type_code):
+    """D6.60 tail: case arbiter -> case pattern heads -> length -> solo."""
+    result = _apply_case_arbiter(result, original_bytes, type_code)
+    result = _apply_case_pattern_heads(result, original_bytes, type_code)
+    result = _apply_length_arbiter(result, original_bytes, type_code)
+    return _apply_solo_arbiter(result, original_bytes, type_code)
+
+
 def solve_ocr(img_src, type_code=1001):
     t0 = time.perf_counter()
     try:
@@ -192,6 +399,16 @@ def solve_ocr(img_src, type_code=1001):
 
     # ---- 渐进式快速路径：1次推理(按题型选模型) -> 不足补 2次 -> 再不足全量投票 ----
     img_bytes = _encode(img)
+    try:
+        original_bytes = _src_bytes(img_src)
+    except Exception:
+        original_bytes = img_bytes
+    domain = crnn63_ocr_module.domain_vote(original_bytes, type_code)
+    if domain:
+        dtext, dconf = domain
+        return _post_chain({"code": 0, "text": dtext, "raw": dtext, "confidence": round(float(dconf), 4),
+                "votes": 1, "agreement": 1, "fast": True, "engine": "domain_vote",
+                "cost_ms": round((time.perf_counter()-t0)*1000, 1)}, original_bytes, type_code)
     first = _PRIMARY.get(type_code, "beta")
     second = "beta" if first == "default" else "default"
 
@@ -202,10 +419,11 @@ def solve_ocr(img_src, type_code=1001):
             if len(clean) >= 5 and CNN_ENABLED:
                 _ct, _cc = cnn_ocr(img_bytes)
                 if _ct:
-                    clean, conf1, _ = merge_engines(clean, conf1, _ct, _cc, type_code)
+                    clean, _src, conf1 = merge_engines(clean, conf1, _ct, _cc, type_code)
             result = {"code": 0, "text": clean, "raw": txt1, "confidence": round(conf1, 4),
                     "votes": 1, "agreement": 1, "fast": True}
-            return _finalize(result, t0, img_bytes)
+            return _post_chain(_finalize(_use_crnn63(result, original_bytes, type_code), t0, img_bytes),
+                       original_bytes, type_code)
 
     txt2, conf2 = _classify_prob(img_bytes, second)
     cands = [(conf1, first, txt1), (conf2, second, txt2)]
@@ -218,10 +436,11 @@ def solve_ocr(img_src, type_code=1001):
             if len(clean) >= 5 and CNN_ENABLED:
                 _ct, _cc = cnn_ocr(img_bytes)
                 if _ct:
-                    clean, conf, _ = merge_engines(clean, conf, _ct, _cc, type_code)
+                    clean, _src2, conf = merge_engines(clean, conf, _ct, _cc, type_code)
             result = {"code": 0, "text": clean, "raw": txt, "confidence": round(conf, 4),
                     "votes": 2, "agreement": 2, "fast": True}
-            return _finalize(result, t0, img_bytes)
+            return _post_chain(_finalize(_use_crnn63(result, original_bytes, type_code), t0, img_bytes),
+                       original_bytes, type_code)
 
     # ---- 兜底：全量投票（保留原逻辑），fast 两次结果一并参与投票 ----
     extra = [t for _, _, t in cands]
@@ -230,5 +449,25 @@ def solve_ocr(img_src, type_code=1001):
     result = _full_vote(img, type_code, extra_results=(extra or None))
     result["fast"] = False
     result["cost_ms"] = round((time.perf_counter()-t0)*1000, 1)
-    return _finalize(result, t0, img_bytes)
+    return _post_chain(_finalize(_use_crnn63(result, original_bytes, type_code), t0, img_bytes),
+                       original_bytes, type_code)
 
+
+# --- R177: 1003 answers are letters-only (mirrors ddddocr solver/ocr.py tail) ---
+_solve_ocr_impl_r177 = _solve_ocr_impl_r177 if "_solve_ocr_impl_r177" in globals() else solve_ocr
+
+
+def solve_ocr(img_src, type_code=1001):
+    result = _solve_ocr_impl_r177(img_src, type_code)
+    try:
+        if int(type_code) == 1003 and isinstance(result, dict) and result.get("text"):
+            mapped = result["text"].translate(_LETTER_DIGIT_MAP)
+            mapped = re.sub(r"[^A-Za-z]", "", mapped)
+            if mapped and mapped != result["text"]:
+                result = dict(result)
+                result["raw"] = result.get("raw") or mapped
+                result["text"] = mapped
+                result["engine"] = (str(result.get("engine") or "") + "+lmap").lstrip("+")
+    except Exception:
+        pass
+    return result

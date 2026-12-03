@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FastAPI 服务层 - 验证码识别 API (打码狗风格). D3: +/metrics +/batch_solve +/health"""
+"""FastAPI 服务层 - 验证码识别 API (打码狗风格). D3+: /metrics + /batch_solve + /health."""
 import time, threading, hashlib, json
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from collections import defaultdict, deque

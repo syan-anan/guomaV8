@@ -3,6 +3,10 @@
 from solver.ocr import solve_ocr
 from solver.crnn63_ocr import solve_ocr63
 from solver.slide import detect_gap_multiscale
+try:
+    from solver.slide_v2 import detect_gap_multiscale_v2 as _v2_gap_ms
+except Exception:
+    _v2_gap_ms = None
 from solver.trajectory import generate_track
 from solver.click import solve_click_word, solve_click_icon, solve_click_pass
 from solver.logic import solve_word_order, solve_spatial_reasoning, solve_nine_grid
@@ -53,7 +57,12 @@ def _json_safe(o):
     return o
 
 def _handle_slide(bg, gap=None):
-    gap_result = detect_gap_multiscale(bg, gap)
+    if _v2_gap_ms is not None:
+        gap_result = _v2_gap_ms(bg, gap)
+    else:
+        gap_result = detect_gap_multiscale(bg, gap)
+    if not gap_result or gap_result.get("confidence", 0) <= 0:
+        gap_result = detect_gap_multiscale(bg, gap)
     distance = gap_result["distance"]
     track = generate_track(distance) if distance > 0 else []
     y = gap_result.get("y", 0)
@@ -62,9 +71,9 @@ def _handle_slide(bg, gap=None):
 # 题型注册表
 REGISTRY = {
     # 文字识别
-    1001: {"name": "英数混合", "fn": lambda img, **kw: solve_ocr63(img, 1001)},
-    1002: {"name": "纯数字", "fn": lambda img, **kw: solve_ocr63(img, 1002)},
-    1003: {"name": "纯字母", "fn": lambda img, **kw: solve_ocr63(img, 1003)},
+    1001: {"name": "英数混合", "fn": lambda img, **kw: solve_ocr(img, 1001)},
+    1002: {"name": "纯数字", "fn": lambda img, **kw: solve_ocr(img, 1002)},
+    1003: {"name": "纯字母", "fn": lambda img, **kw: solve_ocr(img, 1003)},
     # 极验综合
     1010: {"name": "极验-二代三代通用", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
     # 极验三代
