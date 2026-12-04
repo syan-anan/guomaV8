@@ -57,10 +57,13 @@ def _json_safe(o):
     return o
 
 def _handle_slide(bg, gap=None):
-    if _v2_gap_ms is not None:
-        gap_result = _v2_gap_ms(bg, gap)
-    else:
-        gap_result = detect_gap_multiscale(bg, gap)
+    from solver.slide import detect_gap_multiscale as _ms
+    gap_result = _ms(bg, gap) if gap is not None else None
+    if (not gap_result) or gap_result.get("distance", 0) <= 0:
+        if _v2_gap_ms is not None:
+            gap_result = _v2_gap_ms(bg, gap)
+        else:
+            gap_result = _ms(bg, gap)
     if not gap_result or gap_result.get("confidence", 0) <= 0:
         gap_result = detect_gap_multiscale(bg, gap)
     distance = gap_result["distance"]
