@@ -162,6 +162,15 @@ def _arith(img_src):
 
 
 def _combo(img_src, hint=None):
+    # 1) v8 text-select pipeline: detects the prompt bar itself, no external hint needed
+    try:
+        from solver.engines._1026_text_select import solve_text_select
+        r = _unwrap_engine(solve_text_select(img_src))
+        if (r.get("count") or 0) > 0:
+            return r
+    except Exception:
+        pass
+    # 2) hint-driven matcher (works when the caller already parsed the prompt)
     mod = _engine("_1017_image_text_combo")
     cls = getattr(mod, "ImageTextComboSolver", None) or getattr(mod, "ComboSolver", None)
     if cls is None:
