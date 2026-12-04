@@ -105,7 +105,7 @@ def solve_slider_1011_v8(img_src, distance=None):
     return _instance.solve(img_src, distance)
 '''
 import io, os
-os.makedirs(r"H:\qinglong\ddddocr\solver\engines", exist_ok=True)
-with io.open(r"H:\qinglong\ddddocr\solver\engines\_1011_long_slider.py", "w", encoding="utf-8") as f:
+os.makedirs(r"H:\qinglong\syandaV8\solver\engines", exist_ok=True)
+with io.open(r"H:\qinglong\syandaV8\solver\engines\_1011_long_slider.py", "w", encoding="utf-8") as f:
     f.write(code)
-print("1011 written:", os.path.getsize(r"H:\qinglong\ddddocr\solver\engines\_1011_long_slider.py"))
+print("1011 written:", os.path.getsize(r"H:\qinglong\syandaV8\solver\engines\_1011_long_slider.py"))

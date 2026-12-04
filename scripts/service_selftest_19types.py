@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, str(ROOT))
 import scripts.selftest_19types as samples
 from solver.registry import REGISTRY
+from config import APP_VERSION as EXPECTED_VERSION
 
 
 BASE_URL = os.getenv("SERVICE_SELFTEST_BASE_URL", "http://127.0.0.1:15777")
@@ -110,7 +111,7 @@ def main():
     with httpx.Client(timeout=30) as client:
         health = client.get(f"{BASE_URL}/health")
         health.raise_for_status()
-        assert health.json()["data"]["version"] == os.getenv("APP_VERSION", "D3")
+        assert health.json()["data"]["version"] == EXPECTED_VERSION
         assert health.json()["data"]["status"] == "running"
 
         for code in sorted(REGISTRY):

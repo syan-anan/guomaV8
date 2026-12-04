@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Global config - all paths anchored to H drive, no C drive usage.
+"""Global config - portable paths anchored to the project root.
 支持从 .env 文件加载环境变量，便于部署时配置。"""
 from pathlib import Path
 import os
@@ -26,7 +26,22 @@ os.environ.setdefault("ONNXRUNTIME_CACHE", str(CACHE / "onnx"))
 
 HOST = os.getenv("HOST", "0.0.0.0")
 PORT = int(os.getenv("PORT", "15666"))
-APP_VERSION = os.getenv("APP_VERSION", "D6")
+
+
+def _resolve_version():
+    """env override > VERSION file > built-in fallback."""
+    env_version = os.getenv("APP_VERSION")
+    if env_version:
+        return env_version
+    version_file = ROOT / "VERSION"
+    if version_file.exists():
+        file_version = version_file.read_text(encoding="utf-8", errors="ignore").strip()
+        if file_version:
+            return file_version
+    return "D7"
+
+
+APP_VERSION = _resolve_version()
 OCR_RETRY = int(os.getenv("OCR_RETRY", "3"))
 SLIDE_SCALES = [1.0, 0.9, 0.8]
 ADMIN_KEY = os.getenv("ADMIN_KEY", "changeme")
@@ -42,4 +57,3 @@ COORD_OFFSETS = {
     # "1005": [2, -1],
     # "1006": [1, 0],
 }
-

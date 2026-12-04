@@ -1,5 +1,5 @@
 import os
-base_dir = r'H:\qinglong\ddddocr\solver\engines'
+base_dir = r'H:\qinglong\syandaV8\solver\engines'
 
 def write_file(filename, content):
     path = os.path.join(base_dir, filename)

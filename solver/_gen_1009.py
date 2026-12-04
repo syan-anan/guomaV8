@@ -66,7 +66,7 @@ def solve_rotation_v8(img_src):
     return _instance.solve(img_src)
 '''
 import io, os
-os.makedirs(r"H:\qinglong\ddddocr\solver\engines", exist_ok=True)
-with io.open(r"H:\qinglong\ddddocr\solver\engines\_1009_rotation.py", "w", encoding="utf-8") as f:
+os.makedirs(r"H:\qinglong\syandaV8\solver\engines", exist_ok=True)
+with io.open(r"H:\qinglong\syandaV8\solver\engines\_1009_rotation.py", "w", encoding="utf-8") as f:
     f.write(code)
-print("1009 written:", os.path.getsize(r"H:\qinglong\ddddocr\solver\engines\_1009_rotation.py"))
+print("1009 written:", os.path.getsize(r"H:\qinglong\syandaV8\solver\engines\_1009_rotation.py"))

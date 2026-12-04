@@ -1,0 +1,32 @@
+{
+  "chars": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+  "blank": 62,
+  "height": 48,
+  "width": 160,
+  "checkpoint": "cnn\\crnn63_ocr_specialist_d55_1003_s1_merge060.pt",
+  "epoch": 52,
+  "best": -1.0,
+  "type_models": {
+    "1001": {
+      "model": "crnn63_ocr_d57_1001_s3s4s3t_442.onnx"
+    },
+    "1002": {
+      "model": "crnn63_ocr_s3_targeted.onnx"
+    },
+    "1003": {
+      "base": "crnn63_ocr_d55_1003_s1_merge060.onnx",
+      "base_threshold": null,
+      "mode": "logprobs",
+      "ensemble": [
+        {
+          "model": "crnn63_ocr_d55_1003_s1_merge060.onnx",
+          "weight": 0.60
+        },
+        {
+          "model": "crnn63_ocr_d510_1003_conf525_w30_aug12_lr3e4_wd5e4_s1resume_best.onnx",
+          "weight": 0.40
+        }
+      ]
+    }
+  }
+}

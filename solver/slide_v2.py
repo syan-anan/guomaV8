@@ -7,7 +7,7 @@ def _load(src, mode="bgr"):
     from solver.preprocess import load as _orig_load
     return _orig_load(src, mode)
 
-def _detect_gap_fused_raw(bg_src, gap_src=None):
+def detect_gap_fused(bg_src, gap_src=None):
     """多特征融合缺口检测：模板匹配 (优先) -> alpha-mask 模板 -> Canny -> ORB 兜底"""
     bg = _load(bg_src, "bgr")
     h, w = bg.shape[:2]
@@ -29,8 +29,6 @@ def _detect_gap_fused_raw(bg_src, gap_src=None):
         return {"distance": round(best[0]), "y": best[1], "method": "canny", "confidence": 0.65}
     
     gap_rgba = _load(gap_src, "unchanged")
-    if gap_rgba is not None and gap_rgba.ndim == 2:
-        gap_rgba = cv2.cvtColor(gap_rgba, cv2.COLOR_GRAY2BGR)
     bg_gray_match = bg_gray.copy()
     results = []
     
@@ -149,28 +147,3 @@ def detect_gap_multiscale_v2(bg_img_src, gap_img_src=None):
     if fused.get("confidence", 0) > 0 and (best is None or fused["confidence"] > best["confidence"]):
         best = fused
     return best or {"distance": 0, "y": 0, "method": "none", "confidence": 0.0}
-
-
-# --- calibrated bias correction (C246) -------------------------------------
-# Measured on 500 real geetest-style slide pairs
-# (xunlian/validate/behavior_500/labels.json): the fused detector is
-# systematically 2 px short, hist {-3:6, -2:490, -1:4}, mean -2.004, sd 0.141.
-# Adding 2 px moves within-1px from 0.008 to 1.000 and keeps within-3px at 1.000.
-GAP_BIAS_PX = 2
-
-
-def detect_gap_fused(bg_src, gap_src=None, bias_px=GAP_BIAS_PX):
-    """Bias-corrected wrapper around the raw fused detector.
-
-    bias_px is calibrated on the 300x150 geetest-style pairs in
-    xunlian/validate/behavior_500. Pass bias_px=0 on a geometry where the
-    detector is already unbiased.
-    """
-    r = _detect_gap_fused_raw(bg_src, gap_src)
-    if not r or not r.get("distance"):
-        return r
-    out = dict(r)
-    out["distance"] = int(r["distance"]) + int(bias_px)
-    out["raw_distance"] = int(r["distance"])
-    out["bias_px"] = int(bias_px)
-    return out

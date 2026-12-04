@@ -1,4 +1,4 @@
-import os; base_dir = r'H:\qinglong\ddddocr\solver\engines'
+import os; base_dir = r'H:\qinglong\syandaV8\solver\engines'
 path = os.path.join(base_dir, '_1016_calendar_picker.py')
 with open(path, 'w', encoding='utf-8') as f: 
     f.write('''
