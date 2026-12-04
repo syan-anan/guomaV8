@@ -1,7 +1,0 @@
-D8: sync crnn63 case-pattern subsystem from ddddocr D6.60
-
-- solver/crnn63_ocr.py -> D6.60 (1644 lines), cnn/crnn63_ocr.json -> D6.60-C311-default
-- solver/ocr.py: case arbiter / case pattern heads / length / solo chain + R177 letter map
-- 79 onnx tracked incl. casehead_r270, style branches, arbiters
-- verified: 300-image regression 71/97, 100/100, 99/99 (diff 0 vs ddddocr)
-- /health reports version D8
