@@ -179,6 +179,43 @@ def _combo(img_src, hint=None):
 
 
 # 题型注册表
+def _spatial(img_src, question=None):
+    """1008 spatial reasoning: the targets are the most saturated color blobs."""
+    try:
+        import base64 as _b64
+        import binascii as _bin
+        import cv2 as _cv2
+        import numpy as _np
+        from solver.utils import load_to_cv
+        raw = img_src
+        if isinstance(raw, str):
+            s = raw.strip()
+            if len(s) > 200 or "/" in s or "+" in s:
+                try:
+                    raw = _b64.b64decode(s, validate=False)
+                except (_bin.Error, ValueError):
+                    raw = img_src
+        img = load_to_cv(raw)
+        if img is not None:
+            hsv = _cv2.cvtColor(img, _cv2.COLOR_BGR2HSV)
+            sat = hsv[:, :, 1].astype(int)
+            val = hsv[:, :, 2].astype(int)
+            mask = ((sat > 80) & (val > 130)).astype(_np.uint8)
+            mask = _cv2.morphologyEx(mask, _cv2.MORPH_CLOSE, _np.ones((5, 5), _np.uint8))
+            n, _lb, st, cents = _cv2.connectedComponentsWithStats(mask, 8)
+            pts = []
+            for i in range(1, n):
+                x, y, w, h, area = st[i]
+                if 10 <= w <= 100 and 10 <= h <= 100 and area >= 150:
+                    pts.append({"x": int(cents[i][0]), "y": int(cents[i][1]), "area": int(area)})
+            pts.sort(key=lambda q: -q["area"])
+            if len(pts) >= 2:
+                return {"points": pts, "count": len(pts), "engine": "1008_colorblob"}
+    except Exception:
+        pass
+    return solve_spatial_reasoning(img_src, question)
+
+
 REGISTRY = {
     # 文字识别
     1001: {"name": "英数混合", "fn": lambda img, **kw: solve_ocr(img, 1001)},
@@ -191,7 +228,7 @@ REGISTRY = {
     1005: {"name": "极验-三代点选(选字)", "fn": lambda img, words=None, **kw: solve_click_word(img, words or [])},
     1006: {"name": "极验-三代点选(选物)", "fn": lambda img, icons=None, **kw: solve_click_icon(img, icons or [])},
     1007: {"name": "极验-三代点选(语序选择)", "fn": lambda img, phrase=None, **kw: solve_word_order(img, phrase)},
-    1008: {"name": "极验-三代空间推理", "fn": lambda img, question=None, **kw: solve_spatial_reasoning(img, question)},
+    1008: {"name": "极验-三代空间推理", "fn": lambda img, question=None, **kw: _spatial(img, question)},
     1019: {"name": "极验-三代九宫格", "fn": lambda img, pos=None, **kw: solve_nine_grid(img, pos)},
     # 极验四代
     1012: {"name": "极验-四代滑动", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
