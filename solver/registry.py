@@ -216,6 +216,30 @@ def _spatial(img_src, question=None):
     return solve_spatial_reasoning(img_src, question)
 
 
+def _word_order(img_src, phrase=None):
+    """1007: v10 blob+split path first, fall back to the legacy word-order solver."""
+    try:
+        from solver.engines._1007_order_v10 import solve_1007_v10
+        r = solve_1007_v10(img_src, phrase)
+        if r and r.get("count") and r.get("count") == r.get("total"):
+            return r
+    except Exception:
+        pass
+    return solve_word_order(img_src, phrase)
+
+
+def _word_click(img_src, words):
+    """1005/1015/1022: v10 blob detection first, fall back to detect_text_regions."""
+    try:
+        from solver.engines._1007_order_v10 import solve_word_v10
+        r = solve_word_v10(img_src, words)
+        if r and r.get("count") and r.get("count") == r.get("total"):
+            return r
+    except Exception:
+        pass
+    return solve_click_word(img_src, words or [])
+
+
 REGISTRY = {
     # 文字识别
     1001: {"name": "英数混合", "fn": lambda img, **kw: solve_ocr(img, 1001)},
@@ -225,21 +249,21 @@ REGISTRY = {
     1010: {"name": "极验-二代三代通用", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
     # 极验三代
     1004: {"name": "极验-三代滑动", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
-    1005: {"name": "极验-三代点选(选字)", "fn": lambda img, words=None, **kw: solve_click_word(img, words or [])},
+    1005: {"name": "极验-三代点选(选字)", "fn": lambda img, words=None, **kw: _word_click(img, words)},
     1006: {"name": "极验-三代点选(选物)", "fn": lambda img, icons=None, **kw: solve_click_icon(img, icons or [])},
-    1007: {"name": "极验-三代点选(语序选择)", "fn": lambda img, phrase=None, **kw: solve_word_order(img, phrase)},
+    1007: {"name": "极验-三代点选(语序选择)", "fn": lambda img, phrase=None, **kw: _word_order(img, phrase)},
     1008: {"name": "极验-三代空间推理", "fn": lambda img, question=None, **kw: _spatial(img, question)},
     1019: {"name": "极验-三代九宫格", "fn": lambda img, pos=None, **kw: solve_nine_grid(img, pos)},
     # 极验四代
     1012: {"name": "极验-四代滑动", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
-    1015: {"name": "极验-四代选汉字", "fn": lambda img, words=None, **kw: solve_click_word(img, words or [])},
+    1015: {"name": "极验-四代选汉字", "fn": lambda img, words=None, **kw: _word_click(img, words)},
     1016: {"name": "极验-四代点过", "fn": lambda img, count=3, **kw: solve_click_pass(img, count)},
     1017: {"name": "极验-四代点图标", "fn": lambda img, icons=None, **kw: solve_click_icon(img, icons or [])},
     1018: {"name": "极验-四代九宫格", "fn": lambda img, pos=None, **kw: solve_nine_grid(img, pos)},
     # 易盾
     1020: {"name": "易盾-滑动拼图", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
     1021: {"name": "易盾-无感(点过)", "fn": lambda img, count=3, **kw: solve_click_pass(img, count)},
-    1022: {"name": "易盾-点字", "fn": lambda img, words=None, **kw: solve_click_word(img, words or [])},
+    1022: {"name": "易盾-点字", "fn": lambda img, words=None, **kw: _word_click(img, words)},
     1023: {"name": "易盾-点图标", "fn": lambda img, icons=None, **kw: solve_click_icon(img, icons or [])},
 
     1009: {"name": "图形-旋转纠偏", "fn": lambda img, **kw: _rotation(img)},
