@@ -132,7 +132,7 @@ def _record(type_code, cost_ms, ok):
 
 def _build_params(type_code, req):
     params = {}
-    if type_code in (1001, 1002, 1003, 1009, 1024, 1025, 1026, 1027):
+    if type_code in (1001, 1002, 1003, 1009, 1024, 1025, 1027):
         params["img"] = req.image
     elif type_code in (1004, 1010, 1011, 1012, 1020):
         params["bg"] = req.image
@@ -141,6 +141,9 @@ def _build_params(type_code, req):
     elif type_code == 1014:
         params["img"] = req.image
         params["ques"] = (req.extra or {}).get("ques")
+    elif type_code == 1026:
+        params["img"] = req.image
+        params["hint"] = (req.extra or {}).get("hint") or (req.extra or {}).get("words")
     elif type_code in (1005, 1015, 1022):
         params["img"] = req.image
         params["words"] = (req.extra or {}).get("words", [])

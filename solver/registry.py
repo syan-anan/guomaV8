@@ -161,12 +161,12 @@ def _arith(img_src):
     return solve_arithmetic(img_src)
 
 
-def _combo(img_src):
+def _combo(img_src, hint=None):
     mod = _engine("_1017_image_text_combo")
     cls = getattr(mod, "ImageTextComboSolver", None) or getattr(mod, "ComboSolver", None)
     if cls is None:
         raise RuntimeError("combo unavailable")
-    return _unwrap_engine(cls().solve(img_src))
+    return _unwrap_engine(cls().solve(img_src, hint))
 
 
 # 题型注册表
@@ -201,7 +201,7 @@ REGISTRY = {
     1014: {"name": "趣味-连连看", "fn": lambda img=None, ques=None, **kw: _match3_or_ques(img, ques)},
     1024: {"name": "趣味-画板绘制", "fn": lambda img, **kw: _drawing(img)},
     1025: {"name": "趣味-日期选择", "fn": lambda img, **kw: _calendar(img)},
-    1026: {"name": "趣味-图文组合点选", "fn": lambda img, **kw: _combo(img)},
+    1026: {"name": "趣味-图文组合点选", "fn": lambda img, hint=None, **kw: _combo(img, hint)},
     1027: {"name": "算术验证码(实操版)", "fn": lambda img, **kw: _arith(img)},
 }
 
