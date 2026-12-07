@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   syandaV8 离线构建 / 导出 / 导入脚本
 
@@ -83,6 +83,26 @@ if (Test-Path $verFile) {
 } else {
     Write-Host '      WARN: 没有 VERSION 文件，/health 的 version 会回退 D6' -ForegroundColor Yellow
 }
+# 1009 CLIP 视觉模型在仓库里拆成两段（单文件 175MB 超过 GitHub 100MB 限制）
+$clip = Join-Path $Context 'cnn\rot1009_clip_visual_fp16.pt'
+$clip0 = "$clip.part00"
+$clip1 = "$clip.part01"
+if (-not (Test-Path $clip) -and (Test-Path $clip0) -and (Test-Path $clip1)) {
+    if ($DryRun) {
+        Write-Host '      DRY-RUN: 合并 rot1009_clip_visual_fp16.pt.part00/01 -> .pt' -ForegroundColor DarkGray
+    } else {
+        Write-Host '      合并 1009 CLIP 视觉模型分段...' -ForegroundColor DarkGray
+        $out = [System.IO.File]::Create($clip)
+        try {
+            foreach ($part in @($clip0, $clip1)) {
+                $in = [System.IO.File]::OpenRead($part)
+                try { $in.CopyTo($out) } finally { $in.Dispose() }
+            }
+        } finally { $out.Dispose() }
+        Write-Host ("      -> {0:N1} MB" -f ((Get-Item $clip).Length / 1MB))
+    }
+}
+
 if (-not $DryRun) {
     if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
         throw '本机没有 docker。离线包请在联网构建机上生成，或在目标机用 -Mode Load。'
