@@ -141,7 +141,7 @@ def solve(img_src):
 if __name__ == "__main__":
     import sys, os, json
     sys.stdout.reconfigure(encoding="utf-8")
-    root = sys.argv[1] if len(sys.argv) > 1 else r"H:\qinglong\_real\eg_captcha\cases\yidun\icon-click"
+    root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "cases", "yidun", "icon-click")
     for d in sorted(os.listdir(root)):
         p = os.path.join(root, d, "bg.jpg")
         if os.path.exists(p):

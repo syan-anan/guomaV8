@@ -32,7 +32,7 @@ RUN python -m pip install -U pip setuptools wheel
 # 1) torch 走官方 CPU 轮子（无 CUDA，镜像小一半）
 RUN python -m pip install --default-timeout=300 \
         --index-url https://download.pytorch.org/whl/cpu \
-        torch==2.13.0 torchvision==0.28.0
+        torch==2.15.0 torchvision==0.29.2
 
 # 2) 其余依赖（清华源）
 COPY requirements.txt .

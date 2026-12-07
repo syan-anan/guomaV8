@@ -6,7 +6,6 @@ __pycache__/
 venv/
 __cache/*
 !__cache/glyphbank_multi.npz
-!__cache/glyphbank_gb2312_msyhbd_64.npz
 logs/
 *.log
 *.bak*
@@ -24,3 +23,6 @@ Thumbs.db
 *.broken_*
 *.nan_poisoned
 *.v1bad
+# GitHub 100MB 单文件限制：1009 CLIP 视觉模型只入库 part00/part01，本地单文件不入库
+cnn/rot1009_clip_visual_fp16.pt
+
