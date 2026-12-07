@@ -517,6 +517,62 @@ def _nit_grid(img, pos, target, vlm, grid=3):
     return solve_nine_grid(img, pos)
 
 
+def _pass1021(img, count=3, target=None, vlm=None, grid=3, **kw):
+    """1021 易盾-无感：行为风控，不出图就没有可识别的题。
+
+    历史行为：无图时会走 _click_pass 的网格兜底，吐出三个 conf=0.4 的假坐标，
+    调用方会误以为识别成功。这里改成显式语义：
+      - 无图 / 纯色图 / 没有题面目标  -> pass_through=true，points=[]
+      - 有图且给了 target（真出图）    -> 走点过管线，识别不到就 points=[] 并说明原因
+    绝不返回编造的坐标。
+    """
+    im = None
+    try:
+        from solver.utils import load_to_cv
+        im = load_to_cv(img) if img else None
+    except Exception:
+        im = None
+    blank = True
+    if im is not None and getattr(im, "size", 0):
+        try:
+            import numpy as _np, cv2 as _cv
+            g = _cv.cvtColor(im, _cv.COLOR_BGR2GRAY) if im.ndim == 3 else im
+            blank = bool(float(_np.std(g)) < 3.0)
+        except Exception:
+            blank = False
+    if im is None or blank or not target:
+        return {"code": 0, "pass_through": True, "points": [], "count": 0,
+                "reason": "invisible_challenge" if (im is None or blank) else "no_target_prompt",
+                "engine": "pass_through",
+                "hint": "易盾无感为行为风控，不出图；若站点确有图像挑战请改用 1016"}
+    try:
+        r = _nit_pass(img, count, target, vlm, grid)
+    except Exception as e:
+        r = {"code": 0, "points": [], "reason": "engine_error: %s" % e}
+    eng = str(r.get("engine") or "")
+    pts = []
+    for p in (r.get("points") or []):
+        if not isinstance(p, dict) or "x" not in p or "y" not in p:
+            continue
+        # 只有 VLM 逐格判定出的点位算真识别；其余引擎必须自带 conf>=0.5
+        if eng == "vlm_grid":
+            pts.append(p)
+            continue
+        try:
+            conf = float(p.get("conf"))
+        except (TypeError, ValueError):
+            continue
+        if conf >= 0.5:
+            pts.append(p)
+    if pts:
+        r["pass_through"] = False
+        r["points"] = pts
+        r["count"] = len(pts)
+        return r
+    return {"code": 0, "pass_through": False, "points": [], "count": 0,
+            "reason": "nothing_detected", "engine": r.get("engine", "nit_pass")}
+
+
 def _click_pass(img, count=3):
     return _pick(_v8_count(img, count), solve_click_pass(img, int(count or 3)))
 
@@ -565,8 +621,8 @@ REGISTRY = {
     # 易盾
     1020: {"name": "易盾-滑动拼图", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
     1021: {"name": "易盾-无感(点过)",
-           "fn": lambda img, count=3, target=None, vlm=None, grid=3, **kw:
-           _nit_pass(img, count, target, vlm, grid)},
+           "fn": lambda img=None, count=3, target=None, vlm=None, grid=3, **kw:
+           _pass1021(img, count, target, vlm, grid)},
     1022: {"name": "易盾-点字",
            "fn": lambda img, words=None, prompt_img=None, icons=None, **kw:
            _click_word(img, words, prompt_img, icons)},

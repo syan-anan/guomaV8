@@ -117,7 +117,7 @@ def _record(type_code, cost_ms, ok):
 
 class SolveRequest(BaseModel):
     type: int
-    image: str
+    image: Optional[str] = None
     gap_image: Optional[str] = None
     extra: Optional[dict] = None
 

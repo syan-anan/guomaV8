@@ -318,7 +318,7 @@ print(result["data"]["text"])  # 识别结果
 | 1018 | 极验四代九宫格 | image + extra.positions | points [{x,y}] | 100% |
 | 1019 | 极验三代九宫格 | image + extra.positions | points [{x,y}] | 100% |
 | 1020 | 易盾滑动拼图 | image + gap_image | distance, track | 94% |
-| 1021 | 易盾无感点过 | image + extra.count | points [{x,y}] | 100% |
+| 1021 | 易盾无感点过 | image（可空）+ extra.count/target | pass_through / points [{x,y}] | 出图时按实测 |
 | 1022 | 易盾点字 | image + extra.words | points [{x,y}] | 87% |
 | 1023 | 易盾点图标 | image + extra.icons | points [{x,y}] | 98% |
 
@@ -340,6 +340,14 @@ print(result["data"]["text"])  # 识别结果
 ```json
 {"points": [{"x": 123, "y": 456}, {"x": 789, "y": 234}]}
 ```
+
+**1021 易盾无感**（2026-12-07 起语义修正）：它是行为风控，多数情况不出图。无图、纯色图、没有 `extra.target` 时返回透传，绝不编造坐标：
+
+```json
+{"pass_through": true, "points": [], "count": 0, "reason": "invisible_challenge", "engine": "pass_through"}
+```
+
+有图且给了 `extra.target` 才走点过管线；识别不到时 `pass_through=false`、`points=[]`、`reason="nothing_detected"`。低置信（conf<0.5）的启发式点位一律丢弃。站点确有图像挑战请改用 1016。
 
 **九宫格（1018/1019）**：
 ```json
