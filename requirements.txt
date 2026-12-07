@@ -16,4 +16,4 @@ open-clip-torch==4.2.2
 rapidocr-onnxruntime==1.2.3
 PyYAML==6.0.3
 requests==2.34.2
-python-dotenv
+scikit-image==0.26.0

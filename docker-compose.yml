@@ -15,4 +15,3 @@ services:
       LOG_LEVEL: "info"
     volumes:
       - ./logs:/app/logs
-      - ./__cache:/app/__cache

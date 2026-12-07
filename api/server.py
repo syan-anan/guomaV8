@@ -220,6 +220,10 @@ def _do_solve(req: SolveRequest):
 async def root():
      return success({"service": "syandmV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
 
+@app.get("/health")
+async def health():
+     return success({"service": "syandmV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
+
 @app.get("/types")
 async def list_types():
      return success({"types": [{"code": k, "name": v["name"]} for k, v in sorted(REGISTRY.items())]})

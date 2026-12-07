@@ -4,7 +4,9 @@ __pycache__/
 *.pyo
 .venv/
 venv/
-__cache/
+__cache/*
+!__cache/glyphbank_multi.npz
+!__cache/glyphbank_gb2312_msyhbd_64.npz
 logs/
 *.log
 *.bak*
