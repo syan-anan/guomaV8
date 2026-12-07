@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   syandaV8 部署后验收：健康检查 + 类型清单 + 可选逐型最小请求。
 
@@ -21,6 +21,9 @@
 .PARAMETER WithInfer
   对 26 型逐个发最小请求
 
+.PARAMETER Strict
+  -WithInfer 时任何非 code=0 都记 FAIL（发布门禁用）
+
 .PARAMETER TimeoutSec
   只读探测超时，默认 30
 #>
@@ -29,6 +32,7 @@ param(
     [string]$BaseUrl = 'http://127.0.0.1:15666',
     [switch]$SkipInfer,
     [switch]$WithInfer,
+    [switch]$Strict,
     [int]$TimeoutSec = 30
 )
 
@@ -171,13 +175,15 @@ if ($SkipInfer -or -not $WithInfer) {
             if ($r.Json.code -eq 0) {
                 Add-Pass ("{0} {1} {2}ms" -f $code, $c.name, $ms)
             } elseif ($r.Json.code -in @(-101, -100)) {
-                Add-Warn ("{0} 参数类错误 code={1}（合成图缺上下文，属预期）" -f $code, $r.Json.code)
+                if ($Strict) { Add-Fail ("{0} 参数类错误 code={1}" -f $code, $r.Json.code) }
+                else { Add-Warn ("{0} 参数类错误 code={1}（合成图缺上下文，属预期）" -f $code, $r.Json.code) }
             } elseif ($r.Json.code -eq -504) {
-                Add-Warn ("{0} 超时 -504，检查 INFER_TIMEOUT" -f $code)
+                if ($Strict) { Add-Fail ("{0} 超时 -504" -f $code) } else { Add-Warn ("{0} 超时 -504，检查 INFER_TIMEOUT" -f $code) }
             } elseif ($r.Json.code -eq -429) {
                 Add-Fail ("{0} 触发限流 -429" -f $code)
             } else {
-                Add-Warn ("{0} code={1} message={2}" -f $code, $r.Json.code, $r.Json.message)
+                if ($Strict) { Add-Fail ("{0} code={1} message={2}" -f $code, $r.Json.code, $r.Json.message) }
+                else { Add-Warn ("{0} code={1} message={2}" -f $code, $r.Json.code, $r.Json.message) }
             }
         } catch {
             Add-Fail ("{0} 请求异常：{1}" -f $code, $_.Exception.Message)

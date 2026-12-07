@@ -22,3 +22,5 @@ _real/
 dist/
 *.har
 *.docx
+cnn/glyphcnn/*.npy
+

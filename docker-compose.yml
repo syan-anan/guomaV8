@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: syandav8:d19
+    image: syandav8:d20
     container_name: captcha-solver
     restart: unless-stopped
     ports:
@@ -15,3 +15,4 @@ services:
       LOG_LEVEL: "info"
     volumes:
       - ./logs:/app/logs
+

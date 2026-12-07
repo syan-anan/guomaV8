@@ -1,0 +1,434 @@
+{
+ "date": "2026-12-06",
+ "base": "http://127.0.0.1:15666",
+ "rows": [
+  {
+   "type": 1001,
+   "code": 0,
+   "has_data": true,
+   "ms": 1019.6,
+   "source": "sample_bank_1500",
+   "engine": "crnn63",
+   "keys": [
+    "agreement",
+    "code",
+    "confidence",
+    "cost_ms",
+    "engine",
+    "fast",
+    "raw",
+    "text",
+    "votes"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1002,
+   "code": 0,
+   "has_data": true,
+   "ms": 221.9,
+   "source": "sample_bank_1500",
+   "engine": "dd+crnn",
+   "keys": [
+    "agreement",
+    "code",
+    "confidence",
+    "cost_ms",
+    "engine",
+    "fast",
+    "raw",
+    "text",
+    "votes"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1003,
+   "code": 0,
+   "has_data": true,
+   "ms": 994.0,
+   "source": "sample_bank_1500",
+   "engine": "crnn63",
+   "keys": [
+    "agreement",
+    "code",
+    "confidence",
+    "cost_ms",
+    "engine",
+    "fast",
+    "raw",
+    "text",
+    "votes"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1004,
+   "code": 0,
+   "has_data": true,
+   "ms": 45.3,
+   "source": "behavior_testset500/slide0",
+   "engine": null,
+   "keys": [
+    "confidence",
+    "distance",
+    "method",
+    "track",
+    "y"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1005,
+   "code": 0,
+   "has_data": true,
+   "ms": 384.2,
+   "source": "behavior_testset500/word0",
+   "engine": "click_fast",
+   "keys": [
+    "count",
+    "engine",
+    "image_height",
+    "image_width",
+    "points"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1006,
+   "code": 0,
+   "has_data": true,
+   "ms": 1386.9,
+   "source": "geetest_icon_200/001",
+   "engine": "icon_plate",
+   "keys": [
+    "code",
+    "conf",
+    "count",
+    "engine",
+    "plate_median",
+    "points",
+    "total"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1007,
+   "code": 0,
+   "has_data": true,
+   "ms": 41.0,
+   "source": "behavior_testset500/order0",
+   "engine": "logic_v3",
+   "keys": [
+    "count",
+    "engine",
+    "points"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1008,
+   "code": 0,
+   "has_data": true,
+   "ms": 11.2,
+   "source": "behavior_testset500/spatial0",
+   "engine": "1008_order",
+   "keys": [
+    "count",
+    "engine",
+    "points",
+    "score"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1009,
+   "code": 0,
+   "has_data": true,
+   "ms": 11648.9,
+   "source": "tianai/rotate/001",
+   "engine": "1009_clip",
+   "keys": [
+    "angle",
+    "code",
+    "engine",
+    "peak",
+    "phi",
+    "type",
+    "vendor"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1010,
+   "code": 0,
+   "has_data": true,
+   "ms": 16.9,
+   "source": "behavior_testset500/slide1",
+   "engine": null,
+   "keys": [
+    "confidence",
+    "distance",
+    "method",
+    "track",
+    "y"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1011,
+   "code": 0,
+   "has_data": true,
+   "ms": 748.9,
+   "source": "qingtongbu/slide/001",
+   "engine": "1011_v8",
+   "keys": [
+    "code",
+    "engine",
+    "steps",
+    "total_distance",
+    "total_time",
+    "trajectory",
+    "type"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1012,
+   "code": 0,
+   "has_data": true,
+   "ms": 14.9,
+   "source": "behavior_testset500/slide2",
+   "engine": null,
+   "keys": [
+    "confidence",
+    "distance",
+    "method",
+    "track",
+    "y"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1014,
+   "code": 0,
+   "has_data": true,
+   "ms": 40.5,
+   "source": "geetest/icon-crush/001",
+   "engine": null,
+   "keys": [
+    "confidence",
+    "groups",
+    "line",
+    "method",
+    "swap"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1015,
+   "code": 0,
+   "has_data": true,
+   "ms": 516.3,
+   "source": "yidun/text-click-enhanced/001",
+   "engine": null,
+   "keys": [
+    "count",
+    "image_height",
+    "image_width",
+    "points",
+    "total"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1016,
+   "code": 0,
+   "has_data": true,
+   "ms": 868.9,
+   "source": "behavior_testset500/pass0",
+   "engine": "click_fast",
+   "keys": [
+    "count",
+    "engine",
+    "points"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1017,
+   "code": 0,
+   "has_data": true,
+   "ms": 60.4,
+   "source": "bilibili/icon-click/001",
+   "engine": null,
+   "keys": [
+    "count",
+    "points"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1018,
+   "code": 0,
+   "has_data": true,
+   "ms": 9.3,
+   "source": "behavior_testset500/grid0",
+   "engine": null,
+   "keys": [
+    "grid_cells",
+    "points"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1019,
+   "code": 0,
+   "has_data": true,
+   "ms": 8.3,
+   "source": "behavior_testset500/grid1",
+   "engine": null,
+   "keys": [
+    "grid_cells",
+    "points"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1020,
+   "code": 0,
+   "has_data": true,
+   "ms": 159.9,
+   "source": "yidun/jigsaw/001",
+   "engine": null,
+   "keys": [
+    "confidence",
+    "distance",
+    "method",
+    "track",
+    "y"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1021,
+   "code": 0,
+   "has_data": true,
+   "ms": 535.7,
+   "source": "behavior_testset500/pass1",
+   "engine": "click_fast",
+   "keys": [
+    "count",
+    "engine",
+    "points"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1022,
+   "code": 0,
+   "has_data": true,
+   "ms": 1489.4,
+   "source": "qingtongbu/text-click/002",
+   "engine": null,
+   "keys": [
+    "count",
+    "image_height",
+    "image_width",
+    "points",
+    "total"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1023,
+   "code": 0,
+   "has_data": true,
+   "ms": 105.6,
+   "source": "meituan/icon-click/001 (restored canvas)",
+   "engine": "icon_iou",
+   "keys": [
+    "boxes",
+    "code",
+    "conf",
+    "count",
+    "engine",
+    "points",
+    "restored",
+    "total"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1024,
+   "code": 0,
+   "has_data": true,
+   "ms": 994.0,
+   "source": "tianai/curve/001",
+   "engine": "1024_rail",
+   "keys": [
+    "code",
+    "control",
+    "count",
+    "coverage",
+    "engine",
+    "fit_score",
+    "mode",
+    "moveX",
+    "path",
+    "segments",
+    "usable_segments"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1025,
+   "code": 0,
+   "has_data": true,
+   "ms": 26.8,
+   "source": "sample_bank_1500/mixed_1025 (history)",
+   "engine": "1016",
+   "keys": [
+    "code",
+    "engine",
+    "type",
+    "x",
+    "y"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1026,
+   "code": 0,
+   "has_data": true,
+   "ms": 216.4,
+   "source": "geetest_icon_200/002 (3-icon combo)",
+   "engine": "icon_plate",
+   "keys": [
+    "code",
+    "conf",
+    "count",
+    "engine",
+    "plate_median",
+    "points",
+    "total"
+   ],
+   "message": "ok"
+  },
+  {
+   "type": 1027,
+   "code": 0,
+   "has_data": true,
+   "ms": 55.7,
+   "source": "sample_bank_1500/mixed_1027 (history)",
+   "engine": "arith_ctc:crnn_arith_live2",
+   "keys": [
+    "engine",
+    "expression",
+    "text"
+   ],
+   "message": "ok"
+  }
+ ],
+ "checks": {}
+}

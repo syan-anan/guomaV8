@@ -14,7 +14,7 @@
   Build（默认）或 Load
 
 .PARAMETER ImageTag
-  镜像 tag，默认 syandav8:d19
+  镜像 tag，默认 syandav8:d20
 
 .PARAMETER Base
   基础镜像，默认 python:3.12-slim
@@ -35,7 +35,7 @@
 param(
     [ValidateSet('Build','Load')]
     [string]$Mode = 'Build',
-    [string]$ImageTag = 'syandav8:d19',
+    [string]$ImageTag = 'syandav8:d20',
     [string]$Base = 'python:3.12-slim',
     [string]$Context = '',
     [string]$OutDir = '',
