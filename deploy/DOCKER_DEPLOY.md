@@ -1,6 +1,6 @@
 # syandaV8 验证码服务 · Docker 部署手册
 
-适用版本：D18（镜像内 `VERSION` 文件为版本号唯一真源）
+适用版本：D19（镜像内 `VERSION` 文件为版本号唯一真源）
 服务形态：单容器 FastAPI + uvicorn，模型随镜像分发，无外部依赖、无数据库、无外网调用。
 
 ---
@@ -41,7 +41,7 @@
 cd /opt/syandaV8
 docker compose build
 # 或不用 compose：
-docker build -t syandav8:d18 .
+docker build -t syandav8:d19 .
 ```
 
 Dockerfile 里的 pip 源：torch 走 `download.pytorch.org/whl/cpu`，其余走清华源，apt 走阿里云。国内构建通常 15-40 分钟，取决于带宽。
@@ -51,10 +51,10 @@ Dockerfile 里的 pip 源：torch 走 `download.pytorch.org/whl/cpu`，其余走
 见 `deploy/offline_build.ps1`。流程：
 
 1. 联网机 `docker build` 出镜像
-2. `docker save syandav8:d18 | gzip > syandav8_d18.tar.gz`
+2. `docker save syandav8:d19 | gzip > syandav8_d19.tar.gz`
 3. 传到目标机
-4. `docker load -i syandav8_d18.tar.gz`
-5. `docker compose up -d`（compose 里写 `image: syandav8:d18`，本地已有镜像就不会重新 build）
+4. `docker load -i syandav8_d19.tar.gz`
+5. `docker compose up -d`（compose 里写 `image: syandav8:d19`，本地已有镜像就不会重新 build）
 
 ---
 
@@ -78,7 +78,7 @@ docker run -d --name captcha-solver \
   -e HOST=0.0.0.0 -e PORT=15666 \
   -e INFER_TIMEOUT=120000 -e LOG_LEVEL=info \
   -v /opt/syandaV8/logs:/app/logs \
-  syandav8:d18
+  syandav8:d19
 ```
 
 `--memory=4g` 是本手册建议值：单请求峰值约 2-3 GB，卡 4 GB 可以避免和其它服务抢内存，触发 OOM 时容器会被重启而不是拖垮宿主。
@@ -92,7 +92,7 @@ curl -s http://127.0.0.1:15666/health
 期望返回：
 
 ```json
-{"code":0,"message":"ok","data":{"service":"syandaV8","version":"D18","types":26,"status":"running"},"type":null}
+{"code":0,"message":"ok","data":{"service":"syandaV8","version":"D19","types":26,"status":"running"},"type":null}
 ```
 
 字段判读：
@@ -101,7 +101,7 @@ curl -s http://127.0.0.1:15666/health
 |---|---|---|
 | `code` | `0` | 服务未起来或路由异常 |
 | `data.types` | `26` | 引擎注册表加载不全，查日志 |
-| `data.version` | 与 `VERSION` 文件一致（D18） | 镜像里 VERSION 没更新 |
+| `data.version` | 与 `VERSION` 文件一致（D19） | 镜像里 VERSION 没更新 |
 | `data.status` | `running` | — |
 
 > 注：历史版本里 `service` 字段拼写为 `syandmV8`（少一个 a）。D18 已统一为 `syandaV8`。若拿到的是旧镜像看到 `syandmV8`，属已知拼写问题，不影响功能；验收脚本对两种写法都放行。

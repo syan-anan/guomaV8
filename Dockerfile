@@ -1,4 +1,4 @@
-# 验证码识别服务 Dockerfile (D18 / standalone)
+# 验证码识别服务 Dockerfile (D19 / standalone)
 #
 # 基础镜像必须 >= 3.12：
 #   onnxruntime==1.29.0 / scipy==1.18.1 / pillow==12.3.0 只发布 manylinux_2_28 轮子，

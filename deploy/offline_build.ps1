@@ -1,11 +1,11 @@
-﻿<#
+<#
 .SYNOPSIS
   syandaV8 离线构建 / 导出 / 导入脚本
 
 .DESCRIPTION
   构建机（联网）：  .\offline_build.ps1
       docker build -> docker save -> gzip -> sha256 清单
-  目标机（离线）：  .\offline_build.ps1 -Mode Load -Archive .\dist\syandav8_d18_20261207.tar.gz
+  目标机（离线）：  .\offline_build.ps1 -Mode Load -Archive .\dist\syandav8_d19_20261207.tar.gz
       docker load -> 校验 sha256 -> compose up
 
   加 -DryRun 只打印计划，不执行任何外部命令。
@@ -14,7 +14,7 @@
   Build（默认）或 Load
 
 .PARAMETER ImageTag
-  镜像 tag，默认 syandav8:d18
+  镜像 tag，默认 syandav8:d19
 
 .PARAMETER Base
   基础镜像，默认 python:3.12-slim
@@ -35,7 +35,7 @@
 param(
     [ValidateSet('Build','Load')]
     [string]$Mode = 'Build',
-    [string]$ImageTag = 'syandav8:d18',
+    [string]$ImageTag = 'syandav8:d19',
     [string]$Base = 'python:3.12-slim',
     [string]$Context = '',
     [string]$OutDir = '',

@@ -1,4 +1,4 @@
-# syandaV8 D18 — 验证码识别服务（独立可运行）
+# syandaV8 D19 — 验证码识别服务（独立可运行）
 
 26 种验证码类型的本地识别服务：文字点选、图标点选、滑块、旋转、九宫格、轨迹拖动、场景点选、算式识别等。
 全部模型与字形库随仓库分发，**clone 下来即可运行，不需要联网下载权重**。
@@ -7,7 +7,7 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | D18 |
+| 版本 | D19 |
 | 题型 | 26 |
 | Python | 3.12+（Dockerfile 用 3.12-slim；本机 3.14 亦验证通过） |
 | 服务名 | `syandaV8` |
@@ -21,7 +21,7 @@ python run.py          # 默认 0.0.0.0:15666
 
 ```bash
 curl http://127.0.0.1:15666/health
-# {"code":0,"message":"ok","data":{"service":"syandaV8","version":"D18","types":26,"status":"running"}}
+# {"code":0,"message":"ok","data":{"service":"syandaV8","version":"D19","types":26,"status":"running"}}
 ```
 
 ## 接口

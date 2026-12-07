@@ -84,7 +84,76 @@ def _qual(mask):
     q = L * math.exp(-abs(w - 21) / 20.0) / (1 + cv_*2) / (1 + br*1.5)
     return dict(q=q, L=L, w=w, br=br)
 
+def _skel_path(mask, A, B, n=28):
+    """沿骨架 BFS 取 A→B 路径，失败回退直线插值。"""
+    sk = skeletonize(mask > 0).astype(np.uint8)
+    ys, xs = np.nonzero(sk)
+    if len(xs) < 20:
+        return _lin(A, B, n)
+    ia = int(np.argmin((xs - A[0]) ** 2 + (ys - A[1]) ** 2))
+    ib = int(np.argmin((xs - B[0]) ** 2 + (ys - B[1]) ** 2))
+    s = (int(xs[ia]), int(ys[ia])); t = (int(xs[ib]), int(ys[ib]))
+    h, w = sk.shape
+    par = {(s): None}
+    dq = collections.deque([s])
+    while dq and t not in par:
+        x, y = dq.popleft()
+        for dx, dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < w and 0 <= ny < h and sk[ny, nx] and (nx, ny) not in par:
+                par[(nx, ny)] = (x, y); dq.append((nx, ny))
+    if t not in par:
+        return _lin(A, B, n)
+    pts = [t]
+    while pts[-1] != s:
+        pts.append(par[pts[-1]])
+    pts.reverse()
+    out = [[round(A[0], 1), round(A[1], 1)]]
+    step = max(1, len(pts) // n)
+    for i in range(step, len(pts), step):
+        out.append([float(pts[i][0]), float(pts[i][1])])
+    out.append([round(B[0], 1), round(B[1], 1)])
+    return out
+
+def _lin(A, B, n=16):
+    n = max(2, int(n))
+    return [[round(A[0] + (B[0] - A[0]) * i / (n - 1), 1),
+             round(A[1] + (B[1] - A[1]) * i / (n - 1), 1)] for i in range(n)]
+
 # ---------- gesture ----------
+def _glow_track(img):
+    """极淡半透明玻璃管：管体比大尺度模糊背景略亮，用亮度残差取带、骨架双端点。"""
+    H, W = img.shape[:2]
+    g16 = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.int16)
+    for blur in (151, 101, 121):
+        bgv = cv2.GaussianBlur(g16.astype(np.uint8), (blur, blur), 0).astype(np.int16)
+        dd = g16 - bgv
+        for t in (5, 4, 6):
+            mm = (dd > t).astype(np.uint8)
+            n2, lab2, st2, _ = cv2.connectedComponentsWithStats(mm, 8)
+            cand = None
+            for j in range(1, n2):
+                x2, y2, w2, h2, a2 = st2[j]
+                if a2 < 6000 or min(w2, h2) < 100:
+                    continue
+                if x2 <= 2 or y2 <= 2 or x2 + w2 >= W - 2 or y2 + h2 >= H - 2:
+                    continue
+                if cand is None or a2 > cand[4]:
+                    cand = (int(x2), int(y2), int(w2), int(h2), int(a2), j)
+            if not cand:
+                continue
+            sub = (lab2 == cand[5]).astype(np.uint8) * 255
+            r2 = _skel_ends(sub)
+            if not r2:
+                continue
+            A2, B2 = r2
+            if math.hypot(A2[0]-B2[0], A2[1]-B2[1]) < 130:
+                continue
+            return (0.0, A2, B2, 'glow-b%d_t%d' % (blur, t), sub,
+                    (cand[0], cand[1], cand[2], cand[3]))
+    return None
+
+
 def solve_gesture(src):
     img = _rd(src)
     V = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[:, :, 2]
@@ -110,7 +179,7 @@ def solve_gesture(src):
             A, B = r
             if math.hypot(A[0]-B[0], A[1]-B[1]) < 130:
                 continue
-            best = (q['q'], A, B, 'dark')
+            best = (q['q'], A, B, 'dark', sub, (int(0), int(0), int(img.shape[1]), int(img.shape[0])))
             break
     else:
         g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
@@ -176,22 +245,31 @@ def solve_gesture(src):
                          and 6 <= wd <= 28 and br <= 120 and d / bd >= 0.6)
                 if gated:
                     q = L * min(srel, 3.2) / 3.2 / (1 + br * 0.05) / (1 + cvs * 0.5)
-                    pool.append((q, A, B, 'neon-%s' % tag))
+                    pool.append((q, A, B, 'neon-%s' % tag, sub, (int(x), int(y), int(w), int(h))))
                 else:
                     qq = _qual(sub)
                     if qq:
-                        loose.append((qq['q'], A, B, 'neon-loose-%s' % tag))
+                        loose.append((qq['q'], A, B, 'neon-loose-%s' % tag, sub, (int(x), int(y), int(w), int(h))))
         if pool:
             pool.sort(key=lambda z: -z[0])
             best = pool[0]
         elif loose:
             loose.sort(key=lambda z: -z[0])
             best = loose[0]
+        # 极淡玻璃管兜底：局部亮度残差（管体比大尺度模糊背景亮 4~6 灰度）
+        # 仅当 glow 候选 bbox 面积 > 2× 当前最优候选面积时替换
+        # （管体必然覆盖整条轨迹；局部小块/树干不可能是目标）
+        gl = _glow_track(img)
+        if gl:
+            ga = gl[5][2] * gl[5][3]
+            ba = 0 if best is None else best[5][2] * best[5][3]
+            if ga > 2.0 * ba:
+                best = gl
     if not best:
         return {"code": -1, "msg": "gesture: no track found"}
-    _, A, B, eng = best
+    _, A, B, eng, mask = best[0], best[1], best[2], best[3], best[4]
     return {"code": 0, "data": {
-        "path": [[round(A[0],1), round(A[1],1)], [round(B[0],1), round(B[1],1)]],
+        "path": _skel_path(mask, A, B),
         "start": [round(A[0],1), round(A[1],1)],
         "end":   [round(B[0],1), round(B[1],1)],
         "engine": "1025_track/gesture/" + eng}}
@@ -251,8 +329,9 @@ def solve_line(src, color=None):
         if best is None or dd < best[0]:
             best = (dd, a, b)
     _, a, b = best
+    A = (a['x'], a['y']); B = (b['x'], b['y'])
     return {"code": 0, "data": {
-        "path": [[round(a['x'],1), round(a['y'],1)], [round(b['x'],1), round(b['y'],1)]],
+        "path": _lin(A, B, 16),
         "start": [round(a['x'],1), round(a['y'],1)],
         "end":   [round(b['x'],1), round(b['y'],1)],
         "color": color,
@@ -333,10 +412,12 @@ def solve_avoid(src, aux=None):
         pick = "coeff"
     best, _m = top[pick]
     _, cx, cy, ang, size = best
+    tgt = [round(cx, 1), round(cy, 1)]
     return {"code": 0, "data": {
-        "target": [round(cx, 1), round(cy, 1)],
-        "path": [[20, 140], [round(cx, 1), round(cy, 1)]],
+        "target": tgt,
+        "path": [[20, 140], tgt],
         "start": [20, 140],
+        "end": tgt,
         "engine": "1025_track/avoid/%s" % pick}}
 
 # ---------- 统一入口 ----------
