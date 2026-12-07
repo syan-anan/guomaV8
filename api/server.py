@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""FastAPI 服务层 - 验证码识别 API (打码狗风格). D3+: /metrics + /batch_solve + /health."""
+"""FastAPI 服务层 - 验证码识别 API (打码狗风格). v2.2: +/metrics +/batch_solve"""
+from __future__ import annotations
 import time, threading, hashlib, json
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from collections import defaultdict, deque
-from pathlib import Path
 from typing import Optional, List
 from fastapi import FastAPI, Form, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 import uvicorn
 from solver.registry import REGISTRY, solve
@@ -16,26 +16,7 @@ from solver.ocr import preload_ocr_models
 from solver.click import preload_click_models
 from api.response import ApiResponse, success, error, ErrorCode
 
-app = FastAPI(title="syandaV8", version=APP_VERSION, docs_url="/docs")
-
-_WEB_PANEL = Path(__file__).resolve().parent.parent / "web" / "index.html"
-
-
-class SolveRequest(BaseModel):
-    type: int
-    image: str
-    gap_image: Optional[str] = None
-    extra: Optional[dict] = None
-
-
-class SolveResponse(BaseModel):
-    code: int
-    message: str = ""
-    type: int = 0
-    name: str = ""
-    data: dict = {}
-    conf: float = 0.0
-    cost_ms: float = 0.0
+app = FastAPI(title="syandmV8", version=APP_VERSION, docs_url="/docs")
 
 
 # ---------- 单接口限流 ----------
@@ -79,6 +60,8 @@ async def _startup():
     try:
         preload_ocr_models()
         preload_click_models()
+        from solver.engines._1009_clip import preload as _preload_1009
+        _preload_1009()
     except Exception as e:
         print(f"模型预热失败（不影响运行）: {e}")
 
@@ -107,6 +90,8 @@ def _cached_solve(req: SolveRequest):
             _cache_hit += 1
             return _cache[key]
     res = _do_solve(req)
+    if getattr(res, "code", 0) != 0:
+        return res
     with _cache_lock:
         if len(_cache) >= _CACHE_LIMIT:
             _cache.pop(next(iter(_cache)))
@@ -130,23 +115,57 @@ def _record(type_code, cost_ms, ok):
         if ok:
             b["ok"] += 1
 
+class SolveRequest(BaseModel):
+    type: int
+    image: str
+    gap_image: Optional[str] = None
+    extra: Optional[dict] = None
+
+class SolveResponse(BaseModel):
+    code: int
+    message: str = ""
+    type: int = 0
+    name: str = ""
+    data: dict = {}
+    conf: float = 0.0
+    cost_ms: float = 0.0
+
 def _build_params(type_code, req):
     params = {}
-    if type_code in (1001, 1002, 1003, 1009, 1024, 1025, 1027):
+    if type_code in (1001, 1002, 1003, 1009, 1014, 1024, 1025, 1026, 1027) and not (type_code == 1014 and (req.extra or {}).get("ques")):
         params["img"] = req.image
+        if type_code == 1026:
+            params["icons"] = (req.extra or {}).get("icons", [])
+            params["words"] = (req.extra or {}).get("words", [])
+            params["pos"] = (req.extra or {}).get("positions")
+            _tg = (req.extra or {}).get("target")
+            if _tg:
+                params["target"] = _tg
+                params["vlm"] = (req.extra or {}).get("vlm_url")
+            _pi = (req.extra or {}).get("prompt_img") or req.gap_image
+            if _pi:
+                params["prompt_img"] = _pi
+        if type_code == 1025:
+            _ex = req.extra or {}
+            params["kind"] = _ex.get("kind")
+            params["color"] = _ex.get("color")
+            _aux = req.gap_image or _ex.get("aux")
+            if _aux:
+                params["aux"] = _aux
+        if type_code == 1009:
+            aux = req.gap_image or (req.extra or {}).get("aux")
+            if aux:
+                params["aux"] = aux
     elif type_code in (1004, 1010, 1011, 1012, 1020):
         params["bg"] = req.image
         if req.gap_image:
             params["gap"] = req.gap_image
-    elif type_code == 1014:
-        params["img"] = req.image
-        params["ques"] = (req.extra or {}).get("ques")
-    elif type_code == 1026:
-        params["img"] = req.image
-        params["hint"] = (req.extra or {}).get("hint") or (req.extra or {}).get("words")
     elif type_code in (1005, 1015, 1022):
         params["img"] = req.image
         params["words"] = (req.extra or {}).get("words", [])
+        _pi = (req.extra or {}).get("prompt_img")
+        if _pi:
+            params["prompt_img"] = _pi
     elif type_code in (1006, 1017, 1023):
         params["img"] = req.image
         params["icons"] = (req.extra or {}).get("icons", [])
@@ -159,9 +178,21 @@ def _build_params(type_code, req):
     elif type_code in (1018, 1019):
         params["img"] = req.image
         params["pos"] = (req.extra or {}).get("positions")
+        _tg = (req.extra or {}).get("target")
+        if _tg:
+            params["target"] = _tg
+            params["vlm"] = (req.extra or {}).get("vlm_url")
+    elif type_code == 1014:
+        params["img"] = req.image
+        params["ques"] = (req.extra or {}).get("ques")
     elif type_code in (1016, 1021):
         params["img"] = req.image
         params["count"] = (req.extra or {}).get("count", 3)
+        _tg = (req.extra or {}).get("target")
+        if _tg:
+            params["target"] = _tg
+            params["vlm"] = (req.extra or {}).get("vlm_url")
+            params["grid"] = (req.extra or {}).get("grid", 3)
     return params
 
 def _do_solve(req: SolveRequest):
@@ -187,17 +218,7 @@ def _do_solve(req: SolveRequest):
 
 @app.get("/")
 async def root():
-     return success({"service": "syandaV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
-
-
-@app.get("/panel", include_in_schema=False)
-async def panel():
-    return FileResponse(_WEB_PANEL)
-
-
-@app.get("/health")
-async def health():
-     return success({"service": "syandaV8", "version": APP_VERSION, "status": "running"})
+     return success({"service": "syandmV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
 
 @app.get("/types")
 async def list_types():
@@ -215,11 +236,20 @@ async def metrics():
                  "error_requests": _stats["err"], "by_type": by_type,
                  "cache": {"size": len(_cache), "hit": _cache_hit, "miss": _cache_miss}})
 
+
+@app.get("/ready")
+async def ready():
+    """就绪探针：核心模型缺失/空文件 -> 503，避免假在线。"""
+    from solver.modelcheck import verify_models
+    ok, detail = verify_models()
+    return JSONResponse(status_code=200 if ok else 503,
+                        content={"ready": ok, "version": APP_VERSION, "problems": detail})
+
 @app.post("/solve", response_model=SolveResponse)
 async def solve_captcha(req: SolveRequest, request: Request):
      client_ip = request.headers.get("X-Forwarded-For", request.client.host if request.client else "unknown")
      if not _rate_limit(client_ip):
-         return error(ErrorCode.RATE_LIMIT, "请求过于频繁，请稍后再试")
+         return error(ErrorCode.RATE_LIMIT, "请求过于频繁，请稍后再试", req.type)
      return _cached_solve(req)
 
 @app.post("/solve/retry", response_model=SolveResponse)
@@ -266,5 +296,5 @@ async def apiv1_slide(bg: str = Form(...), gap: str = Form(None)):
      return success(result.get("data", {}), type_code=1004)
 
 if __name__ == "__main__":
-    print(f"syandaV8 {APP_VERSION} on {HOST}:{PORT} types={len(REGISTRY)}")
+    print("captcha solver 2.2 on " + HOST + ":" + str(PORT) + "  types=" + str(len(REGISTRY)))
     uvicorn.run(app, host=HOST, port=PORT, log_level="info")

@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 """V8 图文组合引擎 (1017) — 文字/图标检测 + 网格点击点生成"""
-import re
-
 import cv2
 import numpy as np
 
@@ -15,37 +13,7 @@ class ImageTextComboSolver:
         from solver.utils import load_to_cv
         return load_to_cv(src)
 
-    @staticmethod
-    def parse_hint(hint):
-        """Pull the target words out of a prompt like 「请依次点击“苹果”“香蕉”」."""
-        if not hint:
-            return []
-        s = str(hint)
-        for k in ("请依次点击", "请点击", "依次点击", "点击", "图中", "图片", "所有", "包含", "含有", "的"):
-            s = s.replace(k, " ")
-        quoted = re.findall(r"[「『\"'“”‘’]([^」』\"'“”‘’]{1,8})[」』\"'“”‘’]", s)
-        if quoted:
-            return [q.strip() for q in quoted if q.strip()]
-        parts = re.split(r"[^0-9A-Za-z\u4e00-\u9fff]+", s)
-        return [p for p in parts if p]
-
-    def solve(self, src, hint=None):
-        """With a hint: locate the prompted words and return their coordinates.
-        Without a hint: fall back to returning every candidate text block.
-        """
-        words = self.parse_hint(hint)
-        if words:
-            try:
-                from solver.click import solve_click_word
-                r = solve_click_word(src, words)
-                return {"code": 0, "type": "click", "engine": "1026_v8",
-                        "data": {"points": r.get("points", []), "count": r.get("count", 0),
-                                 "total": r.get("total", len(words)), "targets": words}}
-            except Exception as e:
-                return {"code": -99, "error": f"combo_hint_failed: {e}"}
-        return self._solve_all(src)
-
-    def _solve_all(self, src):
+    def solve(self, src):
         """
         OCR 文字区域检测 + 返回点击候选点
         典型 1017 布局：多个汉字图标，要求按文本点选。
@@ -129,5 +97,5 @@ class ImageTextComboSolver:
 
 _instance = ImageTextComboSolver()
 
-def solve_combo_1017_v8(img_src, hint=None):
-    return _instance.solve(img_src, hint)
+def solve_combo_1017_v8(img_src):
+    return _instance.solve(img_src)

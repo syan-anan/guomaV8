@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Global config - portable paths anchored to the project root.
+"""Global config - all paths anchored to H drive, no C drive usage.
 支持从 .env 文件加载环境变量，便于部署时配置。"""
 from pathlib import Path
 import os
@@ -24,30 +24,24 @@ os.environ.setdefault("XDG_CACHE_HOME", str(CACHE))
 os.environ.setdefault("HF_HOME", str(CACHE / "hf"))
 os.environ.setdefault("ONNXRUNTIME_CACHE", str(CACHE / "onnx"))
 
+
+def _file_version():
+    """VERSION 文件是版本号的唯一真源；缺文件才回退 D6。"""
+    try:
+        return (ROOT / "VERSION").read_text(encoding="utf-8").strip() or "D6"
+    except Exception:
+        return "D6"
+
+
 HOST = os.getenv("HOST", "0.0.0.0")
 PORT = int(os.getenv("PORT", "15666"))
-
-
-def _resolve_version():
-    """env override > VERSION file > built-in fallback."""
-    env_version = os.getenv("APP_VERSION")
-    if env_version:
-        return env_version
-    version_file = ROOT / "VERSION"
-    if version_file.exists():
-        file_version = version_file.read_text(encoding="utf-8", errors="ignore").strip()
-        if file_version:
-            return file_version
-    return "D7"
-
-
-APP_VERSION = _resolve_version()
+APP_VERSION = os.getenv("APP_VERSION") or _file_version()
 OCR_RETRY = int(os.getenv("OCR_RETRY", "3"))
 SLIDE_SCALES = [1.0, 0.9, 0.8]
 ADMIN_KEY = os.getenv("ADMIN_KEY", "changeme")
 LOG_LEVEL = os.getenv("LOG_LEVEL", "info")
 CACHE_LIMIT = int(os.getenv("CACHE_LIMIT", "1000"))
-INFER_TIMEOUT = int(os.getenv("INFER_TIMEOUT", "30000"))
+INFER_TIMEOUT = int(os.getenv("INFER_TIMEOUT", "120000"))  # VLM 逐格型（1016/1018 target）单请求 27 次模型调用，30s 不够
 RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "120"))
 
 # 全局偏移补偿（单位：像素）。键为 type_code 或 "default"。

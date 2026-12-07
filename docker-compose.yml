@@ -1,17 +1,18 @@
 services:
   captcha-solver:
-    build: .
-    image: captcha-solver:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: captcha-solver:D17
     container_name: captcha-solver
     restart: unless-stopped
     ports:
       - "15666:15666"
-    env_file:
-      - .env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "15666"
+      INFER_TIMEOUT: "120000"
+      LOG_LEVEL: "info"
     volumes:
       - ./logs:/app/logs
       - ./__cache:/app/__cache
-    deploy:
-      resources:
-        limits:
-          memory: 2G

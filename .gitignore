@@ -1,31 +1,24 @@
-# 虚拟环境
-.venv/
-venv/
-env/
-
-# Python 缓存
+# ---- runtime caches only. Models MUST stay tracked. ----
 __pycache__/
 *.pyc
 *.pyo
-*.pyd
-
-# 日志
+.venv/
+venv/
+__cache/
 logs/
 *.log
-
-# 备份
-备份back/
-*.bak
-
-# IDE
+*.bak*
+*.original
+*.local_bak
+.env
+# OS / IDE
+.DS_Store
+Thumbs.db
 .idea/
 .vscode/
 *.swp
-
-# 系统文件
-.DS_Store
-Thumbs.db
-
-.env
-backups/
-*.onnx.tmp
+# training leftovers that never run
+*.npz.bak
+*.broken_*
+*.nan_poisoned
+*.v1bad

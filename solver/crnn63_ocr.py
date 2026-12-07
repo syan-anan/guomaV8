@@ -788,6 +788,16 @@ def _solve_ocr63_core(image_source, type_code=1001):
         raw = None
     if raw:
         if int(type_code) == 1002:
+            # 1002 primary route (REAL_ACCEPT 20261205): the single d69z_e12 dark1001
+            # head scores 159/166 on the real d68e digit set, vs 42/120 for the old
+            # ensemble.  Trust it whenever it yields a plausible 4-8 digit string;
+            # t2/domain branches below stay as the fallback for length collapses.
+            _p_text, _p_conf = crnn63_ocr(raw, 1002)
+            _p_clean = "".join(c for c in _p_text if c.isdigit())
+            if 4 <= len(_p_clean) <= 8:
+                return {"code": 0, "text": _p_clean, "raw": _p_text,
+                        "confidence": round(float(_p_conf), 4), "engine": "crnn63"}
+        if int(type_code) == 1002:
             try:
                 from solver.t2_1002 import read_if_new_style_cnn as _t2c_read
                 _t2c_text, _t2c_conf = _t2c_read(raw, MODEL_PATH.parent)

@@ -26,9 +26,7 @@ if exist ".env" (
 if not defined PORT set PORT=15666
 if not defined HOST set HOST=0.0.0.0
 
-set "APPVER=D7"
-if exist "VERSION" set /p APPVER=<VERSION
-echo syandaV8 !APPVER! on !HOST!:!PORT!
+echo syandaV8 D3 on !HOST!:!PORT!
 echo Checking solver registry...
 
 .venv\Scripts\python.exe run.py

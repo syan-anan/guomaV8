@@ -250,105 +250,44 @@
    }
   },
   "1002": {
-   "model": "crnn63_d600o_d643b_best.onnx",
+   "model": "crnn63_d69z_e12_dark1001.onnx",
    "mode": "logits",
-   "ensemble": [
-    {
-     "model": "crnn63_d600o_d643b_best.onnx",
-     "weight": 0.54468
-    },
-    {
-     "model": "crnn63_d600o_d640_1002ac_best.onnx",
-     "weight": 0.32049
-    },
-    {
-     "model": "crnn63_d600o_d640_1002ae_best.onnx",
-     "weight": 0.04631
-    },
-    {
-     "model": "crnn63_d600o_d643d1_best.onnx",
-     "weight": 0.54175
-    },
-    {
-     "model": "crnn63_d643k_e4.onnx",
-     "weight": 0.37971
-    },
-    {
-     "model": "crnn63_d644d1002_best.onnx",
-     "weight": 0.70421
-    },
-    {
-     "model": "crnn63_d644e1002_best.onnx",
-     "weight": 0.29424
-    }
-   ],
-   "arithmetic_guard": true,
-   "dd_agreement_guard": false,
-   "beta_arbiter": false,
-   "dark_threshold": 160.0,
-   "dark_mode": "logits",
-   "dark_ensemble": [
-    {
-     "model": "crnn63_d644q1002_best.onnx",
-     "weight": 2.0,
-     "tta": "scale_0.98"
-    },
-    {
-     "model": "crnn63_d643k_e4.onnx",
-     "weight": 2.0,
-     "tta": "scale_0.98"
-    },
-    {
-     "model": "crnn63_d644d1002_best.onnx",
-     "weight": 1.2,
-     "tta": "rotate_2"
-    },
-    {
-     "model": "crnn63_d644e1002_best.onnx",
-     "weight": 1.2,
-     "tta": "scale_0.98"
-    },
-    {
-     "model": "crnn63_d644d1002_best.onnx",
-     "weight": 0.70421,
-     "tta": null
-    },
-    {
-     "model": "crnn63_d600o_d643d1_best.onnx",
-     "weight": 0.54175,
-     "tta": null
-    },
-    {
-     "model": "crnn63_d643k_e4.onnx",
-     "weight": 0.37971,
-     "tta": null
-    },
-    {
-     "model": "crnn63_d600o_d640_1002ac_best.onnx",
-     "weight": 0.32049,
-     "tta": null
-    },
-    {
-     "model": "crnn63_d644e1002_best.onnx",
-     "weight": 0.29424,
-     "tta": null
-    },
-    {
-     "model": "crnn63_d643k_e4.onnx",
-     "weight": 0.2,
-     "tta": "contrast_110"
-    },
-    {
-     "model": "crnn63_d600o_d640_1002ae_best.onnx",
-     "weight": -0.1,
-     "tta": null
-    },
-    {
-     "model": "crnn63_d600o_d643b_best.onnx",
-     "weight": 0.1,
-     "tta": null
-    }
-   ]
+   "router_note": "REAL_ACCEPT 20261205: single d69z_e12 dark1001 -> 159/166 (95.8%); prior 7-model ensemble 42/120. Replaced by sweep reports/_1002_sweep.json.",
+   "router_previous": {
+    "model": "crnn63_d600o_d643b_best.onnx",
+    "ensemble": [
+     {
+      "model": "crnn63_d600o_d643b_best.onnx",
+      "weight": 0.54468
+     },
+     {
+      "model": "crnn63_d600o_d640_1002ac_best.onnx",
+      "weight": 0.32049
+     },
+     {
+      "model": "crnn63_d600o_d640_1002ae_best.onnx",
+      "weight": 0.04631
+     },
+     {
+      "model": "crnn63_d600o_d643d1_best.onnx",
+      "weight": 0.54175
+     },
+     {
+      "model": "crnn63_d643k_e4.onnx",
+      "weight": 0.37971
+     },
+     {
+      "model": "crnn63_d644d1002_best.onnx",
+      "weight": 0.70421
+     },
+     {
+      "model": "crnn63_d644e1002_best.onnx",
+      "weight": 0.29424
+     }
+    ]
+   },
+   "ocr_prefer_full": true,
+   "primary_ocr_first": true
   },
   "1003": {
    "ocr_prefer_full": true,
