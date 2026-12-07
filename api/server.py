@@ -16,7 +16,7 @@ from solver.ocr import preload_ocr_models
 from solver.click import preload_click_models
 from api.response import ApiResponse, success, error, ErrorCode
 
-app = FastAPI(title="syandmV8", version=APP_VERSION, docs_url="/docs")
+app = FastAPI(title="syandaV8", version=APP_VERSION, docs_url="/docs")
 
 
 # ---------- 单接口限流 ----------
@@ -218,11 +218,11 @@ def _do_solve(req: SolveRequest):
 
 @app.get("/")
 async def root():
-     return success({"service": "syandmV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
+     return success({"service": "syandaV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
 
 @app.get("/health")
 async def health():
-     return success({"service": "syandmV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
+     return success({"service": "syandaV8", "version": APP_VERSION, "types": len(REGISTRY), "status": "running"})
 
 @app.get("/types")
 async def list_types():

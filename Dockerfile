@@ -1,4 +1,4 @@
-# 验证码识别服务 Dockerfile (D17 / standalone)
+# 验证码识别服务 Dockerfile (D18 / standalone)
 #
 # 基础镜像必须 >= 3.12：
 #   onnxruntime==1.29.0 / scipy==1.18.1 / pillow==12.3.0 只发布 manylinux_2_28 轮子，
@@ -47,6 +47,6 @@ COPY . .
 EXPOSE 15666
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=3 \
-    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:15666/',timeout=5).status==200 else 1)" || exit 1
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:15666/health',timeout=5).status==200 else 1)" || exit 1
 
 CMD ["python", "run.py"]

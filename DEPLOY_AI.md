@@ -1,10 +1,10 @@
-# AI Deployment Instructions - syandaV8 D3
+# AI Deployment Instructions - syandaV8 D18
 
 ## Package Summary
 | Field | Value |
 |-------|-------|
 | Name | syandaV8 |
-| Version | D3 |
+| Version | D18 |
 | Root | {workspace}/syandaV8 |
 | Total Size | ~39 MB (24 MB models + 15 MB code) |
 | File Count | 198 files (non-pycache) |
@@ -68,7 +68,7 @@ Base URL: http://{HOST}:{PORT}
 | Method | Path | Input | Output |
 |--------|------|-------|--------|
 | GET | /health | - | Health check |
-| GET | /types | - | Type list 19 types |
+| GET | /types | - | Type list 26 types |
 | GET | /docs | - | Swagger UI |
 | GET | /metrics | - | Performance stats |
 | POST | /solve | JSON body | Solution response |
@@ -140,4 +140,4 @@ Health: curl -sf http://localhost:15666/health every 10s
 Metrics: curl http://localhost:15666/metrics
 Logs: tail -f logs/server.log
 
-Auto-deploy instruction set D3 | Updated: 2026-08-27
+Auto-deploy instruction set D18 | Updated: 2026-12-07

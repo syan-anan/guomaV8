@@ -26,7 +26,7 @@ if exist ".env" (
 if not defined PORT set PORT=15666
 if not defined HOST set HOST=0.0.0.0
 
-echo syandaV8 D3 on !HOST!:!PORT!
+echo syandaV8 D18 on !HOST!:!PORT!
 echo Checking solver registry...
 
 .venv\Scripts\python.exe run.py

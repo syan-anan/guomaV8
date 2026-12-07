@@ -1,7 +1,7 @@
 # syandaV8 — 验证码识别服务 使用手册
 
-版本：D3  
-支持题型：19 种（极验三代/四代、易盾、文字识别）
+版本：D18  
+支持题型：26 种（极验三代/四代、易盾、文字识别）
 
 ---
 
@@ -124,8 +124,8 @@ http://0.0.0.0:15666
 启动日志示例：
 
 ```
-syandaV8 D3 — 启动于 http://0.0.0.0:15666
-支持 19 种题型
+syandaV8 D18 — 启动于 http://0.0.0.0:15666
+支持 26 种题型
 INFO:     Uvicorn running on http://0.0.0.0:15666 (Press CTRL+C to quit)
 INFO:     Started server process [12345]
 INFO:     Waiting for application startup.
@@ -493,7 +493,7 @@ A: 可以。内部使用 8 线程池处理请求，FastAPI 异步 IO。单核 CP
 curl http://localhost:15666/
 # 期望: {"code":0,"data":{"service":"syandaV8","status":"running"}}
 
-# 2. 确认 19 种题型已注册
+# 2. 确认 26 种题型已注册
 curl http://localhost:15666/types
 # 期望: 返回 19 个题型
 

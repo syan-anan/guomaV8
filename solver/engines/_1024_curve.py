@@ -59,19 +59,22 @@ def _bezier(P0, C, P2, n=64):
     return ((1 - t) ** 3) * P0 + 3 * t * (1 - t) * C + (t ** 3) * P2
 
 
-def fit_rail(rgb, m=None):
-    """拟合轨道；返回 (control(cx,cy), score, path) 或 (None, None, None)。"""
+def fit_rail(rgb, m=None, want_ep=False):
+    """拟合轨道；返回 (control(cx,cy), score, path, coverage) 或四元 None。
+
+    want_ep=True 时额外返回 (P0, P2) 端点，供响应核复用。
+    """
     h, w = rgb.shape[:2]
     if m is None:
         ms = rail_masks(rgb)
         m = ms[0] if ms else np.zeros((h, w), np.uint8)
     ys, xs = np.nonzero(m)
     if len(xs) < 150:
-        return None, None, None, 0.0
+        return (None, None, None, 0.0, None) if want_ep else (None, None, None, 0.0)
     cols = np.unique(xs)
     x0, x2 = int(cols.min()), int(cols.max())
     if x2 - x0 < w * 0.55:
-        return None, None, None, 0.0
+        return (None, None, None, 0.0, None) if want_ep else (None, None, None, 0.0)
     y0 = float(np.median(ys[xs == x0]))
     y2 = float(np.median(ys[xs == x2]))
     P0 = np.array([x0, y0], float)
@@ -100,6 +103,8 @@ def fit_rail(rgb, m=None):
     path = _bezier(P0, np.array([cx, cy], float), P2, 40)
     xspan = float(path[-1][0] - path[0][0])
     coverage = xspan / max(1.0, x2 - x0)
+    if want_ep:
+        return (cx, cy), best[0], path, coverage, (P0, P2)
     return (cx, cy), best[0], path, coverage
 
 
@@ -167,6 +172,213 @@ def fit_segments(rgb, max_segments=16):
     return out
 
 
+
+# ---------------------------------------------------------------- v6 曲线核
+# 多方向线匹配滤波 + 逐列 DP 寻迹 + 六参数联合最小二乘 + 法向剖面对比度选型。
+# 端点由轨迹显著段给出，控制点 P1=P2=C 由整体拟合解出；moveX = C.x*300/W。
+_V6_ANG = list(range(0, 180, 15))
+_V6_KER = None
+
+
+def _v6_kernels(L=15, Wd=3):
+    global _V6_KER
+    if _V6_KER is not None:
+        return _V6_KER
+    ks = []
+    for a in _V6_ANG:
+        m = np.zeros((L + 4, L + 4), np.float32)
+        c0 = (L + 4) // 2
+        m[c0 - Wd // 2:c0 + Wd // 2 + 1, 2:L + 2] = 1.0
+        R = cv2.getRotationMatrix2D(((L + 4) / 2 - 0.5, (L + 4) / 2 - 0.5), a, 1.0)
+        m = cv2.warpAffine(m, R, (L + 4, L + 4), flags=cv2.INTER_NEAREST)
+        if m.sum() <= 0:
+            continue
+        m = m / m.sum()
+        m = m - m.mean() * (m > 0)
+        m = m - m.mean()
+        ks.append(m.astype(np.float32))
+    _V6_KER = ks
+    return ks
+
+
+def _v6_line_maps(rgb):
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 0.8)
+    pos = None
+    neg = None
+    for k in _v6_kernels():
+        r = cv2.filter2D(g, cv2.CV_32F, k, borderType=cv2.BORDER_REPLICATE)
+        pos = r if pos is None else np.maximum(pos, r)
+        neg = r if neg is None else np.minimum(neg, r)
+    return {"lineP": pos, "lineN": -neg}
+
+
+def _v6_maps(rgb):
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    Hh, Ss, Vv = hsv[:, :, 0].astype(int), hsv[:, :, 1].astype(int), hsv[:, :, 2].astype(int)
+    minc = rgb.min(axis=2).astype(np.float32)
+    k51 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (51, 51))
+    out = {
+        "bright": cv2.morphologyEx(minc, cv2.MORPH_TOPHAT, k51),
+        "darkV": (255.0 - hsv[:, :, 2]).astype(np.float32),
+        "lowS": (255.0 - hsv[:, :, 1]).astype(np.float32),
+    }
+    out.update(_v6_line_maps(rgb))
+    return {k: cv2.GaussianBlur(np.maximum(v, 0), (3, 3), 0) for k, v in out.items()}
+
+
+def _v6_dp(resp, k=5, lam=0.30):
+    H, W = resp.shape
+    r = resp.astype(np.float64)
+    r = (r - r.min()) / max(1e-6, r.max() - r.min())
+    neg = -r
+    INF = 1e9
+    offs = np.arange(-k, k + 1)
+    pen = lam * np.abs(offs)
+    cost = neg[:, 0].copy()
+    back = np.zeros((W, H), np.int16)
+    idxH = np.arange(H)
+    for x in range(1, W):
+        ext = np.empty(H + 2 * k, np.float64)
+        ext[:k] = INF
+        ext[k:k + H] = cost
+        ext[k + H:] = INF
+        cand = np.empty((len(offs), H), np.float64)
+        for i, o in enumerate(offs):
+            cand[i] = ext[k + o:k + o + H] + pen[i]
+        j = cand.argmin(0)
+        cost = cand[j, idxH] + neg[:, x]
+        back[x] = offs[j]
+    y = int(np.argmin(cost))
+    ys = np.zeros(W, np.int32)
+    ys[W - 1] = y
+    for x in range(W - 1, 0, -1):
+        ys[x - 1] = ys[x] + int(back[x, ys[x]])
+    return ys
+
+
+def _v6_bez(t, P0, C, P3):
+    t = np.asarray(t, np.float64)[:, None]
+    return (((1 - t) ** 3) * np.asarray(P0, float) + 3 * (1 - t) ** 2 * t * np.asarray(C, float)
+            + 3 * (1 - t) * t ** 2 * np.asarray(C, float) + (t ** 3) * np.asarray(P3, float))
+
+
+def _v6_ymodel(xq, P0, C, P3):
+    tt = np.linspace(0, 1, 601)
+    cur = _v6_bez(tt, P0, C, P3)
+    o = np.argsort(cur[:, 0])
+    xu, ui = np.unique(cur[o, 0], return_index=True)
+    return np.interp(xq, xu, cur[o, 1][ui])
+
+
+def _v6_fit(xs, yv):
+    from scipy.optimize import least_squares
+    lo = np.array([xs[0] - 45, yv[0] - 70, xs.min() - 45, -600, xs[-1] - 45, yv[-1] - 70], float)
+    hi = np.array([xs[0] + 45, yv[0] + 70, xs.max() + 45, 1000, xs[-1] + 45, yv[-1] + 70], float)
+    p0 = np.clip(np.concatenate([np.array([xs[0], yv[0]]),
+                                 np.array([0.5 * (xs.min() + xs.max()), float(np.max(yv))]),
+                                 np.array([xs[-1], yv[-1]])]), lo + 1e-6, hi - 1e-6)
+
+    def res(p):
+        return _v6_ymodel(xs, p[0:2], p[2:4], p[4:6]) - yv
+
+    r = least_squares(res, p0, bounds=(lo, hi), loss="soft_l1", f_scale=2.0, max_nfev=400)
+    return r.x, r.fun
+
+
+def _v6_sample(img, x, y):
+    H, W = img.shape
+    x = np.clip(x, 0, W - 1.001)
+    y = np.clip(y, 0, H - 1.001)
+    x0 = x.astype(np.int32); y0 = y.astype(np.int32)
+    x1 = np.minimum(x0 + 1, W - 1); y1 = np.minimum(y0 + 1, H - 1)
+    fx = x - x0; fy = y - y0
+    return (img[y0, x0] * (1 - fx) * (1 - fy) + img[y0, x1] * fx * (1 - fy)
+            + img[y1, x0] * (1 - fx) * fy + img[y1, x1] * fx * fy)
+
+
+def _v6_candidates(rgb):
+    H, W = rgb.shape[:2]
+    maps = _v6_maps(rgb)
+    out = []
+    for name, r0 in maps.items():
+        if float(np.max(r0)) <= 1e-6:
+            continue
+        r = cv2.GaussianBlur(np.maximum(r0.astype(np.float32), 0), (0, 0), 1.4)
+        ys = _v6_dp(r)
+        rv = r[ys, np.arange(W)].astype(np.float64)
+        med = float(np.median(r)); mad = float(np.median(np.abs(r - med)))
+        mad = max(mad, 0.02 * float(r.max()) + 1e-6)
+        gi = np.nonzero(rv >= float(np.percentile(rv, 30)))[0]
+        if len(gi) < 40:
+            continue
+        a, b = int(gi[0]), int(gi[-1])
+        if b - a < 0.5 * W:
+            continue
+        xs = np.arange(a, b + 1, dtype=float)
+        yv = np.convolve(ys[a:b + 1].astype(float), np.ones(9) / 9.0, mode="same")
+        yv[:4] = ys[a:a + 4]; yv[-4:] = ys[b - 3:b + 1]
+        par, fun = _v6_fit(xs, yv)
+        for _ in range(2):
+            m = _v6_ymodel(xs, par[0:2], par[2:4], par[4:6])
+            inl = np.abs(m - yv) <= 4.0
+            if inl.sum() < 60:
+                break
+            p2, f2 = _v6_fit(xs[inl], yv[inl])
+            if not np.all(np.isfinite(p2)):
+                break
+            par, fun = p2, f2
+        if not np.all(np.isfinite(par)):
+            continue
+        rms = float(np.sqrt(np.mean(fun ** 2)))
+        tt = np.linspace(0, 1, 241)
+        cur = _v6_bez(tt, par[0:2], par[2:4], par[4:6])
+        d = np.gradient(cur, axis=0)
+        nv = np.stack([-d[:, 1], d[:, 0]], 1)
+        nv /= (np.linalg.norm(nv, axis=1, keepdims=True) + 1e-9)
+        on = _v6_sample(r, cur[:, 0], cur[:, 1]).astype(np.float64)
+        off = np.mean([_v6_sample(r, cur[:, 0] + nv[:, 0] * dl, cur[:, 1] + nv[:, 1] * dl)
+                       for dl in (-10.0, -6.0, 6.0, 10.0)], axis=0)
+        out.append({
+            "response": name, "par": [float(v) for v in par], "rms": rms,
+            "con": float((on.mean() - off.mean()) / mad),
+            "con_frac": float(np.mean(on - off > mad)),
+            "span": (b - a + 1) / W, "seg": [a, b],
+            "moveX": float(par[2]) * 300.0 / W, "cur": cur,
+        })
+    return out
+
+
+def _solve_v6(rgb):
+    """v6 主估计；无可用候选返回 None（调用方回落旧轨道逻辑）。"""
+    try:
+        cs = _v6_candidates(rgb)
+    except Exception:
+        return None
+    if not cs:
+        return None
+    best = max(cs, key=lambda c: 2.0 * c["con_frac"] - 0.35 * c["rms"])
+    if best["con_frac"] < 0.40 or best["span"] < 0.45:
+        return None
+    W = rgb.shape[1]
+    par = best["par"]
+    path = _v6_bez(np.linspace(0, 1, 48), par[0:2], par[2:4], par[4:6])
+    l1 = bool(best["con_frac"] >= 0.50 and best["rms"] <= 3.5 and best["span"] >= 0.50)
+    return {"code": 0, "mode": "drag", "engine": "1024_rail_v6",
+            "segments": [], "usable_segments": 1 if l1 else 0,
+            "control": [int(round(par[2])), int(round(par[3]))],
+            "moveX": round(best["moveX"], 1),
+            "fit_score": round(float(best["rms"]), 3),
+            "coverage": round(float(best["span"]), 3),
+            "response": best["response"],
+            "con_frac": round(float(best["con_frac"]), 3),
+            "endpoints": [[round(par[0], 1), round(par[1], 1)], [round(par[4], 1), round(par[5], 1)]],
+            "l1": l1,
+            "path": [{"x": round(float(x), 1), "y": round(float(y), 1)} for x, y in path],
+            "count": len(path),
+            **_track_payload([(float(x), float(y)) for x, y in path], W)}
+
+
 def solve(img_src, mode="auto"):
     from PIL import Image
     from solver.engines._1015_drawing_canvas import DrawingCanvasSolver
@@ -184,6 +396,9 @@ def solve(img_src, mode="auto"):
     except Exception:
         rgb = None
     if rgb is not None and mode in ("auto", "drag"):
+        _r6 = _solve_v6(rgb)
+        if _r6 is not None:
+            return _r6
         best = None
         for m in rail_masks(rgb):
             ctrl, sc, path, cov = fit_rail(rgb, m)

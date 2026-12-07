@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: captcha-solver:D17
+    image: syandav8:d18
     container_name: captcha-solver
     restart: unless-stopped
     ports:
