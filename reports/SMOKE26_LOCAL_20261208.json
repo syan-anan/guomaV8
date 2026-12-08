@@ -1,0 +1,431 @@
+{
+ "base": "http://127.0.0.1:15676/solve",
+ "rows": [
+  {
+   "type": 1001,
+   "combo": "mtcaptcha/text",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 1781.1,
+   "keys": [
+    "code",
+    "text",
+    "raw",
+    "confidence",
+    "votes",
+    "agreement",
+    "fast",
+    "cost_ms",
+    "engine"
+   ]
+  },
+  {
+   "type": 1002,
+   "combo": "mtcaptcha/text",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 680.0,
+   "keys": [
+    "code",
+    "text",
+    "raw",
+    "confidence",
+    "votes",
+    "agreement",
+    "fast",
+    "cost_ms",
+    "engine"
+   ]
+  },
+  {
+   "type": 1003,
+   "combo": "mtcaptcha/text",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 1405.8,
+   "keys": [
+    "code",
+    "text",
+    "raw",
+    "confidence",
+    "votes",
+    "agreement",
+    "fast",
+    "cost_ms",
+    "engine"
+   ]
+  },
+  {
+   "type": 1004,
+   "combo": "geetest/slide",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 178.7,
+   "keys": [
+    "distance",
+    "y",
+    "track",
+    "method",
+    "confidence"
+   ]
+  },
+  {
+   "type": 1005,
+   "combo": "qingtongbu/text-click",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 932.9,
+   "keys": [
+    "points",
+    "count",
+    "total",
+    "image_width",
+    "image_height"
+   ]
+  },
+  {
+   "type": 1006,
+   "combo": "geetest/icon-click",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 2859.0,
+   "keys": [
+    "code",
+    "points",
+    "count",
+    "total",
+    "scores",
+    "engine",
+    "route"
+   ]
+  },
+  {
+   "type": 1007,
+   "combo": "yidun/word-order",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 3866.5,
+   "keys": [
+    "points",
+    "count",
+    "engine"
+   ]
+  },
+  {
+   "type": 1008,
+   "combo": "yidun/spatial",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 18.7,
+   "keys": [
+    "points",
+    "count",
+    "engine",
+    "score"
+   ]
+  },
+  {
+   "type": 1009,
+   "combo": "tianai/rotate",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 7307.8,
+   "keys": [
+    "code",
+    "angle",
+    "vendor",
+    "phi",
+    "coarse",
+    "peak",
+    "type",
+    "engine"
+   ]
+  },
+  {
+   "type": 1010,
+   "combo": "geetest/slide",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 216.5,
+   "keys": [
+    "distance",
+    "y",
+    "track",
+    "method",
+    "confidence"
+   ]
+  },
+  {
+   "type": 1011,
+   "combo": "circle/slide_long",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 18.3,
+   "keys": [
+    "code",
+    "trajectory",
+    "total_distance",
+    "total_time",
+    "steps",
+    "type",
+    "engine"
+   ]
+  },
+  {
+   "type": 1012,
+   "combo": "geetest/slide",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 164.9,
+   "keys": [
+    "distance",
+    "y",
+    "track",
+    "method",
+    "confidence"
+   ]
+  },
+  {
+   "type": 1014,
+   "combo": "geetest/icon-crush",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 41.6,
+   "keys": [
+    "swap",
+    "line",
+    "groups",
+    "method",
+    "confidence"
+   ]
+  },
+  {
+   "type": 1015,
+   "combo": "yidun/text-click-enhanced",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 535.7,
+   "keys": [
+    "points",
+    "count",
+    "total",
+    "image_width",
+    "image_height"
+   ]
+  },
+  {
+   "type": 1016,
+   "combo": "recaptcha/grid_orlov",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 123.7,
+   "keys": [
+    "points",
+    "count",
+    "engine"
+   ]
+  },
+  {
+   "type": 1017,
+   "combo": "bilibili/icon-click",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 107.8,
+   "keys": [
+    "points",
+    "count",
+    "route"
+   ]
+  },
+  {
+   "type": 1018,
+   "combo": "recaptcha/grid-split",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 5.0,
+   "keys": [
+    "points",
+    "grid_cells"
+   ]
+  },
+  {
+   "type": 1019,
+   "combo": "recaptcha/grid-independent",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 4.1,
+   "keys": [
+    "points",
+    "grid_cells"
+   ]
+  },
+  {
+   "type": 1020,
+   "combo": "yidun/jigsaw",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 143.3,
+   "keys": [
+    "distance",
+    "y",
+    "track",
+    "method",
+    "confidence"
+   ]
+  },
+  {
+   "type": 1021,
+   "combo": "recaptcha/grid_orlov",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 10.2,
+   "keys": [
+    "code",
+    "pass_through",
+    "points",
+    "count",
+    "reason",
+    "engine",
+    "hint"
+   ]
+  },
+  {
+   "type": 1022,
+   "combo": "bilibili/text-click",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 693.9,
+   "keys": [
+    "points",
+    "count",
+    "total",
+    "image_width",
+    "image_height"
+   ]
+  },
+  {
+   "type": 1023,
+   "combo": "yidun/icon-click",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 60.6,
+   "keys": [
+    "points",
+    "count"
+   ]
+  },
+  {
+   "type": 1024,
+   "combo": "tianai/curve",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 850.9,
+   "keys": [
+    "code",
+    "mode",
+    "engine",
+    "segments",
+    "usable_segments",
+    "control",
+    "moveX",
+    "fit_score",
+    "coverage",
+    "response"
+   ]
+  },
+  {
+   "type": 1025,
+   "combo": "cup/scene-click",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 258.1,
+   "keys": [
+    "code",
+    "x",
+    "y",
+    "type",
+    "engine"
+   ]
+  },
+  {
+   "type": 1026,
+   "combo": "hf/chinese_click40",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 1137.6,
+   "keys": [
+    "code",
+    "points",
+    "count",
+    "boxes",
+    "total",
+    "scores",
+    "engine"
+   ]
+  },
+  {
+   "type": 1027,
+   "combo": "hf/chinese_click40",
+   "case": "001",
+   "code": 0,
+   "message": "ok",
+   "ok": true,
+   "ms": 226.6,
+   "keys": [
+    "expression",
+    "error",
+    "tokens"
+   ]
+  }
+ ]
+}
