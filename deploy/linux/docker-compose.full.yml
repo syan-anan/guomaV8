@@ -1,0 +1,21 @@
+name: syandav8
+
+services:
+  solver:
+    build:
+      context: ../..
+      dockerfile: deploy/linux/Dockerfile.full
+    image: syandav8:d20-linux-full
+    container_name: syandav8
+    restart: unless-stopped
+    ports:
+      - "15666:15666"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "15666"
+      INFER_TIMEOUT: "120000"
+      OCR_KEEPCASE: "1"
+    volumes:
+      - ../../cnn:/app/cnn:ro
+      - ../../__cache:/app/__cache
+      - ../../logs:/app/logs

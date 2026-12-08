@@ -1,0 +1,27 @@
+# syandaV8 D20 - Linux 最小运行时依赖
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.32
+python-dotenv==1.0.1
+ddddocr==1.6.1
+opencv-python-headless==5.0.0.93
+numpy==2.5.2
+pillow==12.3.0
+onnxruntime==1.29.0
+scipy==1.18.1
+scikit-image==0.26.0
+safetensors==0.8.0
+timm==1.0.31
+open-clip-torch==4.2.2
+PyYAML==6.0.3
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+
+# rapidocr 本体用 --no-deps 单独装（见 entrypoint / Dockerfile.full），
+# 它硬依赖 opencv-python，numpy 场景下会把 headless 版覆盖成完整版。
+# 这里显式补它运行时需要的小依赖：
+pyclipper==1.4.0
+six==1.17.0
+shapely==2.2.0

@@ -1,0 +1,12 @@
+.venv/
+venv/
+cnn/
+__cache/
+logs/
+reports/
+_trash_*/
+.git/
+__pycache__/
+*.pyc
+bench_tool/
+xunlian2/
