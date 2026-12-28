@@ -25,7 +25,7 @@ try:
     def _sr(img_src, question=None):
         try:
             from solver.engines._1008_order import solve_order
-            r = solve_order(img_src)
+            r = None if question else solve_order(img_src)
             if r and r.get("count", 0) >= 2:
                 return r
         except Exception:
@@ -40,7 +40,7 @@ except Exception:
     def _sr(img_src, question=None):
         try:
             from solver.engines._1008_order import solve_order
-            r = solve_order(img_src)
+            r = None if question else solve_order(img_src)
             if r and r.get("count", 0) >= 2:
                 return r
         except Exception:
@@ -48,6 +48,8 @@ except Exception:
         return solve_spatial_reasoning(img_src, question)
 
 from config import COORD_OFFSETS
+from solver.runtime import DependencyUnavailable
+from solver.contracts import result_problem
 
 
 def detect_gap_multiscale(bg, gap):
@@ -129,6 +131,8 @@ def _rotation(img_src, aux=None):
         res = _unwrap_engine(mod.ClipRotationSolver().solve(img_src, aux=aux))
         if isinstance(res, dict) and res.get("code") == 0 and "angle" in res:
             return res
+        if isinstance(res, dict) and res.get("code") in (-502, -503, -504):
+            return res
         if isinstance(res, dict) and str(res.get("error", "")).startswith("tianai_no_disc"):
             return res
     except Exception:
@@ -142,6 +146,8 @@ def _rotation(img_src, aux=None):
 
 
 def _long_slider(img_src, gap=None):
+    if gap is None:
+        return {"code": -101, "error": "long slider requires gap image; distance was not detected"}
     mod = _engine("_1011_long_slider")
     cls = getattr(mod, "LongSliderSolver", None) or getattr(mod, "LongSliderTrajectory", None) or getattr(mod, "solve_long_slider", None)
     if cls is None: raise RuntimeError("long slider unavailable")
@@ -154,6 +160,10 @@ def _long_slider(img_src, gap=None):
         if not _gap_detected(_r):
             return {"code": -102, "error": "gap detect failed"}
         dist = float(_r.get("distance") or 0.0)
+    if dist == 0:
+        return {"trajectory": [], "total_distance": 0.0, "total_time": 0.0,
+                "steps": 0, "engine": "1011_v8", "method": _r["method"],
+                "confidence": _r["confidence"]}
     inst = cls() if callable(cls) else None
     if inst is not None and hasattr(inst, "generate_trajectory"):
         return _unwrap_engine(inst.generate_trajectory(dist))
@@ -176,7 +186,7 @@ def _match3_or_ques(img_src=None, ques=None):
         return gt4_solve(ques=ques)
     if img_src is None:
         raise RuntimeError("match3 needs image or ques")
-    if isinstance(img_src, str):
+    if not hasattr(img_src, "shape"):
         try:
             from solver.preprocess import load as _load
             _arr = _load(img_src, "bgr")
@@ -285,10 +295,13 @@ def _v8_text(img, words=None, prompt_img=None):
         from solver.engines._text_select_v8 import solve_text
         expect = len(words) if words else None
         r = solve_text(img, words=words, prompt_img=prompt_img, expect=expect)
+        if prompt_img is not None:
+            return r
         if r.get("code") == 0 and r.get("points"):
             return r
-    except Exception:
-        pass
+    except Exception as exc:
+        if prompt_img is not None:
+            return {"code": -2, "error": str(exc), "engine": "text_select_v8"}
     return None
 
 
@@ -371,7 +384,7 @@ def _click_word(img, words=None, prompt_img=None, icons=None):
             pass
     legacy = solve_click_word(img, words or [])
     v8 = _v8_text(img, words, prompt_img)
-    if prompt_img and v8 and v8.get("points"):
+    if prompt_img is not None and v8:
         # 调用方显式给了题面图：以 v8 为准（题面字不在图里，旧引擎看不到）
         return v8
     targets = list(words) if isinstance(words, (list, tuple)) else list(str(words or ""))
@@ -380,8 +393,33 @@ def _click_word(img, words=None, prompt_img=None, icons=None):
                  confident=_legacy_confident(legacy, targets) if targets else False)
 
 
+def _click_word_1015(img, words=None, prompt_img=None, icons=None):
+    result = _click_word(img, words, prompt_img, icons)
+    targets = list(words) if isinstance(words, (list, tuple)) else list(str(words or ""))
+    if targets and prompt_img is None:
+        points = (result or {}).get("points") or []
+        top_scores = (result or {}).get("scores") or []
+        if not top_scores:
+            top_scores = [float(p.get("score", 0) or 0) for p in points if isinstance(p, dict)]
+        low = len(points) < len(targets) or (bool(top_scores) and min(float(s) for s in top_scores) < .5)
+        if low:
+            try:
+                import cv2
+                from solver.engines._text_overlap import solve_overlap
+                overlap = solve_overlap(img, targets)
+            except TimeoutError:
+                raise
+            except (cv2.error, OSError):
+                overlap = None
+            if overlap and len(overlap.get("points", [])) == len(targets):
+                return overlap
+    return result
+
+
 def _word_order(img, phrase=None):
     legacy = _wo(img, phrase)
+    if not phrase:
+        return legacy
     targets = list(phrase) if phrase else []
     if targets:
         try:
@@ -395,6 +433,21 @@ def _word_order(img, phrase=None):
     # 这里以 v8 为准（真实 yidun 11/11、shumei 4/6），只有 v8 缺项才回旧路。
     return _pick(_v8_text(img, targets or None), legacy,
                  total=len(targets) if targets else None, confident=False)
+
+
+def _yidun_word(img, words=None, prompt_img=None, icons=None):
+    if words and prompt_img is None:
+        import cv2
+        from solver.engines._text_overlap import solve_overlap
+        try:
+            overlap = solve_overlap(img, words)
+        except TimeoutError:
+            raise
+        except (cv2.error, OSError):
+            overlap = None
+        if overlap:
+            return overlap
+    return _click_word(img, words, prompt_img, icons)
 
 
 def _yidun_icon(img, icons=None):
@@ -411,6 +464,7 @@ def _yidun_icon(img, icons=None):
 
 
 def _click_icon(img, icons=None, prefer_iou=False, use_clip=False):
+    fallbacks = []
     if prefer_iou and icons and 3 <= len(icons) <= 4:
         try:
             from solver.engines._icon_meituan_iou import solve_icon_iou
@@ -431,13 +485,30 @@ def _click_icon(img, icons=None, prefer_iou=False, use_clip=False):
                 return {"code": 0, "points": pts, "count": len(pts), "total": 3,
                         "engine": "icon_plate", "conf": rp.get("conf"),
                         "plate_median": rp.get("plate_median")}
-        except Exception:
-            pass
+            fallbacks.append({"engine": "icon_plate", "code": rp.get("code", -2),
+                              "error": rp.get("error") or "no target points"})
+        except Exception as exc:
+            fallbacks.append({"engine": "icon_plate", "code": -2, "error": str(exc)})
     v8 = _v8_tmpl(img, icons)
     if icons and v8 and v8.get("points"):
         # 有参考图标时以原生模板匹配为准（同域时远好于旧颜色分配）
+        if fallbacks:
+            v8["fallbacks"] = fallbacks
         return v8
-    return _pick(v8, solve_click_icon(img, icons or []))
+    if icons:
+        from solver.engines._icon_color_shape import solve_color_shape
+        colored = solve_color_shape(img, icons)
+        if colored:
+            if fallbacks:
+                colored['fallbacks'] = fallbacks
+            return colored
+    legacy = solve_click_icon(img, icons or [])
+    if isinstance(legacy, dict):
+        legacy.setdefault("engine", "legacy_icon")
+    result = _pick(v8, legacy)
+    if isinstance(result, dict) and fallbacks:
+        result["fallbacks"] = fallbacks
+    return result
 
 
 def _icon_cov(icons):
@@ -457,21 +528,22 @@ def _icon_auto(img, icons=None):
     """1006 图标点选总入口：按提示图标风格分流两套引擎。
 
     细描边（极验四代新素材，alpha 占比 < 0.22）走 v8 模板；粗实心（旧素材）走
-    plate + CLIP。首选引擎点不齐时回落到另一套，保证给满 3 个点。
+    plate + CLIP。首选引擎点不齐时尝试另一套，结果契约检查数量。
     """
     cov = _icon_cov(icons)
+    expected = len(icons) if icons else 3
     if cov is not None and cov < 0.22:
         v8 = _v8_tmpl(img, icons)
-        if v8 and len(v8.get("points") or []) >= 3:
+        if v8 and len(v8.get("points") or []) == expected:
             v8["route"] = "v8(new-icon)"
             return v8
         rp = _click_icon(img, icons, use_clip=True)
         if rp:
-            rp["route"] = "plate-fallback"
+            rp["route"] = str(rp.get("engine") or "unknown") + "(new-icon-fallback)"
         return rp
     rp = _click_icon(img, icons, use_clip=True)
-    if rp and len(rp.get("points") or []) >= 3:
-        rp["route"] = "plate(old-icon)"
+    if rp and len(rp.get("points") or []) == expected:
+        rp["route"] = str(rp.get("engine") or "unknown") + "(old-icon)"
         return rp
     v8 = _v8_tmpl(img, icons)
     if v8:
@@ -492,8 +564,13 @@ def _nit_pass(img, count, target, vlm, grid=3):
                 pts = [{"x": c["x"], "y": c["y"]} for c in r["cells"] if c["has"]]
                 return {"code": 0, "points": pts, "count": len(pts), "hits": r["hits"],
                         "cells": r["cells"], "target": target, "engine": "vlm_grid"}
-        except Exception:
-            pass
+            return {"code": -102, "error": "image decode failed"}
+        except DependencyUnavailable as exc:
+            return {"code": -502, "error": str(exc)}
+        except TimeoutError:
+            return {"code": -504, "error": "推理超时"}
+        except Exception as exc:
+            return {"code": -2, "error": str(exc)}
     return _click_pass(img, count)
 
 
@@ -512,8 +589,13 @@ def _nit_grid(img, pos, target, vlm, grid=3):
                 if not pts:
                     out["engine"] = "vlm_grid"
                 return out
-        except Exception:
-            pass
+            return {"code": -102, "error": "image decode failed"}
+        except DependencyUnavailable as exc:
+            return {"code": -502, "error": str(exc)}
+        except TimeoutError:
+            return {"code": -504, "error": "推理超时"}
+        except Exception as exc:
+            return {"code": -2, "error": str(exc)}
     return solve_nine_grid(img, pos)
 
 
@@ -548,7 +630,9 @@ def _pass1021(img, count=3, target=None, vlm=None, grid=3, **kw):
     try:
         r = _nit_pass(img, count, target, vlm, grid)
     except Exception as e:
-        r = {"code": 0, "points": [], "reason": "engine_error: %s" % e}
+        return {"code": -2, "error": str(e)}
+    if r.get("code", 0) != 0:
+        return r
     eng = str(r.get("engine") or "")
     pts = []
     for p in (r.get("points") or []):
@@ -609,7 +693,7 @@ REGISTRY = {
     1012: {"name": "极验-四代滑动", "fn": lambda bg, gap=None, **kw: _handle_slide(bg, gap)},
     1015: {"name": "极验-四代选汉字",
            "fn": lambda img, words=None, prompt_img=None, icons=None, **kw:
-           _click_word(img, words, prompt_img, icons)},
+           _click_word_1015(img, words, prompt_img, icons)},
     1016: {"name": "极验-四代点过",
            "fn": lambda img, count=3, target=None, vlm=None, grid=3, **kw:
            _nit_pass(img, count, target, vlm, grid)},
@@ -625,7 +709,7 @@ REGISTRY = {
            _pass1021(img, count, target, vlm, grid)},
     1022: {"name": "易盾-点字",
            "fn": lambda img, words=None, prompt_img=None, icons=None, **kw:
-           _click_word(img, words, prompt_img, icons)},
+           _yidun_word(img, words, prompt_img, icons)},
     1023: {"name": "易盾-点图标",
            "fn": lambda img, icons=None, **kw: _yidun_icon(img, icons)},
     # 新增：之前闲置的引擎
@@ -746,10 +830,21 @@ def solve(type_code: int, **params) -> dict:
             return {"code": -1, "error": f"不支持的题型: {type_code}"}
         return _solve_unknown(type_code, params)
     try:
+        from solver.preprocess import image_bytes
+        import os
+        for key in ("img", "bg", "gap", "aux", "prompt_img"):
+            value = params.get(key)
+            if isinstance(value, (str, bytes, bytearray, memoryview, os.PathLike)):
+                params[key] = image_bytes(value)
+        if params.get("icons"):
+            params["icons"] = [image_bytes(value) if isinstance(value,
+                (str, bytes, bytearray, memoryview, os.PathLike)) else value for value in params["icons"]]
         result = entry["fn"](**params)
+        if not isinstance(result, dict):
+            return {"code": -500, "error": "engine result must be an object", "type": type_code}
         result = _apply_offset(type_code, result)
         if isinstance(result, dict) and result.get("code") not in (None, 0):
-            msg = str(result.get("error") or "")
+            msg = str(result.get("error") or result.get("message") or result.get("msg") or "")
             low = msg.lower()
             if "load fail" in low or "解码失败" in msg or "decode" in low:
                 return _json_safe({"code": -102, "error": msg or "image decode failed",
@@ -759,7 +854,10 @@ def solve(type_code: int, **params) -> dict:
             except Exception:
                 inner = -2
             return _json_safe({"code": inner, "error": msg or "solver failed",
-                               "type": type_code})
+                               "type": type_code, "data": result})
+        problem = result_problem(type_code, _json_safe(result), params)
+        if problem:
+            return _json_safe({"code": -2, "error": problem, "type": type_code, "data": result})
         out = {"code": 0, "type": type_code, "name": entry["name"], "data": result}
         if auto:
             out["auto_routed"] = True

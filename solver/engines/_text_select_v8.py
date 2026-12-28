@@ -22,6 +22,8 @@ _LOCK = threading.Lock()
 _PIPE = None
 _VENDOR = pathlib.Path(__file__).resolve().parents[2] / "vendor" / "text_select"
 _FONT_CANDIDATES = [
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     r"C:\Windows\Fonts\simhei.ttf",
     r"C:\Windows\Fonts\msyh.ttc",
     r"C:\Windows\Fonts\simsun.ttc",
@@ -337,6 +339,25 @@ def _split_strip(rgb, n):
     if n <= 0:
         n = 0
     g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    if n <= 0 and rgb.shape[0] >= 12:
+        h, w = g.shape
+        inset = max(1, h // 15)
+        projection = (g[inset:h - inset] < 180).sum(axis=0).astype(float)
+        smooth = np.convolve(projection, np.ones(3) / 3, mode="same")
+        threshold = float(np.quantile(smooth, 0.23))
+        margin = max(8, int(h * 0.45))
+        low = np.nonzero(smooth[margin:w - margin] <= threshold)[0] + margin
+        groups = np.split(low, np.nonzero(np.diff(low) > 1)[0] + 1) if len(low) else []
+        valleys = sorted((min(group, key=lambda x: smooth[x]) for group in groups if len(group)),
+                         key=lambda x: smooth[x])
+        cuts = []
+        for x in valleys:
+            if all(abs(x - cut) >= h * 0.5 for cut in cuts):
+                cuts.append(int(x))
+        cuts = [0] + sorted(cuts) + [w]
+        widths = np.diff(cuts)
+        if 2 <= len(widths) <= 12 and widths.min() >= h * 0.4 and widths.max() <= 2 * widths.min():
+            return [rgb[:, a:b] for a, b in zip(cuts, cuts[1:])]
     ink = 255 - g  # 深色字 -> 高值
     col = (ink > 60).sum(axis=0).astype(float)
     if col.max() > 0:
@@ -365,6 +386,10 @@ def solve_text(img, words=None, prompt_img=None, max_targets=12, rot_sweep=True,
     """文字点选：目标字由 words（字符串/列表）或 prompt_img 提供。"""
     pipe = get_pipe()
     rgb = _load_rgb(img)
+    pr_rgb = _load_rgb(prompt_img) if prompt_img is not None else None
+    prompt_parts = _split_strip(pr_rgb, int(expect or 0)) if pr_rgb is not None else []
+    if not expect and 2 <= len(prompt_parts) <= max_targets:
+        expect = len(prompt_parts)
     dets = detect(img, cls=0)
     dets = _dedupe_dets(dets)
     if expect and len(dets) < expect:
@@ -386,11 +411,10 @@ def solve_text(img, words=None, prompt_img=None, max_targets=12, rot_sweep=True,
     if not dets:
         return {"code": -1, "error": "no_target_detected"}
     if prompt_img is not None:
-        pr_rgb = _load_rgb(prompt_img)
         prompt_rgbs = []
         # 题面条：只有知道目标个数时才按墨迹切段（切段保住原生字体）；
         # 不知道个数就回到检测题面字的老路，避免把两个粘连字切错。
-        parts = _split_strip(pr_rgb, int(expect)) if expect else []
+        parts = prompt_parts
         prompt_rgbs = [p for p in parts if p is not None and p.size]
         if not prompt_rgbs:
             # 未知目标个数时用低阈值 + 去重：题面条里小字/淡字常被 0.25 阈值漏掉
@@ -425,7 +449,8 @@ def solve_text(img, words=None, prompt_img=None, max_targets=12, rot_sweep=True,
     by_center = {(d["cx"], d["cy"]): [d["x1"], d["y1"], d["x2"], d["y2"]] for d in dets}
     boxes = [by_center.get((p["x"], p["y"])) for p in pts]
     return {"code": 0 if pts else -2, "points": pts, "count": len(pts), "boxes": boxes,
-            "total": len(prompt_rgbs), "scores": scores, "engine": "text_select_v8"}
+            "total": len(prompt_rgbs), "scores": scores, "engine": "text_select_v8",
+            "prompt_source": "image_segmentation" if prompt_img is not None else "words"}
 
 
 def solve_templates(img, templates, max_targets=16):

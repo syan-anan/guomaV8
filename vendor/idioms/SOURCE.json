@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/pwxcoo/chinese-xinhua",
+  "ref": "master",
+  "immutable_commit": null,
+  "fetched": "2026-12-11",
+  "source": "data/idiom.json",
+  "source_sha256": "1d4b4f454ce1c416d6a1ab2369d6e66c0ff99e04390172eef70790499e21ce19",
+  "words": 29502,
+  "words_sha256": "f6ede69039f57128a4e49148e2c7f6b2c3c43e2a93893e4db28f836722538ebc",
+  "license": "MIT",
+  "use": "General four-character lexicon; no image labels or coordinates."
+}

@@ -1,0 +1,931 @@
+{
+  "date": "2026-12-11",
+  "frozen_previous_evidence_retained": [
+    {
+      "case_id": "1011_no_gap_boundary",
+      "type": 1011,
+      "status": "failed",
+      "cause": "缺少gap，两个无gap检测器都没有有效检测；保留-101，数值oracle仍未匹配。",
+      "next_step": "提供拼图图像或原点；仅有背景无法可靠确定移动距离。",
+      "input": {
+        "id": "1011_no_gap_boundary",
+        "type": 1011,
+        "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+        "gap_image": null,
+        "extra": {},
+        "oracle": {
+          "kind": "slide",
+          "value": 118,
+          "tolerance": 5
+        },
+        "domain": "diagnostic-real",
+        "note": "Missing optional gap must infer visible distance or reject; silent 10px is wrong."
+      },
+      "actual": {
+        "code": -101,
+        "message": "long slider requires gap image; distance was not detected",
+        "type": 1011,
+        "name": "长滑块专用",
+        "data": {
+          "code": -101,
+          "error": "long slider requires gap image; distance was not detected"
+        },
+        "conf": 0.0,
+        "cost_ms": 4.3
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1011_no_gap_boundary"
+    },
+    {
+      "case_id": "1016_semantic_bus",
+      "type": 1016,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1016_semantic_bus",
+        "type": 1016,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1016,
+        "name": "极验-四代点过",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 5764.9
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1016_semantic_bus"
+    },
+    {
+      "case_id": "1018_semantic_bus",
+      "type": 1018,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1018_semantic_bus",
+        "type": 1018,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1018,
+        "name": "极验-四代九宫格",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 5828.3
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1018_semantic_bus"
+    },
+    {
+      "case_id": "1019_semantic_bus",
+      "type": 1019,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1019_semantic_bus",
+        "type": 1019,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1019,
+        "name": "极验-三代九宫格",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 2626.5
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1019_semantic_bus"
+    },
+    {
+      "case_id": "1026_semantic_bus",
+      "type": 1026,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1026_semantic_bus",
+        "type": 1026,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 5352.4
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1026_semantic_bus"
+    }
+  ],
+  "development_ocr_failures": [
+    {
+      "id": 12,
+      "type": 1001,
+      "font": "arial.ttf",
+      "truth": "geglI",
+      "before": "gegl",
+      "after": "gegl",
+      "regressed": false,
+      "gained": false
+    }
+  ],
+  "indistinguishable_glyph": {
+    "font": "arial.ttf",
+    "size": 28,
+    "characters": "lI",
+    "same_ink_shape": true,
+    "same_gray_pixels": true,
+    "shapes": [
+      [
+        20,
+        2
+      ],
+      [
+        20,
+        2
+      ]
+    ]
+  },
+  "sealed_ocr_failures": {
+    "failures": [
+      {
+        "id": 5,
+        "type": 1003,
+        "font": "times.ttf",
+        "size": 29,
+        "truth": "YUEzB",
+        "base": "YUHHZB",
+        "before": "YUezb",
+        "after": "YUEzb",
+        "before_match": false,
+        "after_match": false,
+        "category": "case_only",
+        "line_active": true,
+        "boxes": [
+          [
+            19,
+            16,
+            20,
+            19
+          ],
+          [
+            40,
+            16,
+            21,
+            19
+          ],
+          [
+            62,
+            16,
+            15,
+            19
+          ],
+          [
+            80,
+            22,
+            11,
+            13
+          ],
+          [
+            93,
+            16,
+            17,
+            19
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "yuezb",
+            "confidence": 0.94721,
+            "segmentable": true,
+            "key": "yuezb"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "yuezb",
+            "confidence": 0.95586,
+            "segmentable": true,
+            "key": "yuezb"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "YUEzb",
+            "confidence": 0.95218,
+            "segmentable": true,
+            "key": "yuezb"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "yuezb",
+            "confidence": 0.92941,
+            "segmentable": true,
+            "key": "yuezb"
+          }
+        ],
+        "unfamiliar_font": false
+      },
+      {
+        "id": 8,
+        "type": 1003,
+        "font": "trebuc.ttf",
+        "size": 25,
+        "truth": "UVCjBO",
+        "base": "UVCiBO",
+        "before": "UvCjBO",
+        "after": "UvCjBO",
+        "before_match": false,
+        "after_match": false,
+        "category": "case_only",
+        "line_active": true,
+        "boxes": [
+          [
+            21,
+            16,
+            12,
+            18
+          ],
+          [
+            35,
+            16,
+            14,
+            18
+          ],
+          [
+            51,
+            16,
+            13,
+            18
+          ],
+          [
+            65,
+            16,
+            7,
+            23
+          ],
+          [
+            76,
+            16,
+            11,
+            18
+          ],
+          [
+            89,
+            16,
+            15,
+            18
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "uvcjbo",
+            "confidence": 0.93179,
+            "segmentable": true,
+            "key": "uvcjbo"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "UvcjBo",
+            "confidence": 0.93864,
+            "segmentable": true,
+            "key": "uvcjbo"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "UvCjBO",
+            "confidence": 0.90708,
+            "segmentable": true,
+            "key": "uvcjbo"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "UvCjBO",
+            "confidence": 0.91913,
+            "segmentable": true,
+            "key": "uvcjbo"
+          }
+        ],
+        "unfamiliar_font": true
+      },
+      {
+        "id": 9,
+        "type": 1001,
+        "font": "georgia.ttf",
+        "size": 25,
+        "truth": "0lS8ih",
+        "base": "OIS8H",
+        "before": "olS8ih",
+        "after": "olS8ih",
+        "before_match": false,
+        "after_match": false,
+        "category": "character_content",
+        "line_active": true,
+        "boxes": [
+          [
+            20,
+            22,
+            13,
+            13
+          ],
+          [
+            34,
+            16,
+            6,
+            19
+          ],
+          [
+            42,
+            17,
+            12,
+            18
+          ],
+          [
+            56,
+            17,
+            13,
+            18
+          ],
+          [
+            71,
+            17,
+            6,
+            18
+          ],
+          [
+            77,
+            16,
+            14,
+            19
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "ols8ih",
+            "confidence": 0.96954,
+            "segmentable": true,
+            "key": "o|s8|h"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "ols8ih",
+            "confidence": 0.97711,
+            "segmentable": true,
+            "key": "o|s8|h"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "olS8ih",
+            "confidence": 0.95668,
+            "segmentable": true,
+            "key": "o|s8|h"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "0lS8ih",
+            "confidence": 0.92482,
+            "segmentable": true,
+            "key": "0|s8|h"
+          }
+        ],
+        "unfamiliar_font": true
+      },
+      {
+        "id": 11,
+        "type": 1003,
+        "font": "cambriab.ttf",
+        "size": 37,
+        "truth": "ZAaNh",
+        "base": "ZAaINh",
+        "before": "Zaanh",
+        "after": "Zaanh",
+        "before_match": false,
+        "after_match": false,
+        "category": "case_only",
+        "line_active": true,
+        "boxes": [
+          [
+            20,
+            17,
+            19,
+            25
+          ],
+          [
+            40,
+            17,
+            24,
+            25
+          ],
+          [
+            65,
+            24,
+            18,
+            18
+          ],
+          [
+            86,
+            17,
+            22,
+            25
+          ],
+          [
+            110,
+            16,
+            20,
+            26
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "zaanh",
+            "confidence": 0.95211,
+            "segmentable": true,
+            "key": "zaanh"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "zaanh",
+            "confidence": 0.99803,
+            "segmentable": true,
+            "key": "zaanh"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "zaanh",
+            "confidence": 0.96379,
+            "segmentable": true,
+            "key": "zaanh"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "zAaNh",
+            "confidence": 0.95858,
+            "segmentable": true,
+            "key": "zaanh"
+          }
+        ],
+        "unfamiliar_font": true
+      },
+      {
+        "id": 17,
+        "type": 1003,
+        "font": "georgia.ttf",
+        "size": 29,
+        "truth": "EAtKqe",
+        "base": "EAUKe",
+        "before": "EAUKe",
+        "after": "EAUKe",
+        "before_match": false,
+        "after_match": false,
+        "category": "missing_or_extra_characters",
+        "line_active": false,
+        "boxes": null,
+        "readings": [],
+        "unfamiliar_font": true
+      },
+      {
+        "id": 23,
+        "type": 1003,
+        "font": "segoeui.ttf",
+        "size": 25,
+        "truth": "xXbI",
+        "base": "XXKbI",
+        "before": "XXKbI",
+        "after": "XXKbI",
+        "before_match": false,
+        "after_match": false,
+        "category": "missing_or_extra_characters",
+        "line_active": true,
+        "boxes": [
+          [
+            20,
+            22,
+            10,
+            13
+          ],
+          [
+            31,
+            17,
+            13,
+            18
+          ],
+          [
+            47,
+            16,
+            11,
+            19
+          ],
+          [
+            62,
+            17,
+            2,
+            18
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "xxb",
+            "confidence": 0.95254,
+            "segmentable": false,
+            "key": "xxb"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "xxb",
+            "confidence": 0.95348,
+            "segmentable": false,
+            "key": "xxb"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "xXb",
+            "confidence": 0.95993,
+            "segmentable": false,
+            "key": "xxb"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "xXb",
+            "confidence": 0.89787,
+            "segmentable": false,
+            "key": "xxb"
+          }
+        ],
+        "unfamiliar_font": false
+      },
+      {
+        "id": 27,
+        "type": 1001,
+        "font": "cambriab.ttf",
+        "size": 29,
+        "truth": "TDA9",
+        "base": "TJA9",
+        "before": "tda9",
+        "after": "tda9",
+        "before_match": false,
+        "after_match": false,
+        "category": "case_only",
+        "line_active": true,
+        "boxes": [
+          [
+            20,
+            16,
+            17,
+            19
+          ],
+          [
+            39,
+            16,
+            18,
+            19
+          ],
+          [
+            58,
+            16,
+            19,
+            19
+          ],
+          [
+            78,
+            16,
+            15,
+            19
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "Tda9",
+            "confidence": 0.95067,
+            "segmentable": true,
+            "key": "tda9"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "tda9",
+            "confidence": 0.97666,
+            "segmentable": true,
+            "key": "tda9"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "TDa9",
+            "confidence": 0.89568,
+            "segmentable": true,
+            "key": "tda9"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "TdA9",
+            "confidence": 0.96067,
+            "segmentable": true,
+            "key": "tda9"
+          }
+        ],
+        "unfamiliar_font": true
+      },
+      {
+        "id": 35,
+        "type": 1003,
+        "font": "cambriab.ttf",
+        "size": 29,
+        "truth": "HEDGK",
+        "base": "HUBDGK",
+        "before": "hedGk",
+        "after": "hedGk",
+        "before_match": false,
+        "after_match": false,
+        "category": "case_only",
+        "line_active": true,
+        "boxes": [
+          [
+            20,
+            16,
+            19,
+            19
+          ],
+          [
+            41,
+            16,
+            14,
+            19
+          ],
+          [
+            58,
+            16,
+            18,
+            19
+          ],
+          [
+            78,
+            16,
+            17,
+            19
+          ],
+          [
+            97,
+            16,
+            19,
+            19
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "HEDgk",
+            "confidence": 0.93168,
+            "segmentable": true,
+            "key": "hedgk"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "hedgk",
+            "confidence": 0.98628,
+            "segmentable": true,
+            "key": "hedgk"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "hEDgk",
+            "confidence": 0.92228,
+            "segmentable": true,
+            "key": "hedgk"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "HEDGk",
+            "confidence": 0.93443,
+            "segmentable": true,
+            "key": "hedgk"
+          }
+        ],
+        "unfamiliar_font": true
+      },
+      {
+        "id": 42,
+        "type": 1001,
+        "font": "comic.ttf",
+        "size": 41,
+        "truth": "nD6iAfT",
+        "base": "WD6AFT",
+        "before": "nd6iaft",
+        "after": "nD6iafT",
+        "before_match": false,
+        "after_match": false,
+        "category": "case_only",
+        "line_active": true,
+        "boxes": [
+          [
+            22,
+            28,
+            17,
+            22
+          ],
+          [
+            44,
+            18,
+            23,
+            32
+          ],
+          [
+            72,
+            18,
+            20,
+            32
+          ],
+          [
+            99,
+            19,
+            5,
+            30
+          ],
+          [
+            109,
+            18,
+            24,
+            31
+          ],
+          [
+            138,
+            16,
+            17,
+            36
+          ],
+          [
+            159,
+            18,
+            27,
+            31
+          ]
+        ],
+        "readings": [
+          {
+            "form": "raw",
+            "engine": "default",
+            "text": "nD6iAfT",
+            "confidence": 0.9955,
+            "segmentable": true,
+            "key": "nd6|aft"
+          },
+          {
+            "form": "raw",
+            "engine": "beta",
+            "text": "nd6iaft",
+            "confidence": 0.99838,
+            "segmentable": true,
+            "key": "nd6|aft"
+          },
+          {
+            "form": "spaced",
+            "engine": "default",
+            "text": "nD6iAfT",
+            "confidence": 0.99295,
+            "segmentable": true,
+            "key": "nd6|aft"
+          },
+          {
+            "form": "spaced",
+            "engine": "beta",
+            "text": "nd6iaft",
+            "confidence": 0.97926,
+            "segmentable": true,
+            "key": "nd6|aft"
+          }
+        ],
+        "unfamiliar_font": true
+      }
+    ],
+    "categories": {
+      "case_only": 6,
+      "character_content": 1,
+      "missing_or_extra_characters": 2
+    },
+    "note": "Read-only diagnosis after sealed evaluation; no runtime/oracle changes based on these failures."
+  },
+  "next_steps": [
+    "先修跨字体大小写仲裁：未见字体的高度参考与可信OCR冲突处理，避免直接扩模板迎合当前答案。",
+    "窄末尾字符和复杂部件布局：检查分割拒绝原因，用另一批独立样本验证召回。",
+    "O/0与I/l的图像证据不足时输出不确定性；完全相同像素不靠固定答案猜测。",
+    "外部视觉权限和缺gap输入问题沿用原证据；配置或输入改变后再复验。"
+  ],
+  "prior_stability_limits": "旋转冷启动、手势误差余量、重复字顺序和Linux字体域限制参见第二轮报告；本轮未扩大验证范围。"
+}

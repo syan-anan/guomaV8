@@ -505,6 +505,7 @@ def solve_click_icon(img_src, icon_templates):
         assigned_pos.append((cx, cy))
         used_tmpl.add(i)
         points.append({"x": int(cx), "y": int(cy), "conf": round(float(score), 4), "index": i})
+    points.sort(key=lambda p: p['index'])
     return {"points": points, "count": len(points)}
 def solve_click_pass(img_src, count=3):
     img = load_to_cv(img_src)

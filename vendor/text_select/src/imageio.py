@@ -67,7 +67,11 @@ def load_rgb(source) -> np.ndarray:
             return _bytes_to_rgb(fetch_url(text))
         if text.strip().lower().startswith("data:"):
             return _bytes_to_rgb(decode_base64(text))
-        return _bytes_to_rgb(Path(text).read_bytes())
+        try:
+            is_file = Path(text).is_file()
+        except (OSError, ValueError):
+            is_file = False
+        return _bytes_to_rgb(Path(text).read_bytes() if is_file else decode_base64(text))
     raise TypeError(f"不支持的图像输入类型: {type(source)}")
 
 

@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-12",
+  "indistinguishable_pixels": {
+    "font": "arial.ttf",
+    "size": 28,
+    "characters": "lI",
+    "same_ink_shape": true,
+    "same_gray_pixels": true,
+    "shapes": [
+      [
+        20,
+        2
+      ],
+      [
+        20,
+        2
+      ]
+    ]
+  },
+  "sealed_previous": [
+    {
+      "id": 23,
+      "font": "segoeui.ttf",
+      "size": 25,
+      "truth": "xXbI",
+      "after": "XXKbI",
+      "base": "XXKbI"
+    }
+  ],
+  "sealed2": [
+    {
+      "id": 2,
+      "font": "candara.ttf",
+      "size": 33,
+      "truth": "SlPZPLN",
+      "after": "SIPZPLN",
+      "base": "SWPZPLN"
+    },
+    {
+      "id": 14,
+      "font": "georgia.ttf",
+      "size": 37,
+      "truth": "XwmrjRD",
+      "after": "XWmmjRD",
+      "base": "XWmmjRD"
+    },
+    {
+      "id": 17,
+      "font": "corbel.ttf",
+      "size": 37,
+      "truth": "ImFvzaV",
+      "after": "lmFvzaV",
+      "base": "WmmFVZa"
+    },
+    {
+      "id": 23,
+      "font": "calibri.ttf",
+      "size": 41,
+      "truth": "IqBteCe",
+      "after": "lqBteCe",
+      "base": "IcBLeCe"
+    },
+    {
+      "id": 24,
+      "font": "constan.ttf",
+      "size": 29,
+      "truth": "K5V05",
+      "after": "K5Vo5",
+      "base": "K5VO5"
+    },
+    {
+      "id": 39,
+      "font": "calibri.ttf",
+      "size": 25,
+      "truth": "BAIJHK",
+      "after": "BAUHK",
+      "base": "BAUHK"
+    },
+    {
+      "id": 41,
+      "font": "corbel.ttf",
+      "size": 25,
+      "truth": "RhrhTIQ",
+      "after": "RhrhTlQ",
+      "base": "RhhTIO"
+    }
+  ],
+  "sealed3": [
+    {
+      "id": 0,
+      "font": "arialbd.ttf",
+      "size": 29,
+      "truth": "1TBI3",
+      "after": "1TBl3",
+      "base": "1TBH3"
+    },
+    {
+      "id": 3,
+      "font": "segoeuib.ttf",
+      "size": 33,
+      "truth": "0V7ATom",
+      "after": "OV7ATQ",
+      "base": "OV7ATQ"
+    },
+    {
+      "id": 9,
+      "font": "timesbd.ttf",
+      "size": 25,
+      "truth": "WcswsM",
+      "after": "WeSwSM",
+      "base": "WeSwSM"
+    },
+    {
+      "id": 27,
+      "font": "segoeuib.ttf",
+      "size": 41,
+      "truth": "oXbImaq",
+      "after": "oXblmaq",
+      "base": "XDH24"
+    },
+    {
+      "id": 47,
+      "font": "courbd.ttf",
+      "size": 37,
+      "truth": "XMLlRF",
+      "after": "XMHJRF",
+      "base": "XMHJRF"
+    }
+  ],
+  "next_work": [
+    "宽合并块的拆分假设",
+    "未见字体的部件/数字内容混淆",
+    "像素完全相同时的不确定性标记"
+  ],
+  "limits": "有限离线样本；不代表线上厂商提交成功率；Linux/容器字体域未复验"
+}

@@ -1,205 +1,75 @@
-# syandaV8 D19 -- 独立部署指南
+# syandaV8 D21 — 部署指南
 
-> 本项目完全自包含，复制到任何服务器即可直接运行，无需修改代码。
+Docker 配置使用 Python 3.12，本工作站使用 Python 3.14.6 完成验证。离线模型、配置和字形库由 models.manifest.json 管理，共 254 项、2,954,371,231 字节；另需 Python 依赖和运行缓存空间。建议为全部题型准备至少 4 GiB 内存；只跑 OCR 的用量不代表全部题型用量。
 
-## 目录
+## 本地运行
 
-1. [项目完整性清单](#1)
-2. [系统要求](#2)
-3. [Linux/macOS 快速部署](#3)
-4. [Windows 部署](#4)
-5. [Docker 部署](#5)
-6. [环境变量配置](#6)
-7. [验证部署](#7)
-8. [故障排查](#8)
-9. [性能参考](#9)
+进入项目根目录后执行：
 
----
-
-## 1. 项目完整性清单
-
-`
-syandaV8/
-├── run.py                    # 启动入口 (764B)
-├── config.py                 # 全局配置 (1388B)
-├── requirements.txt          # Python 依赖 (226B)
-├── .env.example              # 环境变量模板 (322B)
-├── start.bat                 # Windows 一键启动
-├── Dockerfile                # Docker 构建文件
-├── docker-compose.yml        # Docker Compose
-├── README.md                 # 项目说明
-├── USAGE.md                  # 使用手册
-│
-├── api/                      # API 服务层
-│   ├── server.py             # FastAPI 主服务 (9292B)
-│   └── response.py           # 统一响应格式 (848B)
-│
-├── solver/                   # 求解引擎
-│   ├── registry.py           # 题型注册表+路由
-│   ├── ocr.py                # OCR 引擎 (双模型)
-│   ├── click.py              # 点选求解 (12674B)
-│   ├── slide.py              # 滑动求解
-│   ├── logic.py / trajectory.py
-│   ├── preprocess.py         # 图像预处理
-│   └── engines/              # 9个独立题型引擎
-│
-└── cnn/                      # ONNX 模型 (~24MB)
-    ├── crnn2_ocr.onnx        # CRNN2 模型 (15.6MB)
-    ├── crnn63_ocr.onnx       # CRNN63 模型 (8.4MB)
-    └── crnn63_ocr.json       # 词表映射
-`
-
-**关键特性：**
-- 所有路径基于 __file__ 动态锚定，无外部硬编码路径
-- 模型文件内嵌在 cnn/ 目录中
-- 可放在任意位置，无需修改任何代码
-- 全部缓存走 __cache/，不占系统盘
-
----
-
-## 2. 系统要求
-
-| 项目 | 要求 |
-|------|------|
-| 操作系统 | Linux (Ubuntu 20+/Debian 11+), macOS 12+, Windows Server 2016+ |
-| Python | >= 3.10 (推荐 3.10-3.12) |
-| 内存 | >= 2 GB RAM |
-| 磁盘 | >= 500 MB (模型 + 运行时缓存) |
-| CPU | x86_64 或 ARM64 |
-| GPU | 不需要，纯CPU推理 |
-
----
-
-## 3. Linux/macOS 快速部署
-
-`ash
-# 上传到服务器
-scp -r syandaV8/ root@your-server:/opt/
-
-# SSH登录并进入目录
-cd /opt/syandaV8
-
-# 创建虚拟环境
-python3 -m venv .venv
-source .venv/bin/activate
-
-# 安装依赖（国内镜像加速）
-pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-
-# 配置（可选）
-cp .env.example .env
-
-# 启动服务
-python run.py               # 前台启动
-# nohup python run.py > logs/server.log 2>&1 &  # 后台
-
-# 验证
-curl http://localhost:15666/
-`
-
-**预期返回：**
-`json
-{"code":0,"message":"ok","data":{"service":"syandaV8","version":"D19","types":26,"status":"running"}}
-`
-
----
-
-## 4. Windows 部署
-
-### 方式一：命令行
-
-`powershell
-cd H:\syandaV8
+~~~powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python run.py
-`
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe run.py
+~~~
 
-### 方式二：一键启动
+Linux 使用 .venv/bin/python，依赖清单使用 deploy/linux/requirements-linux.txt，并按 deploy/linux/Dockerfile.full 安装 rapidocr-onnxruntime。Linux 文字匹配需要中文字体；容器已加入 fonts-wqy-microhei。macOS 和 ARM64 未在本次验证范围内。
 
-双击运行 start.bat，自动创建venv、安装依赖、启动服务。
+需要配置时复制 .env.example 为 .env。默认监听 0.0.0.0:15666。Windows start.bat 也可启动；修改配置后重启服务。
 
----
+## 日常电脑的低资源配置
 
-## 5. Docker 部署
+~~~dotenv
+CPU_THREADS=1
+INFER_WORKERS=1
+INFER_QUEUE_LIMIT=1
+PRELOAD_MODE=none
+PROCESS_PRIORITY=below_normal
+~~~
 
-`ash
-cd /opt/syandaV8
-docker compose up -d --build
-docker compose logs -f
-curl http://localhost:15666/
-`
+默认值是 2 个 CPU 工作线程、2 个排队名额、每模型 2 个计算线程和 core 预热（只预热 OCR）。VLM 始终使用独立的单工作线程池。上述设置限制并发和计算线程；本机服务没有硬内存上限。大模型首次使用仍会增加内存。Windows 默认使用低于普通的进程优先级。
 
-常用命令：
-| 命令 | 作用 |
-|------|------|
-| docker compose down | 停止服务 |
-| docker compose restart | 重启服务 |
-| docker compose ps | 查看状态 |
+INFER_TIMEOUT 默认 120000 毫秒，一次请求的排队、重试和批量各项共享预算。队列满返回 -503；超时返回 -504。运行中的原生推理无法被强杀，超时后继续占用名额，避免请求反复超时导致无界堆积。
 
-默认内存限制 2GB，可按需修改 docker-compose.yml。
+## Linux Docker
 
----
+~~~bash
+cd deploy/linux
+./build.sh thin
+./up.sh thin
+./smoke.sh
+~~~
 
-## 6. 环境变量配置
+thin 把依赖装入 deploy/linux/venv 挂载目录，首次需要网络。依赖版本和 Python ABI 的标记只在安装、校验全部通过后写入；中断后下次启动自动重试。full 使用 ./build.sh full、./up.sh full，依赖放在镜像内。
 
-复制 .env.example 为 .env 后编辑：
+Compose 默认限制 2 CPU 和 4 GiB 内存。根目录 Compose 是另一套单镜像部署，容器名为 captcha-solver；deploy/linux thin 的容器名为 syandaV8，full 为 syandav8，二者都默认占用 15666，选择一套运行。
 
-| 变量 | 默认值 | 说明 |
-|------|--------|------|
-| HOST | 0.0.0.0 | 监听地址 |
-| PORT | 15666 | 服务端口 |
-| OCR_RETRY | 3 | OCR重试次数 |
-| ADMIN_KEY | changeme | API管理密钥 |
-| LOG_LEVEL | info | 日志级别 |
-| CACHE_LIMIT | 1000 | 缓存条目上限 |
-| INFER_TIMEOUT | 30000 | 推理超时毫秒 |
-| RATE_LIMIT_PER_MINUTE | 120 | 每分钟请求限制(0=不限) |
+D21 在 D20.1 基础上合入 ddddocr 训练所得 clean-line OCR 路由与模型（+128 个 onnx，离线清单 254 项）；本地 Docker 已构建 D21 thin 镜像并在湖北 160.202.254.65:15666 上线。镜像大小以实际构建为准。
 
----
+## 验证
 
-## 7. 验证部署
+~~~bash
+python tools/check_models.py
+python tools/check_models.py --deep
+python tools/smoke.py --base-url http://127.0.0.1:15666
+python tools/smoke.py --base-url http://127.0.0.1:15666 --regression
+~~~
 
-`ash
-curl http://localhost:15666/           # 健康检查
-curl http://localhost:15666/types     # 题型列表（应有26种）
-curl http://localhost:15666/metrics   # 监控指标
-`
+/health 表示进程可响应；/ready 检查离线资源大小和元数据引用；--deep 进一步串行校验 SHA-256。/types 必须有 26 个唯一编号；这不等同于 26 型真实准确率。/metrics 的 ok_rate 是接口成功率。
 
----
+固定合成 OCR 集共 8 张，升级前后输出一致 8/8，真实答案完全正确 6/8。--regression 默认检查基线一致；加 --strict-answers 会因两张原有漏字返回失败。真实素材格式和评测命令见 tests/fixtures/README.md；限制 200 例和 50 MiB，不要求保留大批训练素材。
 
-## 8. 故障排查
+## VLM 边界
 
-### ImportError / ModuleNotFoundError
-- 确认已激活虚拟环境：source .venv/bin/activate
-- 重新安装：pip install -r requirements.txt
+使用 extra.target 的 1016/1018/1019/1026 等语义选择需配置 VLM_URL、VLM_MODEL、VLM_KEY。extra.positions 已经是调用方给出的格位答案，只转换坐标；1021 无图挑战透传，不计入准确率。
 
-### 端口被占用
-- 修改 .env 中的 PORT 为其他端口
-- 或 kill 占用进程
+/ready 不主动联网验证 VLM。VLM 连接、认证、空返回或解析失败返回 -502，超时返回 -504，不伪装成“无目标”。客户端超时应稍大于服务端预算。
 
-### 模型加载失败
-- 确认 cnn/ 目录下有两个 .onnx 文件（总大小约 24MB）
-- 检查 onnxruntime：python -c "import onnxruntime; print(onnxruntime.__version__)" (>=1.15.0)
+## 排错和升级
 
-### libgomp/libgtk 缺失 (Linux Docker)
-`ash
-apt-get install -y libglib2.0-0 libsm6 libxext6 libxrender-dev libgbm1 libgomp1
-`
+- /ready 为 503：查看 problems，确认 cnn、vendor、字形库、外置 .data 和 models.manifest.json 完整。
+- 依赖导入失败：确认正在使用项目虚拟环境和固定 requirements，避免混用系统 Python。
+- -429：降低请求频率。所有识别入口共享每 IP 限流；批量按条数、重试按申请次数计数。
+- -503：等待现有任务完成；先查看 /metrics 的 inference 队列，再按服务器资源决定并发。
+- 模型分片：自动校验顺序、大小及 SHA-256，临时文件拼接完成后原子替换缓存；不修改原分片。
 
-### 内存不足 (< 2GB)
-- 设置 SWAP：allocate -l 2G /swapfile && swapon /swapfile
-
----
-
-## 9. 性能参考
-
-| 场景 | 延迟 | 并发 |
-|------|------|------|
-| OCR 识别 (单次) | 30-100ms | 100+ QPS |
-| 滑动识别 (单次) | 50-200ms | 50+ QPS |
-| 点选识别 (单次) | 80-300ms | 30+ QPS |
-| 批量识别 (50张) | 2-5s | 取决于并发 |
-
-*版本：D19 | 支持题型：26种 | 最后更新：2026-12-07*
+本次升级说明、验证范围与回滚清单见 reports/UPDATE_D20_1_20261211.md。当前工作站未构建 Docker 镜像，也未更新线上服务。

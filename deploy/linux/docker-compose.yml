@@ -5,10 +5,11 @@ services:
     build:
       context: ../..
       dockerfile: deploy/linux/Dockerfile
-    image: syandav8:d20
+    image: syandav8:d21
     container_name: syandaV8
     restart: unless-stopped
     mem_limit: 4g
+    cpus: 2.0
     ports:
       - "15666:15666"
     environment:
@@ -16,6 +17,10 @@ services:
       PORT: "15666"
       INFER_TIMEOUT: "120000"
       OCR_KEEPCASE: "1"
+      CPU_THREADS: "2"
+      INFER_WORKERS: "2"
+      INFER_QUEUE_LIMIT: "2"
+      PRELOAD_MODE: "core"
     volumes:
       - ../../cnn:/app/cnn:ro
       - ../../solver:/app/solver:ro

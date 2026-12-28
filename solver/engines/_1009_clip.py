@@ -55,18 +55,26 @@ def _load_model():
     if _MODEL is not None:
         return _MODEL
     import torch
-    import open_clip
+    from config import CPU_THREADS
+    torch.set_num_threads(CPU_THREADS)
+    from open_clip.factory import get_model_config
+    from open_clip.model import _build_vision_tower
+    from open_clip.transform import image_transform_v2, PreprocessCfg
     import timm
     from safetensors.torch import load_file
 
-    m, _, tf_clip = open_clip.create_model_and_transforms("ViT-B-32", pretrained=None)
-    sd = torch.load(_ensure(VISUAL), map_location="cpu")
-    vis = m.visual
-    vis.load_state_dict({k: v.float() for k, v in sd.items()}, strict=True)
+    cfg_clip = get_model_config("ViT-B-32")
+    with torch.device("meta"):
+        vis = _build_vision_tower(cfg_clip["embed_dim"], cfg_clip["vision_cfg"])
+    sd = torch.load(_ensure(VISUAL), map_location="cpu", mmap=True, weights_only=True)
+    vis.load_state_dict({k: v.float() for k, v in sd.items()}, strict=True, assign=True)
+    del sd
+    tf_clip = image_transform_v2(PreprocessCfg(size=SIZE), is_train=False)
     vis.eval()
 
-    dino = timm.create_model("vit_small_patch14_dinov2.lvd142m",
-                             pretrained=False, num_classes=0, img_size=SIZE)
+    with torch.device("meta"):
+        dino = timm.create_model("vit_small_patch14_dinov2.lvd142m",
+                                 pretrained=False, num_classes=0, img_size=SIZE)
     dsd = load_file(DINO_CKPT)
     pe = dsd["pos_embed"]
     if pe.shape[1] != dino.pos_embed.shape[1]:
@@ -77,14 +85,18 @@ def _load_model():
         grid = F.interpolate(grid, size=(tgt, tgt), mode="bicubic", align_corners=False)
         dsd["pos_embed"] = torch.cat(
             [cls, grid.permute(0, 2, 3, 1).reshape(1, tgt * tgt, -1)], dim=1)
-    dino.load_state_dict(dsd, strict=False)
+    dino.load_state_dict(dsd, strict=False, assign=True)
+    if any(p.is_meta for p in dino.parameters()):
+        raise RuntimeError("rotation model weights incomplete")
+    del dsd
     dino.eval()
 
     cfg = timm.data.resolve_data_config({}, model=dino)
     cfg["input_size"] = (3, SIZE, SIZE)
     tf_dino = timm.data.create_transform(**cfg, is_training=False)
     try:
-        torch.set_num_threads(min(16, os.cpu_count() or 8))
+        from config import CPU_THREADS
+        torch.set_num_threads(CPU_THREADS)
     except Exception:
         pass
     _MODEL = (vis, dino, tf_clip, tf_dino)
@@ -181,15 +193,15 @@ def _feats(base_bgr, angles):
     from PIL import Image
     vis, dino, tf_clip, tf_dino = _load_model()
     rgb = cv2.cvtColor(_square(base_bgr, 256), cv2.COLOR_BGR2RGB)
-    pils = [Image.fromarray(_rot(rgb, float(a)) if a else rgb) for a in angles]
-    ac = [tf_clip(p) for p in pils]
-    ad = [tf_dino(p) for p in pils]
     fc, fd = [], []
     with torch.inference_mode():
-        for i in range(0, len(ac), 45):
-            fc.append(vis(torch.stack(ac[i:i + 45])).float().numpy())
-        for i in range(0, len(ad), 45):
-            fd.append(dino(torch.stack(ad[i:i + 45])).float().numpy())
+        from solver.runtime import remaining_time
+        for i in range(0, len(angles), 8):
+            remaining_time()
+            pils = [Image.fromarray(_rot(rgb, float(a)) if a else rgb) for a in angles[i:i + 8]]
+            fc.append(vis(torch.stack([tf_clip(p) for p in pils])).float().numpy())
+            remaining_time()
+            fd.append(dino(torch.stack([tf_dino(p) for p in pils])).float().numpy())
     l2 = lambda x: x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-8)
     return l2(np.concatenate(fc, 0).astype(np.float32)), l2(np.concatenate(fd, 0).astype(np.float32))
 
@@ -272,7 +284,13 @@ class ClipRotationSolver:
                     "data": {"angle": round(float(angle), 1), "vendor": vendor,
                              "phi": round(float(phi), 1), "coarse": round(float(phi0), 1),
                              "peak": round(float(max(p1.max(), p2.max())), 3)}}
+        except TimeoutError:
+            return {"code": -504, "error": "rotation inference timed out", "engine": "1009_ens2_i"}
+        except MemoryError:
+            return {"code": -503, "error": "rotation model exceeded memory budget", "engine": "1009_ens2_i"}
         except Exception as e:
+            if "alloc_cpu" in str(e) or "allocate memory" in str(e).lower():
+                return {"code": -503, "error": "rotation model exceeded memory budget", "engine": "1009_ens2_i"}
             return self._fallback(src, "exception:%s" % str(e)[:40])
 
     def _fallback(self, src, why):

@@ -1,10 +1,10 @@
-# syandaV8 D20 — 验证码识别服务（26 型 · 离线可跑）
+# syandaV8 D21 — 验证码识别服务（26 型）
 
 ## 这个项目是什么
 
 一个**自托管的验证码识别 HTTP 服务**，覆盖 26 种常见验证码：文字 OCR、滑块拼图、文字/图标点选、九宫格、旋转校准、轨迹拖动、描边、算术题等。
 
-- 全部模型与字形库随仓库分发，**clone 下来不需要联网下载权重**
+- 离线识别所需模型与字形库随仓库分发；使用 `extra.target` 的语义选择依赖单独配置的 VLM 服务
 - 单机 CPU 可跑，无需 GPU
 - 统一 JSON 接口，返回坐标/距离/角度/文本，方便脚本直接消费
 
@@ -44,7 +44,7 @@
 
 ## 目录结构
 
-```
+```text
 api/             HTTP 层（FastAPI）
 solver/          识别引擎与注册表
 solver/engines/  各题型实现
@@ -61,9 +61,9 @@ config.py        端口/超时/限流配置
 
 ### 1. 环境
 
-- Python **3.12+**
+- Python **3.12+**；本机验证使用 3.14.6，Docker 配置使用 3.12
 - 内存 ≥ 4 GB（1009/1006 会加载 CLIP + DINOv2）
-- 首次 `pip install` 约 1.1 GB（含 CPU 版 torch）
+- 安装空间随平台轮子而变；离线资源清单共 254 项、约 2.75 GiB，另需依赖与缓存空间
 
 ### 2. 安装
 
@@ -84,10 +84,10 @@ python run.py          # 默认 0.0.0.0:15666
 
 ```bash
 curl http://127.0.0.1:15666/health
-# {"code":0,"message":"ok","data":{"service":"syandaV8","version":"D20","types":26,"status":"running"}}
+# {"code":0,"message":"ok","data":{"service":"syandaV8","version":"D21","types":26,"status":"running"}}
 
 curl http://127.0.0.1:15666/ready
-# {"ready":true,"version":"D20","problems":[]}
+# {"ready":true,"version":"D21","problems":[]}
 ```
 
 ### 5. 第一个识别请求
@@ -114,9 +114,9 @@ with urllib.request.urlopen(req, timeout=60) as r:
 | GET | `/health` | 健康检查 |
 | GET | `/ready` | 就绪检查（模型缺失返回 503） |
 | GET | `/types` | 26 型清单与参数 |
-| GET | `/metrics` | 请求计数、平均耗时、ok_rate |
+| GET | `/metrics` | 请求计数、平均耗时、接口成功率、推理队列占用 |
 | POST | `/solve` | 主识别接口 |
-| POST | `/solve/retry?attempts=3` | 多尺度重试，取最高置信度 |
+| POST | `/solve/retry?attempts=3` | 暂时性引擎错误重试，首次成功即返回 |
 | POST | `/batch_solve` | 批量（≤50） |
 | POST | `/apiv1/ocr` | 表单式 OCR（image, type） |
 | POST | `/apiv1/slide` | 表单式滑块（bg, gap） |
@@ -137,7 +137,7 @@ with urllib.request.urlopen(req, timeout=60) as r:
 }
 ```
 
-- `code`：0 成功，-2 参数/引擎错误，-101 参数缺失，-429 限流，-504 超时
+- `code`：0 成功，-1 题型不支持，-2 参数/引擎错误，-101 参数缺失，-102 图片解码失败，-429 限流，-500 内部错误，-502 VLM 依赖不可用，-503 队列已满，-504 超时
 - 点选：`data.points[{x,y}]`
 - 单点：`data.x/data.y`
 - 旋转：`data.angle`
@@ -162,28 +162,36 @@ with urllib.request.urlopen(req, timeout=60) as r:
 
 **点选**：按 `data.points` 顺序点击；坐标基于原图，无需缩放。
 
-**九宫格**：`extra.positions` 传 1–9 的格位编号，返回对应中心坐标。
+**九宫格**：`extra.positions` 传 1–9 的已知格位答案，只转换为中心坐标；传 `extra.target` 才请求 VLM 识别语义目标。`/types` 标注离线、VLM 与透传模式。
 
 **旋转**：返回 `data.angle`；不同厂商方向约定不同，引擎已按 vendor 处理。
 
-**超时建议**：滑块/OCR 10–30s；1016/1018/1019 走 VLM 逐格，建议 ≥60s；1009 首次加载 10–12s。
+**超时**：`INFER_TIMEOUT` 默认 120000 毫秒；单请求、重试和批量内各项共享截止时间。VLM 逐格请求可能较慢，客户端超时应稍大于服务端预算。已经运行的本地推理不能强杀，超时后仍占用原队列名额直至实际结束。
 
-**限流**：默认 120 请求/分钟/IP，超了返回 `-429`。
+**限流**：默认 120 次/分钟/IP，覆盖所有识别入口；批量按条数、重试按申请次数计数。超过返回 `-429`。
+
+**低资源运行**：默认 2 个 CPU 推理工作线程、最多 2 个排队任务、每模型 2 个计算线程；VLM 使用独立单工作线程队列。日常电脑可设置 `CPU_THREADS=1`、`INFER_WORKERS=1`、`INFER_QUEUE_LIMIT=1`、`PRELOAD_MODE=none`。Windows 默认降低进程优先级；这些设置控制计算并发，不是硬内存上限。默认 `core` 只预热 OCR，大模型首次使用时加载。
+
+**检查边界**：`/ready` 检查离线资源大小及元数据引用，不代表真实识别正确，也不探测 VLM 可达性；`python tools/check_models.py --deep` 才检查全量 SHA-256。`/metrics` 的 `ok_rate` 仅表示接口成功率。
 
 ## Docker（Linux）
 
 ```bash
 cd deploy/linux
-./build.sh thin        # 镜像约 182 MB
+./build.sh thin        # 构建当前版本
 ./up.sh thin           # 首次启动会装依赖到挂载卷
 ./smoke.sh
 ```
 
-- thin：镜像 182 MB，`venv` 在宿主机 `deploy/linux/venv`
-- full：`./build.sh full`，依赖打进镜像（约 1.1 GB），适合离线服务器
+- thin：依赖在宿主机 `deploy/linux/venv`；安装中断后自动重试并校验固定版本
+- full：`./build.sh full`，依赖打进镜像；构建完成后可搬运到离线服务器
 - `cnn/`、`solver/`、`vendor/`、`__cache/` 均以挂载方式提供
 
-## 实测成绩（D20 账本）
+## 历史实测成绩（D20 账本 / D21 OCR 增量）
+
+以下为历史不同 cohort 的记录，D20.1/D21 未重新采集完整真实样本集，不能用接口冒烟结果代替准确率复测。当前固定合成 OCR 样本 8 张，升级前后输出一致 8/8，答案完全正确 6/8；两张既有漏字案例保留。
+
+D21 变更：clean-line OCR（1001/1002/1003）换用 ddddocr 字体盲测训练所得 crnn66 多路投票路由（1001 四路 + 平票置信度破平、1002 四路、1003 八路），六盲测 **9188/9600（95.71%）**；其余 23 型未改。详见 reports/TRAINING_20261216.md。
 
 判定线：`n>=20` 且 `>=85%`，真实素材/厂商判定。
 
@@ -223,13 +231,25 @@ cd deploy/linux
 
 | 现象 | 原因/处理 |
 |---|---|
-| `/ready` 返回 503 | 模型缺失或 0 字节，检查 `cnn/` 挂载 |
+| `/ready` 返回 503 | 查看 `problems` 并运行 `tools/check_models.py`；检查模型、外置张量、配置与字形库挂载 |
 | `code:-2 missing positional argument` | 该题型参数没传（1005/1006/1007/1018/1019） |
 | `code:-101` | 参数格式错误，检查 base64/extra |
-| `-429` | 触发限流，降低频率或分 IP |
+| `-429` | 触发限流，降低请求频率 |
+| `-503` | 运行与排队名额耗尽，稍后重试 |
+| `-502` | VLM 连接、认证或返回内容无效；核对 VLM 配置 |
 | 1009 首次很慢 | 加载 CLIP+DINOv2，之后正常 |
-| 1016/1018/1019 超时 | VLM 逐格，调大客户端 timeout |
+| 1016/1018/1019 超时 | 核对 VLM 服务和共享截止时间，再匹配客户端 timeout |
 | PowerShell 传大 base64 失败 | 用 `[Text.Encoding]::UTF8.GetBytes($json)` 或 curl/python |
+
+## 回归验证
+
+~~~bash
+python -m unittest discover -s tests -v
+python tools/smoke.py --base-url http://127.0.0.1:15666 --regression
+python tools/check_models.py --deep
+~~~
+
+默认合成回归对照已有基线；加 `--strict-answers` 要求全部真实答案正确，目前两张已知漏字会失败。真实素材评测格式见 [tests/fixtures/README.md](tests/fixtures/README.md)，最多 200 例、50 MiB，结果按题型、厂商及真实/合成来源分组。
 
 ## 模型说明
 

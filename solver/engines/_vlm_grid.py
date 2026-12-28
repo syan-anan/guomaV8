@@ -2,9 +2,9 @@
 """VLM 逐格判定后端（可选）：题面给文字目标时，逐格问本地 VLM「这一格是否包含 X」。
 
 设计：
-- 无 target / 无 vlm_url → 抛 ValueError，由调用方回落原引擎（零回归）。
+- 无 target → 参数错误；有 target 时使用配置的 VLM 端点。
 - 有 target → 返回命中格子编号与格子中心坐标，顺序按 1..9。
-- 单次调用 timeout=20s、重试 2 次（历史教训：单请求挂死会拖死整批）。
+- 单次调用最多 20s；共享 API 总期限，失败显式返回依赖/超时错误。
 """
 from __future__ import annotations
 
@@ -13,13 +13,17 @@ import json
 import os
 import time
 import urllib.request
+import urllib.error
+import socket
 
 import cv2
 import numpy as np
+from solver.runtime import remaining_time, DependencyUnavailable
 
 DEFAULT_URL = os.getenv("VLM_URL", "http://127.0.0.1:15721/v1/chat/completions")
 DEFAULT_MODEL = os.getenv("VLM_MODEL", "cn:deepseek-v4.1-flash")
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+_RESPONSES_URLS = set()
 
 Q_CELL = ("这一格图里有没有{t}？{h}"
           "用 JSON 回答：{{\"has\":true或false,\"frac\":{t}占本格面积百分比整数0-100}}。只输出 JSON。")
@@ -46,27 +50,73 @@ Q_CELL_ONE = ("这是验证码图片中的第 {i} 个候选区域。"
 
 def _post(png, question, url, model, retries=2, timeout=20):
     b64 = base64.b64encode(png).decode()
-    body = {
+    image_url = f"data:image/png;base64,{b64}"
+    use_responses = url.rstrip('/').endswith('/responses') or url in _RESPONSES_URLS
+    if use_responses and url.rstrip('/').endswith('/chat/completions'):
+        url = url.rstrip('/')[:-len('chat/completions')] + 'responses'
+    chat_body = {
         "model": model,
         "messages": [{"role": "user", "content": [
             {"type": "text", "text": question},
-            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
+            {"type": "image_url", "image_url": {"url": image_url}},
         ]}],
-        "max_tokens": 16,
+        "max_tokens": 128,
         "temperature": 0,
     }
-    data = json.dumps(body).encode()
-    for _ in range(retries + 1):
+    responses_body = {"model": model, "input": [{"role": "user", "content": [
+        {"type": "input_text", "text": question},
+        {"type": "input_image", "image_url": image_url},
+    ]}], "max_output_tokens": 256, "store": False}
+    failure = None
+    attempt = 0
+    while attempt <= retries:
+        data = json.dumps(responses_body if use_responses else chat_body).encode()
+        request_timeout = remaining_time(timeout)
         try:
             req = urllib.request.Request(url, data=data, headers={
                 "Authorization": "Bearer " + os.getenv("VLM_KEY", "sk-local"),
                 "Content-Type": "application/json"})
-            with _OPENER.open(req, timeout=timeout) as r:
-                j = json.loads(r.read().decode("utf-8"))
-            return j["choices"][0]["message"]["content"] or ""
-        except Exception:
-            time.sleep(1)
-    return ""
+            with _OPENER.open(req, timeout=request_timeout) as r:
+                j = json.loads(r.read(1 << 20).decode("utf-8"))
+            if use_responses:
+                if j.get("error") or j.get("status") in ("failed", "incomplete", "cancelled"):
+                    raise ValueError("incomplete response")
+                content = ''.join(part.get('text', '') for item in j.get('output', [])
+                    if item.get('type') == 'message' for part in item.get('content', [])
+                    if part.get('type') == 'output_text')
+            else:
+                content = j["choices"][0]["message"]["content"]
+            if not isinstance(content, str) or not content.strip():
+                raise ValueError("empty content")
+            return content
+        except urllib.error.HTTPError as exc:
+            error_code = ''
+            try:
+                detail = json.loads(exc.read(65536).decode('utf-8'))
+                error_code = str((detail.get('error') or {}).get('code') or detail.get('code') or '')
+            except (ValueError, AttributeError, TypeError):
+                pass
+            if not use_responses and exc.code == 400 and error_code == 'chat_completions_disabled' and url.rstrip('/').endswith('/chat/completions'):
+                _RESPONSES_URLS.add(url)
+                url = url.rstrip('/')[:-len('chat/completions')] + 'responses'
+                use_responses = True
+                continue
+            safe_code = error_code if error_code.replace('_', '').isalnum() else ''
+            failure = DependencyUnavailable(f"VLM 请求失败 (HTTP {exc.code})" + (f": {safe_code}" if safe_code else ''))
+            if exc.code not in (429, 500, 502, 503, 504):
+                break
+        except (TimeoutError, socket.timeout) as exc:
+            failure = TimeoutError("VLM 请求超时")
+        except urllib.error.URLError as exc:
+            failure = (TimeoutError("VLM 请求超时") if isinstance(exc.reason, (TimeoutError, socket.timeout))
+                       else DependencyUnavailable("VLM 不可用"))
+        except (ValueError, KeyError, IndexError, TypeError):
+            failure = DependencyUnavailable("VLM 不可用或返回格式错误")
+        if attempt < retries:
+            time.sleep(remaining_time(1))
+        attempt += 1
+    remaining_time()
+    raise failure or DependencyUnavailable("VLM 不可用")
 
 
 def _png(im):
@@ -76,20 +126,28 @@ def _png(im):
 
 def _parse_has(rep):
     import re as _re
-    if not rep:
-        return (False, 0)
-    low = rep.lower()
-    frac = 0
-    m = _re.search(r'"frac"\s*:\s*(\d+)', low)
-    if m:
-        frac = int(m.group(1))
-    if '"has"' in low:
-        return ("true" in low, frac)
-    if "true" in low:
-        return (True, frac)
-    if "false" in low:
-        return (False, frac)
-    return ("有" in rep, frac)
+    if not isinstance(rep, str) or not rep.strip():
+        raise DependencyUnavailable("VLM 返回内容为空")
+    text = rep.strip()
+    match = _re.search(r"\{.*?\}", text, _re.S)
+    if match:
+        try:
+            result = json.loads(match.group())
+            if not isinstance(result.get("has"), bool):
+                raise ValueError("has must be a boolean")
+            frac = max(0, min(100, int(result.get("frac", 0))))
+            return result["has"], frac
+        except (ValueError, TypeError):
+            raise DependencyUnavailable("VLM 返回内容无法判定") from None
+    if text.lower() in ("true", "有", "是"):
+        return True, 0
+    if text.lower() in ("false", "没有", "否"):
+        return False, 0
+    raise DependencyUnavailable("VLM 返回内容无法判定")
+
+
+def _vote_has(votes):
+    return sum(votes) * 2 > len(votes)
 
 
 def _grid_bounds(gray, n, axis):
@@ -131,6 +189,7 @@ def solve_grid(img, target, url=None, model=None, grid=3, upscale=2, fracthr=0, 
     cells, hits = [], []
     for r in range(grid):
         for c in range(grid):
+            remaining_time()
             x0, x1 = xs[c], xs[c + 1]
             y0, y1 = ys[r], ys[r + 1]
             pad = 2
@@ -152,27 +211,18 @@ def solve_grid(img, target, url=None, model=None, grid=3, upscale=2, fracthr=0, 
                 q = q + _h
             has, frac = False, 0
             _nv = max(1, int(votes))
-            if _nv >= 3:
-                _need = _nv // 2 + 1
-                _yes = _used = 0
-                for _v in range(_nv):
-                    _has, _frac = _parse_has(_post(_png(tile), q, url, model))
-                    _used += 1
-                    frac = max(frac, _frac)
-                    if _has and (mode != "frac" or _frac > fracthr):
-                        _yes += 1
-                    # 剩余票已无法改变多数 -> 提前停
-                    if _yes >= _need or (_used - _yes) >= _need:
-                        break
-                has = _yes >= _need
-            else:
-                for _v in range(_nv):
-                    _has, _frac = _parse_has(_post(_png(tile), q, url, model))
-                    frac = max(frac, _frac)
-                    if _has and (mode != "frac" or _frac > fracthr):
-                        has = True
-                    elif not _has:
-                        has = False
+            _votes = []
+            for _v in range(_nv):
+                _has, _frac = _parse_has(_post(_png(tile), q, url, model))
+                frac = max(frac, _frac)
+                _votes.append(1 if (_has and (mode != "frac" or _frac > fracthr)) else 0)
+            _yes = sum(_votes)
+            if _nv > 1 and 0 < _yes < len(_votes):
+                _has, _frac = _parse_has(_post(_png(tile), q, url, model))
+                frac = max(frac, _frac)
+                _votes.append(1 if (_has and (mode != "frac" or _frac > fracthr)) else 0)
+                _yes = sum(_votes)
+            has = _vote_has(_votes)
             cells.append({"idx": idx, "x": (x0 + x1) // 2, "y": (y0 + y1) // 2,
                           "has": has, "frac": frac})
             if has:

@@ -154,6 +154,54 @@ def _glow_track(img):
     return None
 
 
+def _glow_envelope_path(mask, A, B):
+    """Recover a broad U-shaped tube from its exterior silhouette."""
+    from scipy.ndimage import gaussian_filter1d, median_filter
+    xs = np.flatnonzero(mask.any(axis=0))
+    if len(xs) < 100 or np.any(np.diff(xs) != 1):
+        return None
+    top = np.array([np.flatnonzero(mask[:, x])[0] for x in xs])
+    bottom = np.array([np.flatnonzero(mask[:, x])[-1] for x in xs])
+    jump = int(np.argmin(np.diff(top)))
+    if jump < 8:
+        return None
+    widths = (bottom - top + 1)[:jump]
+    width = float(np.median(widths))
+    if not (12 <= width <= 60) or np.diff(top)[jump] > -2 * width:
+        return None
+    if np.quantile(np.abs(widths - width), .75) > .4 * width:
+        return None
+    kernel = max(5, round(width * .55)) | 1
+    sigma = max(1., width * .108)
+    top = np.rint(gaussian_filter1d(median_filter(top.astype(float), size=kernel), sigma)).astype(int)
+    bottom = np.rint(gaussian_filter1d(median_filter(bottom.astype(float), size=kernel), sigma)).astype(int)
+    filled = np.zeros_like(mask)
+    for x, lo, hi in zip(xs, top, bottom):
+        filled[lo:hi + 1, x] = 255
+    radius = max(4, round(width * .4))
+    eroded = cv2.erode(filled, cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
+                                                       (2 * radius + 1, 2 * radius + 1)))
+    contours, _ = cv2.findContours(eroded, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not contours:
+        return None
+    contour = max(contours, key=len)[:, 0, :].astype(float)
+    ia = int(np.argmin(np.linalg.norm(contour - A, axis=1)))
+    ib = int(np.argmin(np.linalg.norm(contour - B, axis=1)))
+    if ia > ib:
+        ia, ib = ib, ia
+    routes = [contour[ia:ib + 1], np.concatenate((contour[ib:], contour[:ia + 1]))]
+    path = max(routes, key=lambda p: np.linalg.norm(np.diff(p, axis=0), axis=1).sum())
+    if np.linalg.norm(np.diff(path, axis=0), axis=1).sum() < len(xs) * 1.5:
+        return None
+    path = np.array([path[max(0, i - 4):i + 5].mean(axis=0) for i in range(len(path))])
+    if np.linalg.norm(path[0] - A) > np.linalg.norm(path[-1] - A):
+        path = path[::-1]
+    if max(np.linalg.norm(path[0] - A), np.linalg.norm(path[-1] - B)) > width:
+        return None
+    selected = np.concatenate((path[::4], path[-1:]))
+    return np.round(selected, 1).tolist()
+
+
 def solve_gesture(src):
     img = _rd(src)
     V = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[:, :, 2]
@@ -268,8 +316,12 @@ def solve_gesture(src):
     if not best:
         return {"code": -1, "msg": "gesture: no track found"}
     _, A, B, eng, mask = best[0], best[1], best[2], best[3], best[4]
+    path = _glow_envelope_path(mask, A, B) if eng.startswith('glow-') else None
+    if path:
+        A, B = path[0], path[-1]
+        eng += '+envelope'
     return {"code": 0, "data": {
-        "path": _skel_path(mask, A, B),
+        "path": path or _skel_path(mask, A, B),
         "start": [round(A[0],1), round(A[1],1)],
         "end":   [round(B[0],1), round(B[1],1)],
         "engine": "1025_track/gesture/" + eng}}
@@ -354,6 +406,63 @@ def _bg_edges(b):
     g = cv2.GaussianBlur(g, (3,3), 0)
     return cv2.Canny(g, 40, 110)
 
+
+def _avoid_path(img, start, target, radius=10):
+    import heapq
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    blocked = np.zeros(gray.shape, np.uint8)
+    boxes = []
+    min_side = max(12, min(gray.shape) * 0.1)
+    for candidate in (((hsv[:, :, 1] < 100) & (hsv[:, :, 2] > 200)),
+                      ((hsv[:, :, 1] < 100) & (gray < 65))):
+        candidate = cv2.morphologyEx(candidate.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+        count, _, stats, _ = cv2.connectedComponentsWithStats(candidate, 8)
+        for index in range(1, count):
+            x, y, width, height, area = map(int, stats[index])
+            if not (12 <= width <= 60 and 12 <= height <= 60 and area >= 70):
+                continue
+            if min(width, height) < min_side or max(width, height) > 2 * min(width, height):
+                continue
+            if x <= 2 or y <= 2 or x + width >= img.shape[1] - 2 or y + height >= img.shape[0] - 2:
+                continue
+            if x - 3 <= target[0] <= x + width + 3 and y - 3 <= target[1] <= y + height + 3:
+                continue
+            boxes.append([x, y, width, height])
+            blocked[max(0, y - 2):y + height + 2, max(0, x - 2):x + width + 2] = 1
+    clearance = radius + 2
+    blocked = cv2.dilate(blocked, np.ones((2 * clearance + 1, 2 * clearance + 1), np.uint8))
+    height, width = gray.shape
+    origin = tuple(map(lambda value: int(round(value)), start))
+    goal = tuple(map(lambda value: int(round(value)), target))
+    if any(not (0 <= x < width and 0 <= y < height) or blocked[y, x] for x, y in (origin, goal)):
+        return None, boxes
+    costs, parents = {origin: 0.0}, {origin: None}
+    queue = [(math.dist(origin, goal), 0.0, origin)]
+    while queue and len(parents) <= 100000:
+        _, cost, point = heapq.heappop(queue)
+        if cost != costs.get(point):
+            continue
+        if point == goal:
+            path = [point]
+            while path[-1] != origin:
+                path.append(parents[path[-1]])
+            path.reverse()
+            return [[float(x), float(y)] for x, y in path], boxes
+        x, y = point
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            nx, ny = x + dx, y + dy
+            if not (0 <= nx < width and 0 <= ny < height) or blocked[ny, nx]:
+                continue
+            if dx and dy and (blocked[y, nx] or blocked[ny, x]):
+                continue
+            next_cost = cost + math.hypot(dx, dy)
+            if next_cost < costs.get((nx, ny), float('inf')):
+                costs[(nx, ny)] = next_cost
+                parents[(nx, ny)] = point
+                heapq.heappush(queue, (next_cost + math.dist((nx, ny), goal), next_cost, (nx, ny)))
+    return None, boxes
+
 def solve_avoid(src, aux=None):
     img = _rd(src)
     if aux is None:
@@ -413,9 +522,15 @@ def solve_avoid(src, aux=None):
     best, _m = top[pick]
     _, cx, cy, ang, size = best
     tgt = [round(cx, 1), round(cy, 1)]
+    path, obstacles = _avoid_path(img, [20, 140], tgt)
+    if path is None:
+        return {"code": -2, "msg": "avoid: no collision-free path", "engine": "1025_track/avoid"}
+    path[-1] = tgt
     return {"code": 0, "data": {
         "target": tgt,
-        "path": [[20, 140], tgt],
+        "path": path,
+        "obstacles": obstacles,
+        "clearance_radius": 10,
         "start": [20, 140],
         "end": tgt,
         "engine": "1025_track/avoid/%s" % pick}}

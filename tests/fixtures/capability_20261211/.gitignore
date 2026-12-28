@@ -1,0 +1,6 @@
+# Public sample pixels remain local. Do not redistribute provider samples.
+*
+!.gitignore
+!cases.json
+!PROVENANCE.md
+!SHA256SUMS.json

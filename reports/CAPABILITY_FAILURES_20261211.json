@@ -1,0 +1,7589 @@
+{
+  "date": "2026-12-11",
+  "version": "D20.1",
+  "inference_changed": false,
+  "manifest_sha256": "349b977f4e510c444c40f9a6c1e7245ca62721ffb4beccad9fcfe33b385e6cb7",
+  "failures": [
+    {
+      "case_id": "1001_synthetic_0",
+      "type": 1001,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-13"
+      ],
+      "cause": "Raw CRNN character/case/length mismatch confirmed by diagnostic",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1001_0.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "aB7xQ"
+      },
+      "measure": {
+        "actual": "aB7XO",
+        "expected": "aB7xQ"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1001,
+        "name": "英数混合",
+        "data": {
+          "code": 0,
+          "text": "aB7XO",
+          "raw": "aB7XO",
+          "confidence": 0.9629,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 1393.8
+        },
+        "conf": 0.9629,
+        "cost_ms": 1448.2
+      },
+      "evidence": "logs/capability_20261211/results.json#1001_synthetic_0"
+    },
+    {
+      "case_id": "1001_synthetic_2",
+      "type": 1001,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-13"
+      ],
+      "cause": "Raw CRNN character/case/length mismatch confirmed by diagnostic",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1001_2.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "4pN8r"
+      },
+      "measure": {
+        "actual": "4PN8r",
+        "expected": "4pN8r"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1001,
+        "name": "英数混合",
+        "data": {
+          "code": 0,
+          "text": "4PN8r",
+          "raw": "4PN8r",
+          "confidence": 0.948,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 42.7
+        },
+        "conf": 0.948,
+        "cost_ms": 56.5
+      },
+      "evidence": "logs/capability_20261211/results.json#1001_synthetic_2"
+    },
+    {
+      "case_id": "1002_ocr_02",
+      "type": 1002,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-13"
+      ],
+      "cause": "Raw CRNN character/case/length mismatch confirmed by diagnostic",
+      "input": {
+        "image": "tests/fixtures/synthetic_ocr/ocr_02.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": ""
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "269130"
+      },
+      "measure": {
+        "actual": "26930",
+        "expected": "269130"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1002,
+        "name": "纯数字",
+        "data": {
+          "code": 0,
+          "text": "26930",
+          "raw": "26930",
+          "confidence": 0.9943,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 16.5
+        },
+        "conf": 0.9943,
+        "cost_ms": 25.6
+      },
+      "evidence": "logs/capability_20261211/results.json#1002_ocr_02"
+    },
+    {
+      "case_id": "1002_ocr_08",
+      "type": 1002,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-13"
+      ],
+      "cause": "Raw CRNN character/case/length mismatch confirmed by diagnostic",
+      "input": {
+        "image": "tests/fixtures/synthetic_ocr/ocr_08.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": ""
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "316644"
+      },
+      "measure": {
+        "actual": "3166",
+        "expected": "316644"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1002,
+        "name": "纯数字",
+        "data": {
+          "code": 0,
+          "text": "3166",
+          "raw": "3166a",
+          "confidence": 0.8675,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 16.6
+        },
+        "conf": 0.8675,
+        "cost_ms": 25.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1002_ocr_08"
+    },
+    {
+      "case_id": "1003_synthetic_0",
+      "type": 1003,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-04",
+        "OCR-13"
+      ],
+      "cause": "Case-destroying cleaner confirmed; some raw predictions also contain extra/wrong characters",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1003_0.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "aBcDe"
+      },
+      "measure": {
+        "actual": "ABCDE",
+        "expected": "aBcDe"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1003,
+        "name": "纯字母",
+        "data": {
+          "code": 0,
+          "text": "ABCDE",
+          "raw": "aBcDe",
+          "confidence": 0.9839,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 1396.6
+        },
+        "conf": 0.9839,
+        "cost_ms": 1400.3
+      },
+      "evidence": "logs/capability_20261211/results.json#1003_synthetic_0"
+    },
+    {
+      "case_id": "1003_synthetic_1",
+      "type": 1003,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-04",
+        "OCR-13"
+      ],
+      "cause": "Case-destroying cleaner confirmed; some raw predictions also contain extra/wrong characters",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1003_1.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "KmnPQ"
+      },
+      "measure": {
+        "actual": "KMMNPQ",
+        "expected": "KmnPQ"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1003,
+        "name": "纯字母",
+        "data": {
+          "code": 0,
+          "text": "KMMNPQ",
+          "raw": "KmmnPQ",
+          "confidence": 0.8193,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 65.4
+        },
+        "conf": 0.8193,
+        "cost_ms": 69.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1003_synthetic_1"
+    },
+    {
+      "case_id": "1003_synthetic_2",
+      "type": 1003,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-04",
+        "OCR-13"
+      ],
+      "cause": "Case-destroying cleaner confirmed; some raw predictions also contain extra/wrong characters",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1003_2.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "xYzRt"
+      },
+      "measure": {
+        "actual": "XYZRT",
+        "expected": "xYzRt"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1003,
+        "name": "纯字母",
+        "data": {
+          "code": 0,
+          "text": "XYZRT",
+          "raw": "XYZRt",
+          "confidence": 0.9981,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 64.6
+        },
+        "conf": 0.9981,
+        "cost_ms": 68.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1003_synthetic_2"
+    },
+    {
+      "case_id": "1003_synthetic_3",
+      "type": 1003,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-04",
+        "OCR-13"
+      ],
+      "cause": "Case-destroying cleaner confirmed; some raw predictions also contain extra/wrong characters",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1003_3.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "HJkLs"
+      },
+      "measure": {
+        "actual": "HJJKLS",
+        "expected": "HJkLs"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1003,
+        "name": "纯字母",
+        "data": {
+          "code": 0,
+          "text": "HJJKLS",
+          "raw": "HJJkLs",
+          "confidence": 0.929,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 66.0
+        },
+        "conf": 0.929,
+        "cost_ms": 78.0
+      },
+      "evidence": "logs/capability_20261211/results.json#1003_synthetic_3"
+    },
+    {
+      "case_id": "1003_synthetic_4",
+      "type": 1003,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-04",
+        "OCR-13"
+      ],
+      "cause": "Case-destroying cleaner confirmed; some raw predictions also contain extra/wrong characters",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1003_4.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "pqDnw"
+      },
+      "measure": {
+        "actual": "PQDNW",
+        "expected": "pqDnw"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1003,
+        "name": "纯字母",
+        "data": {
+          "code": 0,
+          "text": "PQDNW",
+          "raw": "PqDnW",
+          "confidence": 0.9115,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 62.3
+        },
+        "conf": 0.9115,
+        "cost_ms": 66.6
+      },
+      "evidence": "logs/capability_20261211/results.json#1003_synthetic_4"
+    },
+    {
+      "case_id": "1003_synthetic_5",
+      "type": 1003,
+      "status": "failed",
+      "optimization_ids": [
+        "OCR-04",
+        "OCR-13"
+      ],
+      "cause": "Case-destroying cleaner confirmed; some raw predictions also contain extra/wrong characters",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/1003_5.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic",
+        "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+      },
+      "oracle": {
+        "kind": "text",
+        "value": "RvEbF"
+      },
+      "measure": {
+        "actual": "RVEBF",
+        "expected": "RvEbF"
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1003,
+        "name": "纯字母",
+        "data": {
+          "code": 0,
+          "text": "RVEBF",
+          "raw": "RVEbF",
+          "confidence": 0.9955,
+          "votes": 1,
+          "agreement": 1,
+          "fast": true,
+          "engine": "crnn63",
+          "cost_ms": 62.5
+        },
+        "conf": 0.9955,
+        "cost_ms": 65.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1003_synthetic_5"
+    },
+    {
+      "case_id": "1005_amort_0",
+      "type": 1005,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1005,
+        "name": "极验-三代点选(选字)",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 1475.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1005_amort_0"
+    },
+    {
+      "case_id": "1005_amort_1",
+      "type": 1005,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1005,
+        "name": "极验-三代点选(选字)",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 325.5
+      },
+      "evidence": "logs/capability_20261211/results.json#1005_amort_1"
+    },
+    {
+      "case_id": "1005_amort_2",
+      "type": 1005,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1005,
+        "name": "极验-三代点选(选字)",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 716.0
+      },
+      "evidence": "logs/capability_20261211/results.json#1005_amort_2"
+    },
+    {
+      "case_id": "1005_amort_3",
+      "type": 1005,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1005,
+        "name": "极验-三代点选(选字)",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 426.0
+      },
+      "evidence": "logs/capability_20261211/results.json#1005_amort_3"
+    },
+    {
+      "case_id": "1005_qingtongbu",
+      "type": 1005,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": ""
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1005,
+        "name": "极验-三代点选(选字)",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 600,
+          "image_height": 360
+        },
+        "conf": 0.0,
+        "cost_ms": 887.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1005_qingtongbu"
+    },
+    {
+      "case_id": "1006_geetest",
+      "type": 1006,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            272.0,
+            131.0
+          ],
+          [
+            120.0,
+            29.0
+          ]
+        ],
+        "expected": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1006,
+        "name": "极验-图标点选(选物)",
+        "data": {
+          "points": [
+            {
+              "x": 272,
+              "y": 131,
+              "conf": 0.569,
+              "index": 2
+            },
+            {
+              "x": 120,
+              "y": 29,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 2
+        },
+        "conf": 0.0,
+        "cost_ms": 3040.2
+      },
+      "evidence": "logs/capability_20261211/results.json#1006_geetest"
+    },
+    {
+      "case_id": "1006_bilibili",
+      "type": 1006,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            95.0,
+            64.0
+          ],
+          [
+            250.0,
+            42.0
+          ],
+          [
+            34.0,
+            119.0
+          ]
+        ],
+        "expected": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "errors": [
+          3.1622776601683795,
+          5.0,
+          86.92525524840292
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1006,
+        "name": "极验-图标点选(选物)",
+        "data": {
+          "points": [
+            {
+              "x": 95,
+              "y": 64,
+              "conf": 0.99,
+              "index": 2
+            },
+            {
+              "x": 250,
+              "y": 42,
+              "conf": 0.99,
+              "index": 0
+            },
+            {
+              "x": 34,
+              "y": 119,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 3,
+          "route": "plate(old-icon)"
+        },
+        "conf": 0.0,
+        "cost_ms": 39.3
+      },
+      "evidence": "logs/capability_20261211/results.json#1006_bilibili"
+    },
+    {
+      "case_id": "1007_infer_phrase",
+      "type": 1007,
+      "status": "failed",
+      "optimization_ids": [
+        "ORDER-07",
+        "RESULT-02"
+      ],
+      "cause": "Idiom inference/order and missing unique-target contract",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/yidun/word-order/001/bg.jpg",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "No phrase supplied: must recognize idiom and order."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            120,
+            21,
+            160,
+            60
+          ],
+          [
+            40,
+            87,
+            74,
+            120
+          ],
+          [
+            256,
+            90,
+            295,
+            126
+          ],
+          [
+            190,
+            59,
+            225,
+            95
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [
+          [
+            265.0,
+            10.0
+          ],
+          [
+            139.0,
+            40.0
+          ],
+          [
+            139.0,
+            40.0
+          ],
+          [
+            206.0,
+            76.0
+          ],
+          [
+            57.0,
+            102.0
+          ],
+          [
+            273.0,
+            108.0
+          ],
+          [
+            242.0,
+            140.0
+          ],
+          [
+            141.0,
+            151.0
+          ]
+        ],
+        "expected": [
+          [
+            120,
+            21,
+            160,
+            60
+          ],
+          [
+            40,
+            87,
+            74,
+            120
+          ],
+          [
+            256,
+            90,
+            295,
+            126
+          ],
+          [
+            190,
+            59,
+            225,
+            95
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1007,
+        "name": "极验-三代点选(语序选择)",
+        "data": {
+          "points": [
+            {
+              "x": 265,
+              "y": 10,
+              "text": "口"
+            },
+            {
+              "x": 139,
+              "y": 40,
+              "text": "四"
+            },
+            {
+              "x": 139,
+              "y": 40,
+              "text": "Q"
+            },
+            {
+              "x": 206,
+              "y": 76,
+              "text": "稽"
+            },
+            {
+              "x": 57,
+              "y": 102,
+              "text": "平"
+            },
+            {
+              "x": 273,
+              "y": 108,
+              "text": "仔"
+            },
+            {
+              "x": 242,
+              "y": 140,
+              "text": "D"
+            },
+            {
+              "x": 141,
+              "y": 151,
+              "text": "连"
+            }
+          ],
+          "count": 8,
+          "engine": "logic_v3"
+        },
+        "conf": 0.0,
+        "cost_ms": 933.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1007_infer_phrase"
+    },
+    {
+      "case_id": "1007_supplied_phrase",
+      "type": 1007,
+      "status": "failed",
+      "optimization_ids": [
+        "ORDER-07",
+        "RESULT-02"
+      ],
+      "cause": "Idiom inference/order and missing unique-target contract",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/yidun/word-order/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "phrase": "四平八稳"
+        },
+        "input_encoding": null,
+        "domain": "diagnostic-real",
+        "note": "Diagnostic with known phrase supplied; not independent phrase inference."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            120,
+            21,
+            160,
+            60
+          ],
+          [
+            40,
+            87,
+            74,
+            120
+          ],
+          [
+            256,
+            90,
+            295,
+            126
+          ],
+          [
+            190,
+            59,
+            225,
+            95
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [
+          [
+            139.0,
+            40.0
+          ],
+          [
+            57.0,
+            102.0
+          ],
+          [
+            141.0,
+            151.0
+          ],
+          [
+            206.0,
+            76.0
+          ]
+        ],
+        "expected": [
+          [
+            120,
+            21,
+            160,
+            60
+          ],
+          [
+            40,
+            87,
+            74,
+            120
+          ],
+          [
+            256,
+            90,
+            295,
+            126
+          ],
+          [
+            190,
+            59,
+            225,
+            95
+          ]
+        ],
+        "per_target": [
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1007,
+        "name": "极验-三代点选(语序选择)",
+        "data": {
+          "points": [
+            {
+              "x": 139,
+              "y": 40,
+              "text": "四",
+              "confidence": 1.0
+            },
+            {
+              "x": 57,
+              "y": 102,
+              "text": "平",
+              "confidence": 1.0
+            },
+            {
+              "x": 141,
+              "y": 151,
+              "text": "八",
+              "confidence": 0.6
+            },
+            {
+              "x": 206,
+              "y": 76,
+              "text": "稳",
+              "confidence": 1.0
+            }
+          ],
+          "count": 4,
+          "engine": "logic_v3"
+        },
+        "conf": 0.0,
+        "cost_ms": 307.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1007_supplied_phrase"
+    },
+    {
+      "case_id": "1008_gray_four",
+      "type": 1008,
+      "status": "failed",
+      "optimization_ids": [
+        "ROUTE-06"
+      ],
+      "cause": "Confirmed order route selected before inspecting spatial question",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/yidun/spatial/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "question": "请点击灰色数字4"
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": ""
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            24,
+            95,
+            57,
+            139
+          ]
+        ],
+        "margin": 0
+      },
+      "measure": {
+        "actual": [
+          [
+            152.5,
+            57.5
+          ],
+          [
+            218.5,
+            65.5
+          ],
+          [
+            89.0,
+            82.5
+          ],
+          [
+            236.5,
+            117.0
+          ],
+          [
+            162.0,
+            112.0
+          ],
+          [
+            115.0,
+            32.5
+          ]
+        ],
+        "expected": [
+          [
+            24,
+            95,
+            57,
+            139
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1008,
+        "name": "极验-三代空间推理",
+        "data": {
+          "points": [
+            {
+              "x": 152.5,
+              "y": 57.5
+            },
+            {
+              "x": 218.5,
+              "y": 65.5
+            },
+            {
+              "x": 89.0,
+              "y": 82.5
+            },
+            {
+              "x": 236.5,
+              "y": 117.0
+            },
+            {
+              "x": 162.0,
+              "y": 112.0
+            },
+            {
+              "x": 115.0,
+              "y": 32.5
+            }
+          ],
+          "count": 6,
+          "engine": "1008_order",
+          "score": 0.879
+        },
+        "conf": 0.0,
+        "cost_ms": 20.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1008_gray_four"
+    },
+    {
+      "case_id": "1009_baidu",
+      "type": 1009,
+      "status": "failed",
+      "optimization_ids": [
+        "ROT-14",
+        "RESULT-02"
+      ],
+      "cause": "Resource-budget load failure; PCA fallback is wrong; main learned model unverified",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/baidu/rotate/001/bg.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Source manual angle, review pending; PIL positive rotation convention."
+      },
+      "oracle": {
+        "kind": "angle",
+        "value": 60,
+        "tolerance": 6
+      },
+      "measure": {
+        "actual": -61.2,
+        "expected": 60,
+        "error": 121.2,
+        "tolerance": 6
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1009,
+        "name": "图形-旋转滑块",
+        "data": {
+          "code": 0,
+          "angle": -61.2,
+          "method": "pca",
+          "fallback": "exception:[enforce fail at alloc_cpu.cpp:117] data",
+          "type": "rotation",
+          "engine": "1009_v9"
+        },
+        "conf": 0.0,
+        "cost_ms": 21653.7
+      },
+      "evidence": "logs/capability_20261211/results.json#1009_baidu"
+    },
+    {
+      "case_id": "1011_no_gap_boundary",
+      "type": 1011,
+      "status": "failed",
+      "optimization_ids": [
+        "SLIDE-10",
+        "RESULT-02"
+      ],
+      "cause": "Confirmed missing-gap distance0 becomes10px without detection",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "diagnostic-real",
+        "note": "Missing optional gap must infer visible distance or reject; silent 10px is wrong."
+      },
+      "oracle": {
+        "kind": "slide",
+        "value": 118,
+        "tolerance": 5
+      },
+      "measure": {
+        "actual": 10.0,
+        "expected": 118,
+        "error": 108.0,
+        "tolerance": 5
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1011,
+        "name": "长滑块专用",
+        "data": {
+          "code": 0,
+          "trajectory": [
+            {
+              "x": 0.0,
+              "y": 0,
+              "t": 0.0,
+              "v": 0.0
+            },
+            {
+              "x": 0.01,
+              "y": 0,
+              "t": 8.2,
+              "v": 0.01
+            },
+            {
+              "x": 0.02,
+              "y": 0,
+              "t": 16.4,
+              "v": 0.09
+            },
+            {
+              "x": 0.27,
+              "y": 0,
+              "t": 24.6,
+              "v": 0.09
+            },
+            {
+              "x": 0.28,
+              "y": 0,
+              "t": 32.8,
+              "v": 0.09
+            },
+            {
+              "x": 0.29,
+              "y": 0,
+              "t": 41.0,
+              "v": 0.04
+            },
+            {
+              "x": 0.38,
+              "y": 0,
+              "t": 49.2,
+              "v": 0.09
+            },
+            {
+              "x": 0.54,
+              "y": 0,
+              "t": 57.4,
+              "v": 0.09
+            },
+            {
+              "x": 0.55,
+              "y": 0,
+              "t": 65.6,
+              "v": 0.06
+            },
+            {
+              "x": 0.56,
+              "y": 0,
+              "t": 73.8,
+              "v": 0.01
+            },
+            {
+              "x": 0.57,
+              "y": 0,
+              "t": 82.0,
+              "v": 0.04
+            },
+            {
+              "x": 0.68,
+              "y": 0,
+              "t": 90.2,
+              "v": 0.13
+            },
+            {
+              "x": 0.94,
+              "y": 0,
+              "t": 98.4,
+              "v": 0.13
+            },
+            {
+              "x": 0.95,
+              "y": 0,
+              "t": 106.6,
+              "v": 0.09
+            },
+            {
+              "x": 0.96,
+              "y": 0,
+              "t": 114.8,
+              "v": 0.15
+            },
+            {
+              "x": 1.38,
+              "y": 0,
+              "t": 123.0,
+              "v": 0.15
+            },
+            {
+              "x": 1.39,
+              "y": 0,
+              "t": 131.1,
+              "v": 0.15
+            },
+            {
+              "x": 1.4,
+              "y": 0,
+              "t": 139.3,
+              "v": 0.01
+            },
+            {
+              "x": 1.41,
+              "y": 0,
+              "t": 147.5,
+              "v": 0.01
+            },
+            {
+              "x": 1.42,
+              "y": 0,
+              "t": 155.7,
+              "v": 0.23
+            },
+            {
+              "x": 2.08,
+              "y": 0,
+              "t": 163.9,
+              "v": 0.41
+            },
+            {
+              "x": 2.63,
+              "y": 0,
+              "t": 172.1,
+              "v": 0.56
+            },
+            {
+              "x": 3.11,
+              "y": 0,
+              "t": 180.3,
+              "v": 0.35
+            },
+            {
+              "x": 3.12,
+              "y": 0,
+              "t": 188.5,
+              "v": 0.16
+            },
+            {
+              "x": 3.13,
+              "y": 0,
+              "t": 196.7,
+              "v": 0.01
+            },
+            {
+              "x": 3.14,
+              "y": 0,
+              "t": 204.9,
+              "v": 0.16
+            },
+            {
+              "x": 3.59,
+              "y": 0,
+              "t": 213.1,
+              "v": 0.23
+            },
+            {
+              "x": 3.82,
+              "y": 0,
+              "t": 221.3,
+              "v": 0.4
+            },
+            {
+              "x": 4.35,
+              "y": 0,
+              "t": 229.5,
+              "v": 0.32
+            },
+            {
+              "x": 4.55,
+              "y": 0,
+              "t": 237.7,
+              "v": 0.44
+            },
+            {
+              "x": 5.15,
+              "y": 0,
+              "t": 245.9,
+              "v": 0.27
+            },
+            {
+              "x": 5.16,
+              "y": 0,
+              "t": 254.1,
+              "v": 0.21
+            },
+            {
+              "x": 5.17,
+              "y": 0,
+              "t": 262.3,
+              "v": 0.13
+            },
+            {
+              "x": 5.54,
+              "y": 0,
+              "t": 270.5,
+              "v": 0.15
+            },
+            {
+              "x": 5.6,
+              "y": 0,
+              "t": 278.7,
+              "v": 0.35
+            },
+            {
+              "x": 6.24,
+              "y": 0,
+              "t": 286.9,
+              "v": 0.27
+            },
+            {
+              "x": 6.36,
+              "y": 0,
+              "t": 295.1,
+              "v": 0.38
+            },
+            {
+              "x": 6.73,
+              "y": 0,
+              "t": 303.3,
+              "v": 0.21
+            },
+            {
+              "x": 6.86,
+              "y": 0,
+              "t": 311.5,
+              "v": 0.21
+            },
+            {
+              "x": 7.0,
+              "y": 0,
+              "t": 319.7,
+              "v": 0.23
+            },
+            {
+              "x": 7.41,
+              "y": 0,
+              "t": 327.9,
+              "v": 0.31
+            },
+            {
+              "x": 7.79,
+              "y": 0,
+              "t": 336.1,
+              "v": 0.35
+            },
+            {
+              "x": 8.04,
+              "y": 0,
+              "t": 344.3,
+              "v": 0.23
+            },
+            {
+              "x": 8.11,
+              "y": 0,
+              "t": 352.5,
+              "v": 0.21
+            },
+            {
+              "x": 8.42,
+              "y": 0,
+              "t": 360.7,
+              "v": 0.14
+            },
+            {
+              "x": 8.47,
+              "y": 0,
+              "t": 368.9,
+              "v": 0.18
+            },
+            {
+              "x": 8.66,
+              "y": 0,
+              "t": 377.0,
+              "v": 0.08
+            },
+            {
+              "x": 8.67,
+              "y": 0,
+              "t": 385.2,
+              "v": 0.19
+            },
+            {
+              "x": 9.03,
+              "y": 0,
+              "t": 393.4,
+              "v": 0.13
+            },
+            {
+              "x": 9.04,
+              "y": 0,
+              "t": 401.6,
+              "v": 0.13
+            },
+            {
+              "x": 9.05,
+              "y": 0,
+              "t": 409.8,
+              "v": 0.09
+            },
+            {
+              "x": 9.3,
+              "y": 0,
+              "t": 418.0,
+              "v": 0.11
+            },
+            {
+              "x": 9.36,
+              "y": 0,
+              "t": 426.2,
+              "v": 0.11
+            },
+            {
+              "x": 9.37,
+              "y": 0,
+              "t": 434.4,
+              "v": 0.03
+            },
+            {
+              "x": 9.38,
+              "y": 0,
+              "t": 442.6,
+              "v": 0.21
+            },
+            {
+              "x": 10.0,
+              "y": 0,
+              "t": 450.8,
+              "v": 0.21
+            },
+            {
+              "x": 10.0,
+              "y": 0,
+              "t": 459.0,
+              "v": 0.21
+            },
+            {
+              "x": 10.0,
+              "y": 0,
+              "t": 467.2,
+              "v": 0.0
+            },
+            {
+              "x": 10.0,
+              "y": 0,
+              "t": 475.4,
+              "v": 0.0
+            },
+            {
+              "x": 10.0,
+              "y": 0,
+              "t": 483.6,
+              "v": 0.0
+            },
+            {
+              "x": 10.0,
+              "y": 0,
+              "t": 491.8,
+              "v": 0.0
+            },
+            {
+              "x": 10.0,
+              "y": 0,
+              "t": 500.0,
+              "v": 0.0
+            }
+          ],
+          "total_distance": 10.0,
+          "total_time": 500.0,
+          "steps": 62,
+          "type": "slider",
+          "engine": "1011_v8"
+        },
+        "conf": 0.0,
+        "cost_ms": 1.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1011_no_gap_boundary"
+    },
+    {
+      "case_id": "1015_amort_0",
+      "type": 1015,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1015,
+        "name": "极验-四代选汉字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 1469.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1015_amort_0"
+    },
+    {
+      "case_id": "1015_amort_1",
+      "type": 1015,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1015,
+        "name": "极验-四代选汉字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 339.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1015_amort_1"
+    },
+    {
+      "case_id": "1015_amort_2",
+      "type": 1015,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1015,
+        "name": "极验-四代选汉字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 699.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1015_amort_2"
+    },
+    {
+      "case_id": "1015_amort_3",
+      "type": 1015,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1015,
+        "name": "极验-四代选汉字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 429.3
+      },
+      "evidence": "logs/capability_20261211/results.json#1015_amort_3"
+    },
+    {
+      "case_id": "1015_qingtongbu",
+      "type": 1015,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": ""
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1015,
+        "name": "极验-四代选汉字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 600,
+          "image_height": 360
+        },
+        "conf": 0.0,
+        "cost_ms": 877.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1015_qingtongbu"
+    },
+    {
+      "case_id": "1016_semantic_bus",
+      "type": 1016,
+      "status": "dependency-blocked",
+      "optimization_ids": [
+        "VLM-03"
+      ],
+      "cause": "Confirmed HTTP400 chat_completions_disabled; no semantic prediction",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "measure": {},
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 400)",
+        "type": 1016,
+        "name": "极验-四代点过",
+        "data": {},
+        "conf": 0.0,
+        "cost_ms": 1810.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1016_semantic_bus"
+    },
+    {
+      "case_id": "1017_geetest",
+      "type": 1017,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            272.0,
+            131.0
+          ],
+          [
+            120.0,
+            29.0
+          ]
+        ],
+        "expected": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1017,
+        "name": "极验-四代点图标",
+        "data": {
+          "points": [
+            {
+              "x": 272,
+              "y": 131,
+              "conf": 0.569,
+              "index": 2
+            },
+            {
+              "x": 120,
+              "y": 29,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 2
+        },
+        "conf": 0.0,
+        "cost_ms": 2500.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1017_geetest"
+    },
+    {
+      "case_id": "1017_bilibili",
+      "type": 1017,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            95.0,
+            64.0
+          ],
+          [
+            250.0,
+            42.0
+          ],
+          [
+            34.0,
+            119.0
+          ]
+        ],
+        "expected": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "errors": [
+          3.1622776601683795,
+          5.0,
+          86.92525524840292
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1017,
+        "name": "极验-四代点图标",
+        "data": {
+          "points": [
+            {
+              "x": 95,
+              "y": 64,
+              "conf": 0.99,
+              "index": 2
+            },
+            {
+              "x": 250,
+              "y": 42,
+              "conf": 0.99,
+              "index": 0
+            },
+            {
+              "x": 34,
+              "y": 119,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 3,
+          "route": "plate(old-icon)"
+        },
+        "conf": 0.0,
+        "cost_ms": 38.7
+      },
+      "evidence": "logs/capability_20261211/results.json#1017_bilibili"
+    },
+    {
+      "case_id": "1017_bilibili_data_uri",
+      "type": 1017,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": "data-uri",
+        "domain": "diagnostic-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            95.0,
+            64.0
+          ],
+          [
+            250.0,
+            42.0
+          ],
+          [
+            34.0,
+            119.0
+          ]
+        ],
+        "expected": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "errors": [
+          3.1622776601683795,
+          5.0,
+          86.92525524840292
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1017,
+        "name": "极验-四代点图标",
+        "data": {
+          "points": [
+            {
+              "x": 95,
+              "y": 64,
+              "conf": 0.99,
+              "index": 2
+            },
+            {
+              "x": 250,
+              "y": 42,
+              "conf": 0.99,
+              "index": 0
+            },
+            {
+              "x": 34,
+              "y": 119,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 3,
+          "route": "plate(old-icon)"
+        },
+        "conf": 0.0,
+        "cost_ms": 193.6
+      },
+      "evidence": "logs/capability_20261211/results.json#1017_bilibili_data_uri"
+    },
+    {
+      "case_id": "1018_semantic_bus",
+      "type": 1018,
+      "status": "dependency-blocked",
+      "optimization_ids": [
+        "VLM-03"
+      ],
+      "cause": "Confirmed HTTP400 chat_completions_disabled; no semantic prediction",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "measure": {},
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 400)",
+        "type": 1018,
+        "name": "极验-四代九宫格",
+        "data": {},
+        "conf": 0.0,
+        "cost_ms": 1968.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1018_semantic_bus"
+    },
+    {
+      "case_id": "1019_semantic_bus",
+      "type": 1019,
+      "status": "dependency-blocked",
+      "optimization_ids": [
+        "VLM-03"
+      ],
+      "cause": "Confirmed HTTP400 chat_completions_disabled; no semantic prediction",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "measure": {},
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 400)",
+        "type": 1019,
+        "name": "极验-三代九宫格",
+        "data": {},
+        "conf": 0.0,
+        "cost_ms": 1271.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1019_semantic_bus"
+    },
+    {
+      "case_id": "1022_amort_0",
+      "type": 1022,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1022,
+        "name": "易盾-点字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 1632.8
+      },
+      "evidence": "logs/capability_20261211/results.json#1022_amort_0"
+    },
+    {
+      "case_id": "1022_amort_1",
+      "type": 1022,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1022,
+        "name": "易盾-点字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 372.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1022_amort_1"
+    },
+    {
+      "case_id": "1022_amort_2",
+      "type": 1022,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1022,
+        "name": "易盾-点字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 771.0
+      },
+      "evidence": "logs/capability_20261211/results.json#1022_amort_2"
+    },
+    {
+      "case_id": "1022_amort_3",
+      "type": 1022,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1022,
+        "name": "易盾-点字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 428.0
+      },
+      "evidence": "logs/capability_20261211/results.json#1022_amort_3"
+    },
+    {
+      "case_id": "1022_qingtongbu",
+      "type": 1022,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": ""
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1022,
+        "name": "易盾-点字",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 600,
+          "image_height": 360
+        },
+        "conf": 0.0,
+        "cost_ms": 916.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1022_qingtongbu"
+    },
+    {
+      "case_id": "1022_yidun_overlap",
+      "type": 1022,
+      "status": "failed",
+      "optimization_ids": [
+        "TEXT-12",
+        "RESULT-02"
+      ],
+      "cause": "Two overlapping-character targets wrong; input fallback compounds recognition limits",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/yidun/text-click-enhanced/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "words": [
+            "趋",
+            "前",
+            "比"
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Overlapping glyphs: source exposed-stroke anchors; center proximity is only an offline proxy."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            269,
+            116
+          ],
+          [
+            76,
+            113
+          ],
+          [
+            183,
+            84
+          ]
+        ],
+        "tolerance": 12,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            39.0,
+            44.0
+          ],
+          [
+            73.0,
+            111.0
+          ],
+          [
+            90.0,
+            11.0
+          ]
+        ],
+        "expected": [
+          [
+            269,
+            116
+          ],
+          [
+            76,
+            113
+          ],
+          [
+            183,
+            84
+          ]
+        ],
+        "errors": [
+          241.00622398602076,
+          3.605551275463989,
+          118.2285921425101
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1022,
+        "name": "易盾-点字",
+        "data": {
+          "points": [
+            {
+              "x": 39,
+              "y": 44,
+              "text": "葛"
+            },
+            {
+              "x": 73,
+              "y": 111,
+              "text": "拭"
+            },
+            {
+              "x": 90,
+              "y": 11,
+              "text": "口"
+            }
+          ],
+          "count": 3,
+          "total": 3,
+          "image_width": 320,
+          "image_height": 160
+        },
+        "conf": 0.0,
+        "cost_ms": 843.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1022_yidun_overlap"
+    },
+    {
+      "case_id": "1023_geetest",
+      "type": 1023,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            272.0,
+            131.0
+          ],
+          [
+            120.0,
+            29.0
+          ]
+        ],
+        "expected": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1023,
+        "name": "易盾-点图标",
+        "data": {
+          "points": [
+            {
+              "x": 272,
+              "y": 131,
+              "conf": 0.569,
+              "index": 2
+            },
+            {
+              "x": 120,
+              "y": 29,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 2
+        },
+        "conf": 0.0,
+        "cost_ms": 2359.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1023_geetest"
+    },
+    {
+      "case_id": "1023_bilibili",
+      "type": 1023,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            95.0,
+            64.0
+          ],
+          [
+            250.0,
+            42.0
+          ],
+          [
+            34.0,
+            119.0
+          ]
+        ],
+        "expected": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "errors": [
+          3.1622776601683795,
+          5.0,
+          86.92525524840292
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1023,
+        "name": "易盾-点图标",
+        "data": {
+          "points": [
+            {
+              "x": 95,
+              "y": 64,
+              "conf": 0.99,
+              "index": 2
+            },
+            {
+              "x": 250,
+              "y": 42,
+              "conf": 0.99,
+              "index": 0
+            },
+            {
+              "x": 34,
+              "y": 119,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 3
+        },
+        "conf": 0.0,
+        "cost_ms": 38.5
+      },
+      "evidence": "logs/capability_20261211/results.json#1023_bilibili"
+    },
+    {
+      "case_id": "1023_yidun_panel",
+      "type": 1023,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "RESULT-02"
+      ],
+      "cause": "Dedicated engine uses file-only string input; bytes and local-path controls pass",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/yidun/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Manual boxes from input, prompt row0: wheel, USB drive, television."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            230,
+            70,
+            265,
+            105
+          ],
+          [
+            55,
+            82,
+            99,
+            124
+          ],
+          [
+            116,
+            88,
+            159,
+            128
+          ]
+        ],
+        "margin": 0
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            230,
+            70,
+            265,
+            105
+          ],
+          [
+            55,
+            82,
+            99,
+            124
+          ],
+          [
+            116,
+            88,
+            159,
+            128
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1023,
+        "name": "易盾-点图标",
+        "data": {
+          "points": [],
+          "count": 0
+        },
+        "conf": 0.0,
+        "cost_ms": 16.6
+      },
+      "evidence": "logs/capability_20261211/results.json#1023_yidun_panel"
+    },
+    {
+      "case_id": "1023_bilibili_data_uri",
+      "type": 1023,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": "data-uri",
+        "domain": "diagnostic-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            95.0,
+            64.0
+          ],
+          [
+            250.0,
+            42.0
+          ],
+          [
+            34.0,
+            119.0
+          ]
+        ],
+        "expected": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "errors": [
+          3.1622776601683795,
+          5.0,
+          86.92525524840292
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1023,
+        "name": "易盾-点图标",
+        "data": {
+          "points": [
+            {
+              "x": 95,
+              "y": 64,
+              "conf": 0.99,
+              "index": 2
+            },
+            {
+              "x": 250,
+              "y": 42,
+              "conf": 0.99,
+              "index": 0
+            },
+            {
+              "x": 34,
+              "y": 119,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 3
+        },
+        "conf": 0.0,
+        "cost_ms": 496.0
+      },
+      "evidence": "logs/capability_20261211/results.json#1023_bilibili_data_uri"
+    },
+    {
+      "case_id": "1024_tianai_curve",
+      "type": 1024,
+      "status": "failed",
+      "optimization_ids": [
+        "CURVE-09"
+      ],
+      "cause": "Wrong curve/rail selection or stroke misrouting; exact stage hypothesis requires follow-up",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/tianai/curve/001/restored.jpg",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reviewed image-fit reference; missing server randomX prevents independent online acceptance."
+      },
+      "oracle": {
+        "kind": "number",
+        "path": "moveX",
+        "value": 159,
+        "tolerance": 6
+      },
+      "measure": {
+        "actual": 200.7,
+        "expected": 159,
+        "error": 41.69999999999999,
+        "tolerance": 6
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1024,
+        "name": "趣味-描边画线/沿轨拖动",
+        "data": {
+          "code": 0,
+          "mode": "drag",
+          "engine": "1024_rail_v6",
+          "segments": [],
+          "usable_segments": 1,
+          "control": [
+            401,
+            315
+          ],
+          "moveX": 200.7,
+          "fit_score": 1.353,
+          "coverage": 0.99,
+          "response": "lineN",
+          "con_frac": 0.797,
+          "endpoints": [
+            [
+              27.1,
+              34.1
+            ],
+            [
+              530.0,
+              267.6
+            ]
+          ],
+          "l1": true,
+          "path": [
+            {
+              "x": 27.1,
+              "y": 34.1
+            },
+            {
+              "x": 50.5,
+              "y": 51.6
+            },
+            {
+              "x": 72.9,
+              "y": 68.4
+            },
+            {
+              "x": 94.3,
+              "y": 84.5
+            },
+            {
+              "x": 114.8,
+              "y": 99.9
+            },
+            {
+              "x": 134.5,
+              "y": 114.5
+            },
+            {
+              "x": 153.2,
+              "y": 128.4
+            },
+            {
+              "x": 171.1,
+              "y": 141.7
+            },
+            {
+              "x": 188.2,
+              "y": 154.3
+            },
+            {
+              "x": 204.5,
+              "y": 166.2
+            },
+            {
+              "x": 220.0,
+              "y": 177.5
+            },
+            {
+              "x": 234.9,
+              "y": 188.2
+            },
+            {
+              "x": 249.0,
+              "y": 198.2
+            },
+            {
+              "x": 262.4,
+              "y": 207.7
+            },
+            {
+              "x": 275.3,
+              "y": 216.6
+            },
+            {
+              "x": 287.5,
+              "y": 224.8
+            },
+            {
+              "x": 299.1,
+              "y": 232.6
+            },
+            {
+              "x": 310.2,
+              "y": 239.7
+            },
+            {
+              "x": 320.7,
+              "y": 246.4
+            },
+            {
+              "x": 330.8,
+              "y": 252.5
+            },
+            {
+              "x": 340.4,
+              "y": 258.1
+            },
+            {
+              "x": 349.5,
+              "y": 263.3
+            },
+            {
+              "x": 358.3,
+              "y": 267.9
+            },
+            {
+              "x": 366.7,
+              "y": 272.1
+            },
+            {
+              "x": 374.7,
+              "y": 275.8
+            },
+            {
+              "x": 382.4,
+              "y": 279.1
+            },
+            {
+              "x": 389.8,
+              "y": 282.0
+            },
+            {
+              "x": 397.0,
+              "y": 284.4
+            },
+            {
+              "x": 403.9,
+              "y": 286.5
+            },
+            {
+              "x": 410.6,
+              "y": 288.1
+            },
+            {
+              "x": 417.2,
+              "y": 289.4
+            },
+            {
+              "x": 423.6,
+              "y": 290.4
+            },
+            {
+              "x": 429.8,
+              "y": 291.0
+            },
+            {
+              "x": 436.0,
+              "y": 291.2
+            },
+            {
+              "x": 442.2,
+              "y": 291.2
+            },
+            {
+              "x": 448.3,
+              "y": 290.8
+            },
+            {
+              "x": 454.4,
+              "y": 290.2
+            },
+            {
+              "x": 460.6,
+              "y": 289.2
+            },
+            {
+              "x": 466.8,
+              "y": 288.0
+            },
+            {
+              "x": 473.0,
+              "y": 286.6
+            },
+            {
+              "x": 479.4,
+              "y": 284.9
+            },
+            {
+              "x": 486.0,
+              "y": 283.0
+            },
+            {
+              "x": 492.7,
+              "y": 280.9
+            },
+            {
+              "x": 499.7,
+              "y": 278.6
+            },
+            {
+              "x": 506.8,
+              "y": 276.1
+            },
+            {
+              "x": 514.2,
+              "y": 273.4
+            },
+            {
+              "x": 522.0,
+              "y": 270.6
+            },
+            {
+              "x": 530.0,
+              "y": 267.6
+            }
+          ],
+          "count": 48,
+          "track": [
+            {
+              "x": 0.0,
+              "y": 0.0,
+              "t": 0
+            },
+            {
+              "x": 6.59,
+              "y": 4.95,
+              "t": 1
+            },
+            {
+              "x": 13.18,
+              "y": 9.89,
+              "t": 2
+            },
+            {
+              "x": 19.77,
+              "y": 14.84,
+              "t": 7
+            },
+            {
+              "x": 26.36,
+              "y": 19.79,
+              "t": 10
+            },
+            {
+              "x": 32.96,
+              "y": 24.73,
+              "t": 15
+            },
+            {
+              "x": 39.55,
+              "y": 29.68,
+              "t": 21
+            },
+            {
+              "x": 46.14,
+              "y": 34.62,
+              "t": 26
+            },
+            {
+              "x": 52.74,
+              "y": 39.56,
+              "t": 33
+            },
+            {
+              "x": 59.33,
+              "y": 44.51,
+              "t": 41
+            },
+            {
+              "x": 65.93,
+              "y": 49.45,
+              "t": 51
+            },
+            {
+              "x": 72.52,
+              "y": 54.38,
+              "t": 59
+            },
+            {
+              "x": 79.12,
+              "y": 59.32,
+              "t": 68
+            },
+            {
+              "x": 85.72,
+              "y": 64.26,
+              "t": 78
+            },
+            {
+              "x": 92.32,
+              "y": 69.19,
+              "t": 90
+            },
+            {
+              "x": 98.93,
+              "y": 74.12,
+              "t": 101
+            },
+            {
+              "x": 105.53,
+              "y": 79.05,
+              "t": 112
+            },
+            {
+              "x": 112.14,
+              "y": 83.97,
+              "t": 124
+            },
+            {
+              "x": 118.75,
+              "y": 88.89,
+              "t": 135
+            },
+            {
+              "x": 125.37,
+              "y": 93.8,
+              "t": 148
+            },
+            {
+              "x": 131.99,
+              "y": 98.71,
+              "t": 164
+            },
+            {
+              "x": 138.61,
+              "y": 103.62,
+              "t": 176
+            },
+            {
+              "x": 145.23,
+              "y": 108.52,
+              "t": 192
+            },
+            {
+              "x": 151.87,
+              "y": 113.41,
+              "t": 206
+            },
+            {
+              "x": 158.5,
+              "y": 118.3,
+              "t": 223
+            },
+            {
+              "x": 165.15,
+              "y": 123.17,
+              "t": 239
+            },
+            {
+              "x": 171.79,
+              "y": 128.04,
+              "t": 252
+            },
+            {
+              "x": 178.45,
+              "y": 132.9,
+              "t": 270
+            },
+            {
+              "x": 185.11,
+              "y": 137.75,
+              "t": 287
+            },
+            {
+              "x": 191.78,
+              "y": 142.59,
+              "t": 303
+            },
+            {
+              "x": 198.47,
+              "y": 147.41,
+              "t": 323
+            },
+            {
+              "x": 205.16,
+              "y": 152.22,
+              "t": 343
+            },
+            {
+              "x": 211.86,
+              "y": 157.02,
+              "t": 360
+            },
+            {
+              "x": 218.57,
+              "y": 161.79,
+              "t": 383
+            },
+            {
+              "x": 225.3,
+              "y": 166.55,
+              "t": 401
+            },
+            {
+              "x": 232.05,
+              "y": 171.29,
+              "t": 418
+            },
+            {
+              "x": 238.81,
+              "y": 176.0,
+              "t": 440
+            },
+            {
+              "x": 245.59,
+              "y": 180.68,
+              "t": 459
+            },
+            {
+              "x": 252.39,
+              "y": 185.34,
+              "t": 486
+            },
+            {
+              "x": 259.21,
+              "y": 189.96,
+              "t": 505
+            },
+            {
+              "x": 266.06,
+              "y": 194.54,
+              "t": 525
+            },
+            {
+              "x": 272.93,
+              "y": 199.09,
+              "t": 549
+            },
+            {
+              "x": 279.85,
+              "y": 203.57,
+              "t": 576
+            },
+            {
+              "x": 286.79,
+              "y": 208.01,
+              "t": 598
+            },
+            {
+              "x": 293.77,
+              "y": 212.4,
+              "t": 622
+            },
+            {
+              "x": 300.81,
+              "y": 216.68,
+              "t": 648
+            },
+            {
+              "x": 307.89,
+              "y": 220.9,
+              "t": 670
+            },
+            {
+              "x": 315.02,
+              "y": 225.03,
+              "t": 691
+            },
+            {
+              "x": 322.21,
+              "y": 229.05,
+              "t": 715
+            },
+            {
+              "x": 329.48,
+              "y": 232.92,
+              "t": 744
+            },
+            {
+              "x": 336.84,
+              "y": 236.65,
+              "t": 768
+            },
+            {
+              "x": 344.27,
+              "y": 240.2,
+              "t": 803
+            },
+            {
+              "x": 351.81,
+              "y": 243.54,
+              "t": 822
+            },
+            {
+              "x": 359.44,
+              "y": 246.63,
+              "t": 849
+            },
+            {
+              "x": 367.19,
+              "y": 249.42,
+              "t": 874
+            },
+            {
+              "x": 375.06,
+              "y": 251.88,
+              "t": 909
+            },
+            {
+              "x": 383.04,
+              "y": 253.94,
+              "t": 936
+            },
+            {
+              "x": 391.12,
+              "y": 255.51,
+              "t": 964
+            },
+            {
+              "x": 399.3,
+              "y": 256.56,
+              "t": 991
+            },
+            {
+              "x": 407.52,
+              "y": 257.08,
+              "t": 1021
+            },
+            {
+              "x": 415.76,
+              "y": 257.05,
+              "t": 1049
+            },
+            {
+              "x": 423.97,
+              "y": 256.43,
+              "t": 1086
+            },
+            {
+              "x": 432.14,
+              "y": 255.34,
+              "t": 1115
+            },
+            {
+              "x": 440.23,
+              "y": 253.82,
+              "t": 1139
+            },
+            {
+              "x": 448.25,
+              "y": 251.9,
+              "t": 1167
+            },
+            {
+              "x": 456.19,
+              "y": 249.71,
+              "t": 1200
+            },
+            {
+              "x": 464.07,
+              "y": 247.3,
+              "t": 1233
+            },
+            {
+              "x": 471.9,
+              "y": 244.72,
+              "t": 1275
+            },
+            {
+              "x": 479.69,
+              "y": 242.02,
+              "t": 1303
+            },
+            {
+              "x": 487.44,
+              "y": 239.24,
+              "t": 1336
+            },
+            {
+              "x": 495.18,
+              "y": 236.41,
+              "t": 1364
+            },
+            {
+              "x": 502.92,
+              "y": 233.56,
+              "t": 1400
+            }
+          ],
+          "track_abs": [
+            {
+              "x": 27.1,
+              "y": 34.1,
+              "t": 0
+            },
+            {
+              "x": 33.7,
+              "y": 39.0,
+              "t": 1
+            },
+            {
+              "x": 40.3,
+              "y": 44.0,
+              "t": 2
+            },
+            {
+              "x": 46.9,
+              "y": 48.9,
+              "t": 7
+            },
+            {
+              "x": 53.4,
+              "y": 53.9,
+              "t": 10
+            },
+            {
+              "x": 60.0,
+              "y": 58.8,
+              "t": 15
+            },
+            {
+              "x": 66.6,
+              "y": 63.8,
+              "t": 21
+            },
+            {
+              "x": 73.2,
+              "y": 68.7,
+              "t": 26
+            },
+            {
+              "x": 79.8,
+              "y": 73.6,
+              "t": 33
+            },
+            {
+              "x": 86.4,
+              "y": 78.6,
+              "t": 41
+            },
+            {
+              "x": 93.0,
+              "y": 83.5,
+              "t": 51
+            },
+            {
+              "x": 99.6,
+              "y": 88.5,
+              "t": 59
+            },
+            {
+              "x": 106.2,
+              "y": 93.4,
+              "t": 68
+            },
+            {
+              "x": 112.8,
+              "y": 98.3,
+              "t": 78
+            },
+            {
+              "x": 119.4,
+              "y": 103.3,
+              "t": 90
+            },
+            {
+              "x": 126.0,
+              "y": 108.2,
+              "t": 101
+            },
+            {
+              "x": 132.6,
+              "y": 113.1,
+              "t": 112
+            },
+            {
+              "x": 139.2,
+              "y": 118.0,
+              "t": 124
+            },
+            {
+              "x": 145.8,
+              "y": 123.0,
+              "t": 135
+            },
+            {
+              "x": 152.5,
+              "y": 127.9,
+              "t": 148
+            },
+            {
+              "x": 159.1,
+              "y": 132.8,
+              "t": 164
+            },
+            {
+              "x": 165.7,
+              "y": 137.7,
+              "t": 176
+            },
+            {
+              "x": 172.3,
+              "y": 142.6,
+              "t": 192
+            },
+            {
+              "x": 179.0,
+              "y": 147.5,
+              "t": 206
+            },
+            {
+              "x": 185.6,
+              "y": 152.4,
+              "t": 223
+            },
+            {
+              "x": 192.2,
+              "y": 157.3,
+              "t": 239
+            },
+            {
+              "x": 198.9,
+              "y": 162.1,
+              "t": 252
+            },
+            {
+              "x": 205.5,
+              "y": 167.0,
+              "t": 270
+            },
+            {
+              "x": 212.2,
+              "y": 171.8,
+              "t": 287
+            },
+            {
+              "x": 218.9,
+              "y": 176.7,
+              "t": 303
+            },
+            {
+              "x": 225.6,
+              "y": 181.5,
+              "t": 323
+            },
+            {
+              "x": 232.2,
+              "y": 186.3,
+              "t": 343
+            },
+            {
+              "x": 238.9,
+              "y": 191.1,
+              "t": 360
+            },
+            {
+              "x": 245.7,
+              "y": 195.9,
+              "t": 383
+            },
+            {
+              "x": 252.4,
+              "y": 200.6,
+              "t": 401
+            },
+            {
+              "x": 259.1,
+              "y": 205.4,
+              "t": 418
+            },
+            {
+              "x": 265.9,
+              "y": 210.1,
+              "t": 440
+            },
+            {
+              "x": 272.7,
+              "y": 214.8,
+              "t": 459
+            },
+            {
+              "x": 279.5,
+              "y": 219.4,
+              "t": 486
+            },
+            {
+              "x": 286.3,
+              "y": 224.0,
+              "t": 505
+            },
+            {
+              "x": 293.1,
+              "y": 228.6,
+              "t": 525
+            },
+            {
+              "x": 300.0,
+              "y": 233.2,
+              "t": 549
+            },
+            {
+              "x": 306.9,
+              "y": 237.7,
+              "t": 576
+            },
+            {
+              "x": 313.9,
+              "y": 242.1,
+              "t": 598
+            },
+            {
+              "x": 320.9,
+              "y": 246.5,
+              "t": 622
+            },
+            {
+              "x": 327.9,
+              "y": 250.8,
+              "t": 648
+            },
+            {
+              "x": 335.0,
+              "y": 255.0,
+              "t": 670
+            },
+            {
+              "x": 342.1,
+              "y": 259.1,
+              "t": 691
+            },
+            {
+              "x": 349.3,
+              "y": 263.1,
+              "t": 715
+            },
+            {
+              "x": 356.6,
+              "y": 267.0,
+              "t": 744
+            },
+            {
+              "x": 363.9,
+              "y": 270.7,
+              "t": 768
+            },
+            {
+              "x": 371.4,
+              "y": 274.3,
+              "t": 803
+            },
+            {
+              "x": 378.9,
+              "y": 277.6,
+              "t": 822
+            },
+            {
+              "x": 386.5,
+              "y": 280.7,
+              "t": 849
+            },
+            {
+              "x": 394.3,
+              "y": 283.5,
+              "t": 874
+            },
+            {
+              "x": 402.1,
+              "y": 286.0,
+              "t": 909
+            },
+            {
+              "x": 410.1,
+              "y": 288.0,
+              "t": 936
+            },
+            {
+              "x": 418.2,
+              "y": 289.6,
+              "t": 964
+            },
+            {
+              "x": 426.4,
+              "y": 290.6,
+              "t": 991
+            },
+            {
+              "x": 434.6,
+              "y": 291.2,
+              "t": 1021
+            },
+            {
+              "x": 442.8,
+              "y": 291.1,
+              "t": 1049
+            },
+            {
+              "x": 451.1,
+              "y": 290.5,
+              "t": 1086
+            },
+            {
+              "x": 459.2,
+              "y": 289.4,
+              "t": 1115
+            },
+            {
+              "x": 467.3,
+              "y": 287.9,
+              "t": 1139
+            },
+            {
+              "x": 475.3,
+              "y": 286.0,
+              "t": 1167
+            },
+            {
+              "x": 483.3,
+              "y": 283.8,
+              "t": 1200
+            },
+            {
+              "x": 491.2,
+              "y": 281.4,
+              "t": 1233
+            },
+            {
+              "x": 499.0,
+              "y": 278.8,
+              "t": 1275
+            },
+            {
+              "x": 506.8,
+              "y": 276.1,
+              "t": 1303
+            },
+            {
+              "x": 514.5,
+              "y": 273.3,
+              "t": 1336
+            },
+            {
+              "x": 522.3,
+              "y": 270.5,
+              "t": 1364
+            },
+            {
+              "x": 530.0,
+              "y": 267.6,
+              "t": 1400
+            }
+          ],
+          "duration_ms": 1400,
+          "track_checks": {
+            "duration": true,
+            "length": true,
+            "origin": true,
+            "yvar": true,
+            "jump": true,
+            "decel": true,
+            "width": true
+          },
+          "track_ok": true
+        },
+        "conf": 0.0,
+        "cost_ms": 2780.2
+      },
+      "evidence": "logs/capability_20261211/results.json#1024_tianai_curve"
+    },
+    {
+      "case_id": "1024_stroke_control",
+      "type": 1024,
+      "status": "failed",
+      "optimization_ids": [
+        "CURVE-09"
+      ],
+      "cause": "Wrong curve/rail selection or stroke misrouting; exact stage hypothesis requires follow-up",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/stroke.png",
+        "gap_image": null,
+        "extra": {},
+        "input_encoding": null,
+        "domain": "synthetic-control",
+        "note": "Known polyline drawing; output needs a path, not a contour-center click."
+      },
+      "oracle": {
+        "kind": "path",
+        "value": [
+          [
+            35,
+            35
+          ],
+          [
+            220,
+            35
+          ],
+          [
+            220,
+            155
+          ],
+          [
+            60,
+            155
+          ]
+        ],
+        "tolerance": 10
+      },
+      "measure": {
+        "endpoints": [
+          [
+            68.0,
+            35.0
+          ],
+          [
+            217.1,
+            36.0
+          ]
+        ],
+        "path_points": 48,
+        "endpoint_error": 182.10274572339648,
+        "path_hausdorff_px": 120.26637102698326
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1024,
+        "name": "趣味-描边画线/沿轨拖动",
+        "data": {
+          "code": 0,
+          "mode": "drag",
+          "engine": "1024_rail_v6",
+          "segments": [],
+          "usable_segments": 1,
+          "control": [
+            216,
+            35
+          ],
+          "moveX": 216.5,
+          "fit_score": 0.041,
+          "coverage": 0.7,
+          "response": "lineN",
+          "con_frac": 1.0,
+          "endpoints": [
+            [
+              68.0,
+              35.0
+            ],
+            [
+              217.1,
+              36.0
+            ]
+          ],
+          "l1": true,
+          "path": [
+            {
+              "x": 68.0,
+              "y": 35.0
+            },
+            {
+              "x": 77.3,
+              "y": 35.0
+            },
+            {
+              "x": 86.2,
+              "y": 35.0
+            },
+            {
+              "x": 94.7,
+              "y": 35.0
+            },
+            {
+              "x": 102.8,
+              "y": 35.0
+            },
+            {
+              "x": 110.5,
+              "y": 35.0
+            },
+            {
+              "x": 117.9,
+              "y": 35.0
+            },
+            {
+              "x": 124.9,
+              "y": 35.0
+            },
+            {
+              "x": 131.6,
+              "y": 35.0
+            },
+            {
+              "x": 138.0,
+              "y": 35.0
+            },
+            {
+              "x": 144.0,
+              "y": 35.0
+            },
+            {
+              "x": 149.8,
+              "y": 35.0
+            },
+            {
+              "x": 155.2,
+              "y": 35.0
+            },
+            {
+              "x": 160.3,
+              "y": 35.0
+            },
+            {
+              "x": 165.1,
+              "y": 35.0
+            },
+            {
+              "x": 169.6,
+              "y": 35.0
+            },
+            {
+              "x": 173.9,
+              "y": 35.0
+            },
+            {
+              "x": 177.9,
+              "y": 35.0
+            },
+            {
+              "x": 181.6,
+              "y": 35.0
+            },
+            {
+              "x": 185.1,
+              "y": 35.0
+            },
+            {
+              "x": 188.4,
+              "y": 35.0
+            },
+            {
+              "x": 191.4,
+              "y": 35.0
+            },
+            {
+              "x": 194.2,
+              "y": 35.0
+            },
+            {
+              "x": 196.8,
+              "y": 35.0
+            },
+            {
+              "x": 199.2,
+              "y": 35.1
+            },
+            {
+              "x": 201.3,
+              "y": 35.1
+            },
+            {
+              "x": 203.3,
+              "y": 35.1
+            },
+            {
+              "x": 205.2,
+              "y": 35.1
+            },
+            {
+              "x": 206.8,
+              "y": 35.1
+            },
+            {
+              "x": 208.3,
+              "y": 35.2
+            },
+            {
+              "x": 209.6,
+              "y": 35.2
+            },
+            {
+              "x": 210.8,
+              "y": 35.2
+            },
+            {
+              "x": 211.9,
+              "y": 35.2
+            },
+            {
+              "x": 212.8,
+              "y": 35.3
+            },
+            {
+              "x": 213.6,
+              "y": 35.3
+            },
+            {
+              "x": 214.3,
+              "y": 35.4
+            },
+            {
+              "x": 214.9,
+              "y": 35.4
+            },
+            {
+              "x": 215.4,
+              "y": 35.4
+            },
+            {
+              "x": 215.8,
+              "y": 35.5
+            },
+            {
+              "x": 216.1,
+              "y": 35.5
+            },
+            {
+              "x": 216.4,
+              "y": 35.6
+            },
+            {
+              "x": 216.6,
+              "y": 35.6
+            },
+            {
+              "x": 216.8,
+              "y": 35.7
+            },
+            {
+              "x": 216.9,
+              "y": 35.7
+            },
+            {
+              "x": 217.0,
+              "y": 35.8
+            },
+            {
+              "x": 217.1,
+              "y": 35.9
+            },
+            {
+              "x": 217.1,
+              "y": 35.9
+            },
+            {
+              "x": 217.1,
+              "y": 36.0
+            }
+          ],
+          "count": 48,
+          "track": [
+            {
+              "x": 0.0,
+              "y": 0.0,
+              "t": 0
+            },
+            {
+              "x": 2.1,
+              "y": -0.0,
+              "t": 8
+            },
+            {
+              "x": 4.21,
+              "y": -0.0,
+              "t": 16
+            },
+            {
+              "x": 6.31,
+              "y": -0.0,
+              "t": 24
+            },
+            {
+              "x": 8.41,
+              "y": -0.01,
+              "t": 32
+            },
+            {
+              "x": 10.51,
+              "y": -0.01,
+              "t": 40
+            },
+            {
+              "x": 12.62,
+              "y": -0.01,
+              "t": 48
+            },
+            {
+              "x": 14.72,
+              "y": -0.01,
+              "t": 56
+            },
+            {
+              "x": 16.82,
+              "y": -0.01,
+              "t": 64
+            },
+            {
+              "x": 18.93,
+              "y": -0.01,
+              "t": 72
+            },
+            {
+              "x": 21.03,
+              "y": -0.02,
+              "t": 80
+            },
+            {
+              "x": 23.13,
+              "y": -0.02,
+              "t": 88
+            },
+            {
+              "x": 25.23,
+              "y": -0.02,
+              "t": 96
+            },
+            {
+              "x": 27.34,
+              "y": -0.02,
+              "t": 104
+            },
+            {
+              "x": 29.44,
+              "y": -0.02,
+              "t": 112
+            },
+            {
+              "x": 31.54,
+              "y": -0.02,
+              "t": 120
+            },
+            {
+              "x": 33.65,
+              "y": -0.03,
+              "t": 128
+            },
+            {
+              "x": 35.75,
+              "y": -0.03,
+              "t": 136
+            },
+            {
+              "x": 37.85,
+              "y": -0.03,
+              "t": 144
+            },
+            {
+              "x": 39.95,
+              "y": -0.03,
+              "t": 152
+            },
+            {
+              "x": 42.06,
+              "y": -0.03,
+              "t": 160
+            },
+            {
+              "x": 44.16,
+              "y": -0.03,
+              "t": 168
+            },
+            {
+              "x": 46.26,
+              "y": -0.03,
+              "t": 176
+            },
+            {
+              "x": 48.37,
+              "y": -0.04,
+              "t": 184
+            },
+            {
+              "x": 50.47,
+              "y": -0.04,
+              "t": 192
+            },
+            {
+              "x": 52.57,
+              "y": -0.04,
+              "t": 200
+            },
+            {
+              "x": 54.67,
+              "y": -0.04,
+              "t": 208
+            },
+            {
+              "x": 56.78,
+              "y": -0.04,
+              "t": 216
+            },
+            {
+              "x": 58.88,
+              "y": -0.04,
+              "t": 224
+            },
+            {
+              "x": 60.98,
+              "y": -0.04,
+              "t": 232
+            },
+            {
+              "x": 63.09,
+              "y": -0.04,
+              "t": 240
+            },
+            {
+              "x": 65.19,
+              "y": -0.04,
+              "t": 248
+            },
+            {
+              "x": 67.29,
+              "y": -0.05,
+              "t": 249
+            },
+            {
+              "x": 69.39,
+              "y": -0.05,
+              "t": 259
+            },
+            {
+              "x": 71.5,
+              "y": -0.05,
+              "t": 276
+            },
+            {
+              "x": 73.6,
+              "y": -0.05,
+              "t": 287
+            },
+            {
+              "x": 75.7,
+              "y": -0.05,
+              "t": 304
+            },
+            {
+              "x": 77.81,
+              "y": -0.05,
+              "t": 316
+            },
+            {
+              "x": 79.91,
+              "y": -0.05,
+              "t": 332
+            },
+            {
+              "x": 82.01,
+              "y": -0.05,
+              "t": 345
+            },
+            {
+              "x": 84.11,
+              "y": -0.05,
+              "t": 360
+            },
+            {
+              "x": 86.22,
+              "y": -0.05,
+              "t": 379
+            },
+            {
+              "x": 88.32,
+              "y": -0.05,
+              "t": 394
+            },
+            {
+              "x": 90.42,
+              "y": -0.05,
+              "t": 410
+            },
+            {
+              "x": 92.53,
+              "y": -0.05,
+              "t": 422
+            },
+            {
+              "x": 94.63,
+              "y": -0.05,
+              "t": 443
+            },
+            {
+              "x": 96.73,
+              "y": -0.05,
+              "t": 456
+            },
+            {
+              "x": 98.83,
+              "y": -0.05,
+              "t": 473
+            },
+            {
+              "x": 100.94,
+              "y": -0.04,
+              "t": 493
+            },
+            {
+              "x": 103.04,
+              "y": -0.04,
+              "t": 512
+            },
+            {
+              "x": 105.14,
+              "y": -0.04,
+              "t": 526
+            },
+            {
+              "x": 107.25,
+              "y": -0.04,
+              "t": 547
+            },
+            {
+              "x": 109.35,
+              "y": -0.04,
+              "t": 563
+            },
+            {
+              "x": 111.45,
+              "y": -0.03,
+              "t": 581
+            },
+            {
+              "x": 113.55,
+              "y": -0.03,
+              "t": 604
+            },
+            {
+              "x": 115.66,
+              "y": -0.02,
+              "t": 621
+            },
+            {
+              "x": 117.76,
+              "y": -0.02,
+              "t": 641
+            },
+            {
+              "x": 119.86,
+              "y": -0.01,
+              "t": 659
+            },
+            {
+              "x": 121.97,
+              "y": -0.0,
+              "t": 681
+            },
+            {
+              "x": 124.07,
+              "y": 0.0,
+              "t": 698
+            },
+            {
+              "x": 126.17,
+              "y": 0.01,
+              "t": 720
+            },
+            {
+              "x": 128.27,
+              "y": 0.02,
+              "t": 742
+            },
+            {
+              "x": 130.38,
+              "y": 0.04,
+              "t": 761
+            },
+            {
+              "x": 132.48,
+              "y": 0.05,
+              "t": 779
+            },
+            {
+              "x": 134.58,
+              "y": 0.07,
+              "t": 805
+            },
+            {
+              "x": 136.69,
+              "y": 0.09,
+              "t": 826
+            },
+            {
+              "x": 138.79,
+              "y": 0.12,
+              "t": 844
+            },
+            {
+              "x": 140.89,
+              "y": 0.16,
+              "t": 865
+            },
+            {
+              "x": 142.99,
+              "y": 0.21,
+              "t": 886
+            },
+            {
+              "x": 145.09,
+              "y": 0.28,
+              "t": 914
+            },
+            {
+              "x": 147.19,
+              "y": 0.4,
+              "t": 935
+            },
+            {
+              "x": 149.15,
+              "y": 0.97,
+              "t": 957
+            }
+          ],
+          "track_abs": [
+            {
+              "x": 68.0,
+              "y": 35.0,
+              "t": 0
+            },
+            {
+              "x": 70.1,
+              "y": 35.0,
+              "t": 8
+            },
+            {
+              "x": 72.2,
+              "y": 35.0,
+              "t": 16
+            },
+            {
+              "x": 74.3,
+              "y": 35.0,
+              "t": 24
+            },
+            {
+              "x": 76.4,
+              "y": 35.0,
+              "t": 32
+            },
+            {
+              "x": 78.5,
+              "y": 35.0,
+              "t": 40
+            },
+            {
+              "x": 80.6,
+              "y": 35.0,
+              "t": 48
+            },
+            {
+              "x": 82.7,
+              "y": 35.0,
+              "t": 56
+            },
+            {
+              "x": 84.8,
+              "y": 35.0,
+              "t": 64
+            },
+            {
+              "x": 86.9,
+              "y": 35.0,
+              "t": 72
+            },
+            {
+              "x": 89.0,
+              "y": 35.0,
+              "t": 80
+            },
+            {
+              "x": 91.1,
+              "y": 35.0,
+              "t": 88
+            },
+            {
+              "x": 93.2,
+              "y": 35.0,
+              "t": 96
+            },
+            {
+              "x": 95.3,
+              "y": 35.0,
+              "t": 104
+            },
+            {
+              "x": 97.4,
+              "y": 35.0,
+              "t": 112
+            },
+            {
+              "x": 99.5,
+              "y": 35.0,
+              "t": 120
+            },
+            {
+              "x": 101.6,
+              "y": 35.0,
+              "t": 128
+            },
+            {
+              "x": 103.7,
+              "y": 35.0,
+              "t": 136
+            },
+            {
+              "x": 105.9,
+              "y": 35.0,
+              "t": 144
+            },
+            {
+              "x": 108.0,
+              "y": 35.0,
+              "t": 152
+            },
+            {
+              "x": 110.1,
+              "y": 35.0,
+              "t": 160
+            },
+            {
+              "x": 112.2,
+              "y": 35.0,
+              "t": 168
+            },
+            {
+              "x": 114.3,
+              "y": 35.0,
+              "t": 176
+            },
+            {
+              "x": 116.4,
+              "y": 35.0,
+              "t": 184
+            },
+            {
+              "x": 118.5,
+              "y": 35.0,
+              "t": 192
+            },
+            {
+              "x": 120.6,
+              "y": 35.0,
+              "t": 200
+            },
+            {
+              "x": 122.7,
+              "y": 35.0,
+              "t": 208
+            },
+            {
+              "x": 124.8,
+              "y": 35.0,
+              "t": 216
+            },
+            {
+              "x": 126.9,
+              "y": 35.0,
+              "t": 224
+            },
+            {
+              "x": 129.0,
+              "y": 35.0,
+              "t": 232
+            },
+            {
+              "x": 131.1,
+              "y": 35.0,
+              "t": 240
+            },
+            {
+              "x": 133.2,
+              "y": 35.0,
+              "t": 248
+            },
+            {
+              "x": 135.3,
+              "y": 35.0,
+              "t": 249
+            },
+            {
+              "x": 137.4,
+              "y": 35.0,
+              "t": 259
+            },
+            {
+              "x": 139.5,
+              "y": 35.0,
+              "t": 276
+            },
+            {
+              "x": 141.6,
+              "y": 35.0,
+              "t": 287
+            },
+            {
+              "x": 143.7,
+              "y": 35.0,
+              "t": 304
+            },
+            {
+              "x": 145.8,
+              "y": 35.0,
+              "t": 316
+            },
+            {
+              "x": 147.9,
+              "y": 35.0,
+              "t": 332
+            },
+            {
+              "x": 150.0,
+              "y": 35.0,
+              "t": 345
+            },
+            {
+              "x": 152.1,
+              "y": 35.0,
+              "t": 360
+            },
+            {
+              "x": 154.2,
+              "y": 35.0,
+              "t": 379
+            },
+            {
+              "x": 156.3,
+              "y": 35.0,
+              "t": 394
+            },
+            {
+              "x": 158.4,
+              "y": 35.0,
+              "t": 410
+            },
+            {
+              "x": 160.5,
+              "y": 35.0,
+              "t": 422
+            },
+            {
+              "x": 162.6,
+              "y": 35.0,
+              "t": 443
+            },
+            {
+              "x": 164.7,
+              "y": 35.0,
+              "t": 456
+            },
+            {
+              "x": 166.8,
+              "y": 35.0,
+              "t": 473
+            },
+            {
+              "x": 168.9,
+              "y": 35.0,
+              "t": 493
+            },
+            {
+              "x": 171.0,
+              "y": 35.0,
+              "t": 512
+            },
+            {
+              "x": 173.1,
+              "y": 35.0,
+              "t": 526
+            },
+            {
+              "x": 175.2,
+              "y": 35.0,
+              "t": 547
+            },
+            {
+              "x": 177.3,
+              "y": 35.0,
+              "t": 563
+            },
+            {
+              "x": 179.5,
+              "y": 35.0,
+              "t": 581
+            },
+            {
+              "x": 181.6,
+              "y": 35.0,
+              "t": 604
+            },
+            {
+              "x": 183.7,
+              "y": 35.0,
+              "t": 621
+            },
+            {
+              "x": 185.8,
+              "y": 35.0,
+              "t": 641
+            },
+            {
+              "x": 187.9,
+              "y": 35.0,
+              "t": 659
+            },
+            {
+              "x": 190.0,
+              "y": 35.0,
+              "t": 681
+            },
+            {
+              "x": 192.1,
+              "y": 35.0,
+              "t": 698
+            },
+            {
+              "x": 194.2,
+              "y": 35.0,
+              "t": 720
+            },
+            {
+              "x": 196.3,
+              "y": 35.0,
+              "t": 742
+            },
+            {
+              "x": 198.4,
+              "y": 35.1,
+              "t": 761
+            },
+            {
+              "x": 200.5,
+              "y": 35.1,
+              "t": 779
+            },
+            {
+              "x": 202.6,
+              "y": 35.1,
+              "t": 805
+            },
+            {
+              "x": 204.7,
+              "y": 35.1,
+              "t": 826
+            },
+            {
+              "x": 206.8,
+              "y": 35.1,
+              "t": 844
+            },
+            {
+              "x": 208.9,
+              "y": 35.2,
+              "t": 865
+            },
+            {
+              "x": 211.0,
+              "y": 35.2,
+              "t": 886
+            },
+            {
+              "x": 213.1,
+              "y": 35.3,
+              "t": 914
+            },
+            {
+              "x": 215.2,
+              "y": 35.4,
+              "t": 935
+            },
+            {
+              "x": 217.1,
+              "y": 36.0,
+              "t": 957
+            }
+          ],
+          "duration_ms": 957,
+          "track_checks": {
+            "duration": true,
+            "length": true,
+            "origin": true,
+            "yvar": true,
+            "jump": true,
+            "decel": true,
+            "width": true
+          },
+          "track_ok": true
+        },
+        "conf": 0.0,
+        "cost_ms": 2424.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1024_stroke_control"
+    },
+    {
+      "case_id": "1025_gesture",
+      "type": 1025,
+      "status": "failed",
+      "optimization_ids": [
+        "TRACK-08"
+      ],
+      "cause": "Gesture ridge/cap/path offset; localized geometric mismatch",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/tianai/gesture/001/restored.jpg",
+        "gap_image": null,
+        "extra": {
+          "kind": "gesture"
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Restored 600x360 input, manual reference path; both endpoint orientations accepted."
+      },
+      "oracle": {
+        "kind": "path",
+        "value": [
+          [
+            217.4,
+            128.2
+          ],
+          [
+            221.4,
+            128.4
+          ],
+          [
+            225.4,
+            128.7
+          ],
+          [
+            229.4,
+            129.1
+          ],
+          [
+            233.3,
+            129.5
+          ],
+          [
+            237.3,
+            130.0
+          ],
+          [
+            241.3,
+            130.5
+          ],
+          [
+            245.3,
+            130.9
+          ],
+          [
+            249.2,
+            131.4
+          ],
+          [
+            253.2,
+            132.1
+          ],
+          [
+            257.1,
+            132.8
+          ],
+          [
+            261.0,
+            133.5
+          ],
+          [
+            265.0,
+            134.3
+          ],
+          [
+            268.9,
+            135.1
+          ],
+          [
+            272.8,
+            136.0
+          ],
+          [
+            276.7,
+            137.0
+          ],
+          [
+            280.5,
+            138.2
+          ],
+          [
+            284.3,
+            139.1
+          ],
+          [
+            288.3,
+            139.8
+          ],
+          [
+            292.2,
+            140.4
+          ],
+          [
+            296.2,
+            140.7
+          ],
+          [
+            300.2,
+            141.3
+          ],
+          [
+            304.1,
+            141.8
+          ],
+          [
+            308.1,
+            142.3
+          ],
+          [
+            312.1,
+            142.9
+          ],
+          [
+            316.0,
+            143.5
+          ],
+          [
+            320.0,
+            144.0
+          ],
+          [
+            324.0,
+            144.5
+          ],
+          [
+            327.9,
+            145.0
+          ],
+          [
+            331.9,
+            145.5
+          ],
+          [
+            335.9,
+            145.8
+          ],
+          [
+            339.8,
+            146.3
+          ],
+          [
+            343.8,
+            146.7
+          ],
+          [
+            347.8,
+            147.2
+          ],
+          [
+            351.8,
+            147.6
+          ],
+          [
+            355.8,
+            147.8
+          ],
+          [
+            359.7,
+            148.1
+          ],
+          [
+            363.7,
+            148.4
+          ],
+          [
+            367.7,
+            148.7
+          ],
+          [
+            371.7,
+            149.2
+          ],
+          [
+            375.7,
+            149.7
+          ],
+          [
+            379.6,
+            150.1
+          ],
+          [
+            383.6,
+            150.5
+          ],
+          [
+            387.6,
+            150.7
+          ],
+          [
+            391.6,
+            151.2
+          ],
+          [
+            395.6,
+            151.6
+          ],
+          [
+            399.5,
+            152.3
+          ],
+          [
+            403.4,
+            153.2
+          ],
+          [
+            407.3,
+            154.1
+          ],
+          [
+            411.1,
+            155.3
+          ],
+          [
+            414.9,
+            156.4
+          ],
+          [
+            418.7,
+            157.8
+          ],
+          [
+            422.5,
+            159.1
+          ],
+          [
+            426.2,
+            160.5
+          ],
+          [
+            429.8,
+            162.2
+          ],
+          [
+            433.3,
+            164.1
+          ],
+          [
+            436.3,
+            166.8
+          ],
+          [
+            439.3,
+            169.4
+          ],
+          [
+            442.5,
+            171.8
+          ],
+          [
+            445.5,
+            174.5
+          ],
+          [
+            448.3,
+            177.3
+          ],
+          [
+            450.8,
+            180.4
+          ],
+          [
+            452.8,
+            183.9
+          ],
+          [
+            453.7,
+            187.8
+          ],
+          [
+            454.3,
+            191.7
+          ],
+          [
+            454.6,
+            195.7
+          ],
+          [
+            454.3,
+            199.7
+          ],
+          [
+            452.9,
+            203.4
+          ],
+          [
+            451.3,
+            207.1
+          ],
+          [
+            449.4,
+            210.6
+          ],
+          [
+            447.0,
+            213.8
+          ],
+          [
+            444.4,
+            216.9
+          ],
+          [
+            442.0,
+            220.0
+          ],
+          [
+            439.6,
+            223.2
+          ],
+          [
+            437.0,
+            226.2
+          ],
+          [
+            434.0,
+            229.0
+          ],
+          [
+            431.2,
+            231.8
+          ],
+          [
+            428.2,
+            234.4
+          ],
+          [
+            424.8,
+            236.5
+          ],
+          [
+            421.1,
+            238.0
+          ],
+          [
+            417.3,
+            239.1
+          ],
+          [
+            413.4,
+            240.2
+          ],
+          [
+            409.7,
+            241.5
+          ],
+          [
+            405.9,
+            242.8
+          ],
+          [
+            402.1,
+            244.1
+          ],
+          [
+            398.3,
+            245.3
+          ],
+          [
+            394.5,
+            246.6
+          ],
+          [
+            390.7,
+            247.8
+          ],
+          [
+            386.8,
+            248.7
+          ],
+          [
+            383.0,
+            250.0
+          ],
+          [
+            379.2,
+            251.3
+          ],
+          [
+            375.6,
+            252.8
+          ],
+          [
+            371.8,
+            254.3
+          ],
+          [
+            368.2,
+            255.9
+          ],
+          [
+            364.6,
+            257.7
+          ],
+          [
+            361.1,
+            259.6
+          ],
+          [
+            357.5,
+            261.4
+          ],
+          [
+            354.2,
+            263.6
+          ],
+          [
+            350.9,
+            265.9
+          ],
+          [
+            347.7,
+            268.2
+          ],
+          [
+            344.3,
+            270.3
+          ],
+          [
+            340.9,
+            272.5
+          ],
+          [
+            337.4,
+            274.3
+          ],
+          [
+            333.7,
+            276.0
+          ],
+          [
+            330.2,
+            277.8
+          ],
+          [
+            326.4,
+            279.3
+          ],
+          [
+            322.6,
+            280.5
+          ],
+          [
+            318.8,
+            281.5
+          ],
+          [
+            315.0,
+            282.7
+          ],
+          [
+            311.1,
+            283.7
+          ],
+          [
+            307.3,
+            285.0
+          ],
+          [
+            303.4,
+            285.9
+          ],
+          [
+            299.5,
+            286.8
+          ],
+          [
+            295.6,
+            287.5
+          ],
+          [
+            291.7,
+            288.3
+          ],
+          [
+            287.7,
+            288.8
+          ],
+          [
+            283.7,
+            289.4
+          ],
+          [
+            279.8,
+            290.1
+          ],
+          [
+            275.9,
+            290.9
+          ],
+          [
+            271.9,
+            291.5
+          ],
+          [
+            268.0,
+            291.8
+          ],
+          [
+            264.0,
+            292.3
+          ],
+          [
+            260.0,
+            292.6
+          ],
+          [
+            256.0,
+            293.2
+          ],
+          [
+            252.1,
+            293.6
+          ],
+          [
+            248.1,
+            294.0
+          ],
+          [
+            244.1,
+            294.3
+          ],
+          [
+            240.1,
+            294.7
+          ],
+          [
+            236.2,
+            295.3
+          ],
+          [
+            232.2,
+            295.8
+          ],
+          [
+            228.3,
+            296.5
+          ],
+          [
+            224.3,
+            297.3
+          ],
+          [
+            220.4,
+            298.2
+          ],
+          [
+            216.6,
+            299.3
+          ],
+          [
+            212.8,
+            300.4
+          ],
+          [
+            208.9,
+            301.6
+          ],
+          [
+            205.1,
+            302.8
+          ],
+          [
+            201.3,
+            304.0
+          ],
+          [
+            197.5,
+            305.1
+          ],
+          [
+            193.7,
+            306.4
+          ],
+          [
+            189.9,
+            307.6
+          ],
+          [
+            186.1,
+            308.9
+          ],
+          [
+            182.3,
+            310.1
+          ],
+          [
+            178.5,
+            311.3
+          ],
+          [
+            174.6,
+            312.5
+          ],
+          [
+            170.8,
+            313.7
+          ],
+          [
+            167.0,
+            314.9
+          ],
+          [
+            163.2,
+            316.2
+          ],
+          [
+            159.7,
+            318.1
+          ],
+          [
+            156.6,
+            320.6
+          ],
+          [
+            155.6,
+            321.4
+          ]
+        ],
+        "tolerance": 15
+      },
+      "measure": {
+        "endpoints": [
+          [
+            140.0,
+            331.0
+          ],
+          [
+            213.0,
+            128.0
+          ]
+        ],
+        "path_points": 30,
+        "endpoint_error": 18.317205026968505,
+        "path_hausdorff_px": 39.30000000000001
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1025,
+        "name": "趣味-轨迹拖动(手势/连线/避障)",
+        "data": {
+          "code": 0,
+          "path": [
+            [
+              140.0,
+              331.0
+            ],
+            [
+              159.0,
+              335.0
+            ],
+            [
+              179.0,
+              331.0
+            ],
+            [
+              199.0,
+              325.0
+            ],
+            [
+              219.0,
+              322.0
+            ],
+            [
+              239.0,
+              316.0
+            ],
+            [
+              259.0,
+              311.0
+            ],
+            [
+              279.0,
+              306.0
+            ],
+            [
+              299.0,
+              300.0
+            ],
+            [
+              319.0,
+              296.0
+            ],
+            [
+              339.0,
+              288.0
+            ],
+            [
+              350.0,
+              274.0
+            ],
+            [
+              360.0,
+              257.0
+            ],
+            [
+              377.0,
+              245.0
+            ],
+            [
+              389.0,
+              236.0
+            ],
+            [
+              409.0,
+              227.0
+            ],
+            [
+              418.0,
+              215.0
+            ],
+            [
+              415.0,
+              195.0
+            ],
+            [
+              415.0,
+              175.0
+            ],
+            [
+              398.0,
+              167.0
+            ],
+            [
+              378.0,
+              164.0
+            ],
+            [
+              358.0,
+              157.0
+            ],
+            [
+              338.0,
+              154.0
+            ],
+            [
+              318.0,
+              148.0
+            ],
+            [
+              298.0,
+              139.0
+            ],
+            [
+              278.0,
+              138.0
+            ],
+            [
+              258.0,
+              144.0
+            ],
+            [
+              241.0,
+              133.0
+            ],
+            [
+              221.0,
+              129.0
+            ],
+            [
+              213.0,
+              128.0
+            ]
+          ],
+          "start": [
+            140.0,
+            331.0
+          ],
+          "end": [
+            213.0,
+            128.0
+          ],
+          "engine": "1025_track/gesture/glow-b151_t5"
+        },
+        "conf": 0.0,
+        "cost_ms": 3605.1
+      },
+      "evidence": "logs/capability_20261211/results.json#1025_gesture"
+    },
+    {
+      "case_id": "1025_avoid",
+      "type": 1025,
+      "status": "failed",
+      "optimization_ids": [
+        "TRACK-08"
+      ],
+      "cause": "Confirmed straight-line avoid path collides",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/yidun/avoid/001/bg.jpg",
+        "gap_image": "tests/fixtures/capability_20261211/yidun/avoid/001/aux-01.png",
+        "extra": {
+          "kind": "avoid"
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Must match target AND keep dragged-ball center >=10px from obstacle bounding boxes."
+      },
+      "oracle": {
+        "kind": "avoid",
+        "target": [
+          199,
+          129
+        ],
+        "obstacles": [
+          [
+            26,
+            84,
+            31,
+            26
+          ],
+          [
+            78,
+            13,
+            30,
+            26
+          ],
+          [
+            208,
+            43,
+            24,
+            29
+          ],
+          [
+            76,
+            117,
+            24,
+            31
+          ],
+          [
+            122,
+            118,
+            28,
+            28
+          ]
+        ],
+        "tolerance": 15,
+        "radius": 10
+      },
+      "measure": {
+        "endpoints": [
+          [
+            20.0,
+            140.0
+          ],
+          [
+            200.0,
+            128.5
+          ]
+        ],
+        "path_points": 2,
+        "target_error": 1.118033988749895,
+        "min_obstacle_clearance_px": 0.0
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1025,
+        "name": "趣味-轨迹拖动(手势/连线/避障)",
+        "data": {
+          "code": 0,
+          "target": [
+            200.0,
+            128.5
+          ],
+          "path": [
+            [
+              20,
+              140
+            ],
+            [
+              200.0,
+              128.5
+            ]
+          ],
+          "start": [
+            20,
+            140
+          ],
+          "end": [
+            200.0,
+            128.5
+          ],
+          "engine": "1025_track/avoid/coeff"
+        },
+        "conf": 0.0,
+        "cost_ms": 487.6
+      },
+      "evidence": "logs/capability_20261211/results.json#1025_avoid"
+    },
+    {
+      "case_id": "1026_amort_0",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 1542.4
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_amort_0"
+    },
+    {
+      "case_id": "1026_amort_1",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 372.7
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_amort_1"
+    },
+    {
+      "case_id": "1026_amort_2",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 726.2
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_amort_2"
+    },
+    {
+      "case_id": "1026_amort_3",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 344,
+          "image_height": 340
+        },
+        "conf": 0.0,
+        "cost_ms": 425.9
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_amort_3"
+    },
+    {
+      "case_id": "1026_qingtongbu",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "PROMPT-05",
+        "RESULT-02"
+      ],
+      "cause": "Input decoding inconsistency plus prompt-count/detection failure; wrong fallback reports success",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "prompt_img": {
+            "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+          }
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": ""
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [],
+        "expected": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [],
+          "count": 0,
+          "total": 0,
+          "image_width": 600,
+          "image_height": 360
+        },
+        "conf": 0.0,
+        "cost_ms": 914.7
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_qingtongbu"
+    },
+    {
+      "case_id": "1026_geetest",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            272.0,
+            131.0
+          ],
+          [
+            120.0,
+            29.0
+          ]
+        ],
+        "expected": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [
+            {
+              "x": 272,
+              "y": 131,
+              "conf": 0.569,
+              "index": 2
+            },
+            {
+              "x": 120,
+              "y": 29,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 2
+        },
+        "conf": 0.0,
+        "cost_ms": 2224.5
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_geetest"
+    },
+    {
+      "case_id": "1026_bilibili",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            95.0,
+            64.0
+          ],
+          [
+            250.0,
+            42.0
+          ],
+          [
+            34.0,
+            119.0
+          ]
+        ],
+        "expected": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "errors": [
+          3.1622776601683795,
+          5.0,
+          86.92525524840292
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [
+            {
+              "x": 95,
+              "y": 64,
+              "conf": 0.99,
+              "index": 2
+            },
+            {
+              "x": 250,
+              "y": 42,
+              "conf": 0.99,
+              "index": 0
+            },
+            {
+              "x": 34,
+              "y": 119,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 3
+        },
+        "conf": 0.0,
+        "cost_ms": 37.4
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_bilibili"
+    },
+    {
+      "case_id": "1026_semantic_bus",
+      "type": 1026,
+      "status": "dependency-blocked",
+      "optimization_ids": [
+        "VLM-03"
+      ],
+      "cause": "Confirmed HTTP400 chat_completions_disabled; no semantic prediction",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "input_encoding": null,
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "measure": {},
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 400)",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {},
+        "conf": 0.0,
+        "cost_ms": 1316.7
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_semantic_bus"
+    },
+    {
+      "case_id": "1026_bilibili_data_uri",
+      "type": 1026,
+      "status": "failed",
+      "optimization_ids": [
+        "INPUT-01",
+        "ICON-11",
+        "RESULT-02"
+      ],
+      "cause": "Input adapter failure and/or Bilibili template mismatch; separate Data URI controls in diagnostics",
+      "input": {
+        "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "icons": [
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+            },
+            {
+              "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+            }
+          ]
+        },
+        "input_encoding": "data-uri",
+        "domain": "diagnostic-real",
+        "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining."
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "measure": {
+        "actual": [
+          [
+            95.0,
+            64.0
+          ],
+          [
+            250.0,
+            42.0
+          ],
+          [
+            34.0,
+            119.0
+          ]
+        ],
+        "expected": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "errors": [
+          3.1622776601683795,
+          5.0,
+          86.92525524840292
+        ]
+      },
+      "actual": {
+        "code": 0,
+        "message": "ok",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "points": [
+            {
+              "x": 95,
+              "y": 64,
+              "conf": 0.99,
+              "index": 2
+            },
+            {
+              "x": 250,
+              "y": 42,
+              "conf": 0.99,
+              "index": 0
+            },
+            {
+              "x": 34,
+              "y": 119,
+              "conf": 0.99,
+              "index": 1
+            }
+          ],
+          "count": 3
+        },
+        "conf": 0.0,
+        "cost_ms": 495.6
+      },
+      "evidence": "logs/capability_20261211/results.json#1026_bilibili_data_uri"
+    }
+  ]
+}

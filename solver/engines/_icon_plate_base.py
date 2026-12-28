@@ -273,33 +273,8 @@ def _clip_model():
         return _CLIP
     _CLIP_TRIED = True
     try:
-        import glob
-        import torch
-        import open_clip
-        from safetensors.torch import load_file
-        m, _, tf = open_clip.create_model_and_transforms("ViT-B-32", pretrained=None)
-        sd = None
-        for cand in glob.glob(os.path.join(
-                os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                "__cache", "hf", "hub", "models--timm--vit_base_patch32_clip_224.openai",
-                "snapshots", "*", "open_clip_model.safetensors")):
-            sd = load_file(cand)
-            break
-        if sd is not None:
-            m.load_state_dict(sd, strict=False)
-        else:
-            vis = _ensure(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                               "cnn", "rot1009_clip_visual_fp16.pt"))
-            if not os.path.isfile(vis):
-                return None
-            v = torch.load(vis, map_location="cpu")
-            m.visual.load_state_dict({k: x.float() for k, x in v.items()}, strict=True)
-        m.eval()
-        try:
-            torch.set_num_threads(min(8, os.cpu_count() or 4))
-        except Exception:
-            pass
-        _CLIP = (m, tf)
+        from solver.clip_visual import load_visual
+        _CLIP = load_visual()
     except Exception:
         _CLIP = None
     return _CLIP
@@ -336,8 +311,8 @@ def _clip_scores(img, cand, pmask):
     model, tf = cm
     pils = [_pil_prompt(p, True) for p in pmask] + [_pil_cand(img, d) for d in cand]
     with torch.no_grad():
-        x = torch.stack([tf(p) for p in pils])
-        f = model.encode_image(x)
+        f = torch.cat([model(torch.stack([tf(p) for p in pils[i:i + 2]]))
+                       for i in range(0, len(pils), 2)], dim=0)
         f = f / f.norm(dim=-1, keepdim=True)
     f = f.cpu().numpy()
     return f[:3] @ f[3:].T

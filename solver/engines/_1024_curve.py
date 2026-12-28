@@ -227,7 +227,7 @@ def _v6_maps(rgb):
     return {k: cv2.GaussianBlur(np.maximum(v, 0), (3, 3), 0) for k, v in out.items()}
 
 
-def _v6_dp(resp, k=5, lam=0.30):
+def _v6_dp(resp, k=5, lam=0.30, endpoints=None):
     H, W = resp.shape
     r = resp.astype(np.float64)
     r = (r - r.min()) / max(1e-6, r.max() - r.min())
@@ -236,6 +236,8 @@ def _v6_dp(resp, k=5, lam=0.30):
     offs = np.arange(-k, k + 1)
     pen = lam * np.abs(offs)
     cost = neg[:, 0].copy()
+    if endpoints is not None:
+        cost += np.minimum(1e6, 1000 * np.abs(np.arange(H) - endpoints[0]))
     back = np.zeros((W, H), np.int16)
     idxH = np.arange(H)
     for x in range(1, W):
@@ -249,7 +251,7 @@ def _v6_dp(resp, k=5, lam=0.30):
         j = cand.argmin(0)
         cost = cand[j, idxH] + neg[:, x]
         back[x] = offs[j]
-    y = int(np.argmin(cost))
+    y = int(np.argmin(cost)) if endpoints is None else int(round(endpoints[1]))
     ys = np.zeros(W, np.int32)
     ys[W - 1] = y
     for x in range(W - 1, 0, -1):
@@ -379,23 +381,63 @@ def _solve_v6(rgb):
             **_track_payload([(float(x), float(y)) for x, y in path], W)}
 
 
+def _solve_endcaps(rgb):
+    from scipy.optimize import least_squares
+    height, width = rgb.shape[:2]
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    mask = (((hsv[:, :, 1] < 85) & (hsv[:, :, 2] > 185)).astype(np.uint8)) * 255
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+    for index in range(1, count):
+        if stats[index, 4] < 200:
+            mask[labels == index] = 0
+    ys, xs = np.nonzero(mask)
+    if len(xs) < 200:
+        return None
+    left, right = int(xs.min()), int(xs.max())
+    if right - left < width * 0.7:
+        return None
+    cap_width = max(4, min(12, int(height * 0.025)))
+    left_y, right_y = ys[xs <= left + cap_width], ys[xs >= right - cap_width]
+    if np.ptp(left_y) > height * 0.15 or np.ptp(right_y) > height * 0.15:
+        return None
+    A = [left + cap_width * 0.75, float(np.median(left_y))]
+    B = [right - cap_width * 0.75, float(np.median(right_y))]
+    x0, x1 = int(round(A[0])), int(round(B[0]))
+    response = cv2.GaussianBlur(_v6_line_maps(rgb)["lineN"], (0, 0), 1.4)[:, x0:x1 + 1]
+    yv = _v6_dp(response, lam=0.08, endpoints=(A[1], B[1]))
+    xx = np.arange(x0, x1 + 1, dtype=float)
+    def residual(control):
+        return _v6_ymodel(xx, A, control, B) - yv
+    fit = least_squares(residual, [(A[0] + B[0]) / 2, float(yv.max())],
+        bounds=([A[0], 0], [B[0], height * 2.5]), loss="soft_l1", f_scale=3.0, max_nfev=150)
+    rms = float(np.sqrt(np.mean(fit.fun ** 2)))
+    if not fit.success or rms > height * 0.06:
+        return None
+    path = _v6_bez(np.linspace(0, 1, 64), A, fit.x, B)
+    return {"code": 0, "mode": "drag", "engine": "1024_rail_endcaps",
+        "control": [round(float(value), 1) for value in fit.x],
+        "moveX": round(float(fit.x[0]) * 300.0 / width, 1),
+        "endpoints": [A, B], "fit_score": round(rms, 3),
+        "path": [{"x": round(float(x), 1), "y": round(float(y), 1)} for x, y in path],
+        "count": len(path), **_track_payload(path, width)}
+
+
 def solve(img_src, mode="auto"):
     from PIL import Image
     from solver.engines._1015_drawing_canvas import DrawingCanvasSolver
     try:
-        rgb = None
-        if isinstance(img_src, str) and img_src.strip().startswith("data:"):
-            from solver.preprocess import b64_to_bytes
-            rgb = np.array(Image.open(io.BytesIO(b64_to_bytes(img_src))).convert("RGB"))
-        elif isinstance(img_src, str) and not os.path.isfile(img_src):
-            import base64 as _b64
-            img_src2 = io.BytesIO(_b64.b64decode(img_src.strip().replace(" ", "+")))
-            rgb = np.array(Image.open(img_src2).convert("RGB"))
-        else:
-            rgb = np.array(Image.open(img_src).convert("RGB")) if isinstance(img_src, str) else np.array(img_src)
+        from solver.preprocess import load
+        rgb = load(img_src, "rgb")
     except Exception:
         rgb = None
+    if rgb is not None and mode == "auto":
+        gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+        if float((gray > 240).mean()) >= 0.85 and 0.001 < float((gray < 180).mean()) < 0.15:
+            mode = "stroke"
     if rgb is not None and mode in ("auto", "drag"):
+        anchored = _solve_endcaps(rgb)
+        if anchored is not None:
+            return anchored
         _r6 = _solve_v6(rgb)
         if _r6 is not None:
             return _r6

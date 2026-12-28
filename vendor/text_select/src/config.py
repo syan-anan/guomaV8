@@ -33,12 +33,12 @@ def resolve_threads(value: Any = None) -> int:
     if isinstance(value, bool):  # bool 是 int 的子类，先排除
         raise ValueError(f"threads 不能是布尔值: {value}")
     if isinstance(value, int) and value > 0:
-        return value
+        return min(value, max(1, int(os.getenv("CPU_THREADS", "2"))))
     if isinstance(value, str) and value.strip() and value.strip().lower() != "auto":
         explicit = int(value)
         if explicit > 0:
-            return explicit
-    return max(1, min(MAX_AUTO_THREADS, os.cpu_count() or 1))
+            return min(explicit, max(1, int(os.getenv("CPU_THREADS", "2"))))
+    return max(1, min(MAX_AUTO_THREADS, os.cpu_count() or 1, max(1, int(os.getenv("CPU_THREADS", "2")))))
 
 
 def resolve(rel: str | Path) -> Path:

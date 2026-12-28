@@ -101,7 +101,7 @@ def _clean_keepcase(s, type_code):
 
 
 def _clean_seq_keep(s, type_code):
-    if _KEEP_CASE and int(type_code) == 1001:
+    if _KEEP_CASE and int(type_code) in (1001, 1003):
         return re.sub(r"[^A-Za-z0-9]", "", s)
     return _clean_seq(s)
 
@@ -120,10 +120,10 @@ def _clean_case_sensitive(s, type_code):
         return re.sub(r"[^A-Za-z]", "", s.translate(_LETTER_DIGIT_MAP))
     return re.sub(r"[^A-Za-z0-9]", "", s)
 
-def _char_vote(results, min_len=2):
+def _char_vote(results, min_len=2, type_code=1001):
     valid = []
     for r in results:
-        c = _clean_seq(r)
+        c = _clean_seq_keep(r, type_code)
         if len(c) >= min_len:
             valid.append(c)
     if not valid:
@@ -149,8 +149,7 @@ def _post_fix(text, type_code):
     if not text or text == "NONE": return text
     if type_code == 1002:
         return re.sub(r"[^0-9]", "", text.translate(_DIGIT_LETTER_MAP))
-    if _KEEP_CASE and int(type_code) == 1001:
-        # 大小写敏感题型：只做字符集清洗，不再 upper()（1003 老逻辑还会把 a-z 直接删掉）
+    if _KEEP_CASE and int(type_code) in (1001, 1003):
         if int(type_code) == 1003:
             return re.sub(r"[^A-Za-z]", "", text.translate(_LETTER_DIGIT_MAP))
         return re.sub(r"[^A-Za-z0-9]", "", text)
@@ -208,8 +207,10 @@ def _src_bytes(img_src):
 
 def fuse_crnn(dd, dc, ct, cc):
     """融合规则：R_len_conf（最优规则 63.9%）"""
-    dd = (dd or "").strip().upper()
-    ct = (ct or "").strip().upper()
+    dd = (dd or "").strip()
+    ct = (ct or "").strip()
+    if not _KEEP_CASE:
+        dd, ct = dd.upper(), ct.upper()
     if not ct:
         return dd, dc, "dd"
     if not dd:
@@ -261,7 +262,7 @@ def _full_vote(img, type_code, extra_results=None):
                 all_results.append(txt)
     if not all_results:
         return {"code": -3, "error": "recog failed", "text": "", "confidence": 0.0}
-    best, conf, votes = _char_vote(all_results)
+    best, conf, votes = _char_vote(all_results, type_code=type_code)
     clean = _post_fix(best, type_code)
     if not clean: clean = best
     return {"code": 0, "text": clean, "raw": best, "confidence": conf, "votes": votes, "agreement": votes}
@@ -818,4 +819,9 @@ def solve_ocr(img_src, type_code=1001):
                 result["engine"] = (str(result.get("engine") or "") + "+lmap").lstrip("+")
     except Exception:
         pass
+    if int(type_code) in (1001, 1002, 1003):
+        from solver.clean_ocr import refine_clean_line
+        start = time.perf_counter()
+        result = refine_clean_line(img_src, type_code, result, _classify_prob)
+        result['cost_ms'] = round(float(result.get('cost_ms') or 0) + (time.perf_counter() - start) * 1000, 1)
     return result

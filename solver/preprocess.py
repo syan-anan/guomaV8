@@ -7,7 +7,8 @@
 - 输出稳定：BGR 格式 cv2 数组（与 ddddocr / OpenCV 对齐）
 - 可配置：通过 pipeline 字典组合预处理步骤，便于复现和调优
 """
-import io, os, base64
+import io, os, base64, binascii
+from pathlib import Path
 import numpy as np
 import cv2
 from PIL import Image
@@ -27,7 +28,7 @@ def load(src, color_mode="bgr"):
         img = src
     elif isinstance(src, Image.Image):
         img = cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR)
-    elif isinstance(src, (str, bytes)):
+    elif isinstance(src, (str, bytes, bytearray, memoryview, os.PathLike)):
         img = _load_from_str_or_bytes(src)
     else:
         raise TypeError(f"不支持的图片输入类型: {type(src)}")
@@ -37,28 +38,52 @@ def load(src, color_mode="bgr"):
     return _ensure_color_mode(img, color_mode)
 
 
-def _load_from_str_or_bytes(src):
-    if isinstance(src, str):
-        if os.path.isfile(src):
-            data = open(src, "rb").read()
+def image_bytes(src):
+    """Preserve encoded pixels across paths, bytes and Base64 transports."""
+    if isinstance(src, (bytes, bytearray, memoryview)):
+        data = bytes(src)
+    elif isinstance(src, os.PathLike):
+        data = Path(src).read_bytes()
+    elif isinstance(src, str):
+        try:
+            is_file = os.path.isfile(src)
+        except (OSError, ValueError):
+            is_file = False
+        if is_file:
+            data = Path(src).read_bytes()
         else:
             data = _b64_to_bytes(src)
     else:
-        data = src
+        raise TypeError(f"unsupported encoded image type: {type(src).__name__}")
+    if not data:
+        raise ValueError("image decode failed: empty input")
+    return data
+
+
+def _load_from_str_or_bytes(src):
+    data = image_bytes(src)
     arr = np.frombuffer(data, np.uint8)
     return cv2.imdecode(arr, cv2.IMREAD_UNCHANGED)
 
 
 def _b64_to_bytes(b64):
-    if "," in b64:
+    if b64.lstrip().lower().startswith("data:"):
+        if "," not in b64 or ";base64" not in b64.split(",", 1)[0].lower():
+            raise ValueError("image decode failed: expected a Base64 data URI")
         b64 = b64.split(",", 1)[1]
-    b64 = b64.strip().replace(" ", "+")
-    return base64.b64decode(b64)
+    b64 = b64.strip().replace(" ", "+").replace("\r", "").replace("\n", "")
+    try:
+        return base64.b64decode(b64, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise ValueError("image decode failed: invalid Base64") from exc
 
 
 def _ensure_color_mode(img, mode):
     if mode == "unchanged":
         return img
+    if img.ndim == 3 and img.shape[2] == 4:
+        alpha = img[:, :, 3:4].astype(np.float32) / 255.0
+        img = (img[:, :, :3].astype(np.float32) * alpha + 255.0 * (1.0 - alpha)).astype(np.uint8)
     if mode == "gray":
         return cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
     if mode == "rgb":
@@ -66,12 +91,6 @@ def _ensure_color_mode(img, mode):
     # bgr
     if img.ndim == 2:
         return cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
-    if img.shape[2] == 4:
-        # 透明底 PNG（CMS 算术验证码常见）直接丢 alpha 会变成黑底，
-        # 整张图被当成一块前景。按白底合成，才是人眼看到的样子。
-        alpha = (img[:, :, 3:4].astype(np.float32) / 255.0)
-        rgb = img[:, :, :3].astype(np.float32)
-        return (rgb * alpha + 255.0 * (1.0 - alpha)).astype(np.uint8)
     if img.shape[2] == 3:
         return img
     raise ValueError(f"未知通道数: {img.shape}")

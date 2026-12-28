@@ -1,0 +1,3038 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "1001_synthetic_0",
+      "type": 1001,
+      "image": "tests/fixtures/capability_20261211/generated/1001_0.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "aB7xQ"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1001_synthetic_1",
+      "type": 1001,
+      "image": "tests/fixtures/capability_20261211/generated/1001_1.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "K9m2Z"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1001_synthetic_2",
+      "type": 1001,
+      "image": "tests/fixtures/capability_20261211/generated/1001_2.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "4pN8r"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1001_synthetic_3",
+      "type": 1001,
+      "image": "tests/fixtures/capability_20261211/generated/1001_3.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "H6sT3"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1001_synthetic_4",
+      "type": 1001,
+      "image": "tests/fixtures/capability_20261211/generated/1001_4.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "q5D2w"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1001_synthetic_5",
+      "type": 1001,
+      "image": "tests/fixtures/capability_20261211/generated/1001_5.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "R8v3E"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1003_synthetic_0",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_0.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "aBcDe"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1003_synthetic_1",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_1.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "KmnPQ"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1003_synthetic_2",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_2.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "xYzRt"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1003_synthetic_3",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_3.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "HJkLs"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1003_synthetic_4",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_4.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "pqDnw"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1003_synthetic_5",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_5.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "RvEbF"
+      },
+      "domain": "synthetic",
+      "note": "Fixed Windows-font smoke; case-sensitive truth; no real-world accuracy claim."
+    },
+    {
+      "id": "1002_ocr_01",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_01.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "261211"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1002_ocr_02",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_02.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "269130"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1002_ocr_03",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_03.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "277049"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1002_ocr_04",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_04.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "284968"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1002_ocr_05",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_05.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "292887"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1002_ocr_06",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_06.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "300806"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1002_ocr_07",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_07.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "308725"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1002_ocr_08",
+      "type": 1002,
+      "image": "tests/fixtures/synthetic_ocr/ocr_08.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "316644"
+      },
+      "domain": "synthetic",
+      "note": ""
+    },
+    {
+      "id": "1003_upper_control_0",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_upper_0.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "ABCDE"
+      },
+      "domain": "synthetic-control",
+      "note": "Uppercase native control, separate from case-sensitive mixed-letter cohort."
+    },
+    {
+      "id": "1003_upper_control_1",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_upper_1.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "KMNPQ"
+      },
+      "domain": "synthetic-control",
+      "note": "Uppercase native control, separate from case-sensitive mixed-letter cohort."
+    },
+    {
+      "id": "1003_upper_control_2",
+      "type": 1003,
+      "image": "tests/fixtures/capability_20261211/generated/1003_upper_2.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "XYZRT"
+      },
+      "domain": "synthetic-control",
+      "note": "Uppercase native control, separate from case-sensitive mixed-letter cohort."
+    },
+    {
+      "id": "1004_geetest_slide",
+      "type": 1004,
+      "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+      "gap_image": "tests/fixtures/capability_20261211/geetest/slide/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 118,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1004_yidun_jigsaw",
+      "type": 1004,
+      "image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/bg.jpg",
+      "gap_image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 89,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1010_geetest_slide",
+      "type": 1010,
+      "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+      "gap_image": "tests/fixtures/capability_20261211/geetest/slide/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 118,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1010_yidun_jigsaw",
+      "type": 1010,
+      "image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/bg.jpg",
+      "gap_image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 89,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1011_geetest_slide",
+      "type": 1011,
+      "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+      "gap_image": "tests/fixtures/capability_20261211/geetest/slide/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 118,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1011_yidun_jigsaw",
+      "type": 1011,
+      "image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/bg.jpg",
+      "gap_image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 89,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1012_geetest_slide",
+      "type": 1012,
+      "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+      "gap_image": "tests/fixtures/capability_20261211/geetest/slide/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 118,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1012_yidun_jigsaw",
+      "type": 1012,
+      "image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/bg.jpg",
+      "gap_image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 89,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1020_geetest_slide",
+      "type": 1020,
+      "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+      "gap_image": "tests/fixtures/capability_20261211/geetest/slide/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 118,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1020_yidun_jigsaw",
+      "type": 1020,
+      "image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/bg.jpg",
+      "gap_image": "tests/fixtures/capability_20261211/yidun/jigsaw/001/aux-01.png",
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 89,
+        "tolerance": 5
+      },
+      "domain": "public-real",
+      "note": "Shared two real inputs across slide aliases; source pixels, no display-scale conversion."
+    },
+    {
+      "id": "1011_no_gap_boundary",
+      "type": 1011,
+      "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "slide",
+        "value": 118,
+        "tolerance": 5
+      },
+      "domain": "diagnostic-real",
+      "note": "Missing optional gap must infer visible distance or reject; silent 10px is wrong."
+    },
+    {
+      "id": "1005_amort_0",
+      "type": 1005,
+      "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1015_amort_0",
+      "type": 1015,
+      "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1022_amort_0",
+      "type": 1022,
+      "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1026_amort_0",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/generated/amort_0_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_0_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            103,
+            78,
+            168,
+            146
+          ],
+          [
+            206,
+            213,
+            269,
+            281
+          ],
+          [
+            65,
+            221,
+            129,
+            288
+          ],
+          [
+            227,
+            4,
+            290,
+            68
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1005_amort_1",
+      "type": 1005,
+      "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1015_amort_1",
+      "type": 1015,
+      "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1022_amort_1",
+      "type": 1022,
+      "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1026_amort_1",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/generated/amort_1_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_1_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            81,
+            164,
+            143,
+            223
+          ],
+          [
+            106,
+            23,
+            163,
+            81
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1005_amort_2",
+      "type": 1005,
+      "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1015_amort_2",
+      "type": 1015,
+      "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1022_amort_2",
+      "type": 1022,
+      "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1026_amort_2",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/generated/amort_2_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_2_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            111,
+            120,
+            177,
+            189
+          ],
+          [
+            214,
+            105,
+            274,
+            165
+          ],
+          [
+            7,
+            225,
+            72,
+            287
+          ],
+          [
+            150,
+            246,
+            214,
+            309
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1005_amort_3",
+      "type": 1005,
+      "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1015_amort_3",
+      "type": 1015,
+      "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1022_amort_3",
+      "type": 1022,
+      "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1026_amort_3",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/generated/amort_3_scene.png",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/generated/amort_3_prompt.png"
+        }
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            3,
+            168,
+            69,
+            237
+          ],
+          [
+            36,
+            19,
+            101,
+            86
+          ],
+          [
+            116,
+            254,
+            180,
+            317
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "Amort labels pair equal category IDs; prompt left-to-right. Same-domain shared samples, provider cross-domain."
+    },
+    {
+      "id": "1005_qingtongbu",
+      "type": 1005,
+      "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+        }
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": ""
+    },
+    {
+      "id": "1015_qingtongbu",
+      "type": 1015,
+      "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+        }
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": ""
+    },
+    {
+      "id": "1022_qingtongbu",
+      "type": 1022,
+      "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+        }
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": ""
+    },
+    {
+      "id": "1026_qingtongbu",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "prompt_img": {
+          "$file": "tests/fixtures/capability_20261211/qingtongbu/text-click/001/aux-01.png"
+        }
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            397,
+            246
+          ],
+          [
+            99,
+            242
+          ],
+          [
+            249,
+            100
+          ],
+          [
+            102,
+            98
+          ]
+        ],
+        "tolerance": 23,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": ""
+    },
+    {
+      "id": "1022_yidun_overlap",
+      "type": 1022,
+      "image": "tests/fixtures/capability_20261211/yidun/text-click-enhanced/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "words": [
+          "趋",
+          "前",
+          "比"
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            269,
+            116
+          ],
+          [
+            76,
+            113
+          ],
+          [
+            183,
+            84
+          ]
+        ],
+        "tolerance": 12,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Overlapping glyphs: source exposed-stroke anchors; center proximity is only an offline proxy."
+    },
+    {
+      "id": "1007_infer_phrase",
+      "type": 1007,
+      "image": "tests/fixtures/capability_20261211/yidun/word-order/001/bg.jpg",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            120,
+            21,
+            160,
+            60
+          ],
+          [
+            40,
+            87,
+            74,
+            120
+          ],
+          [
+            256,
+            90,
+            295,
+            126
+          ],
+          [
+            190,
+            59,
+            225,
+            95
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "public-real",
+      "note": "No phrase supplied: must recognize idiom and order."
+    },
+    {
+      "id": "1007_supplied_phrase",
+      "type": 1007,
+      "image": "tests/fixtures/capability_20261211/yidun/word-order/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "phrase": "四平八稳"
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            120,
+            21,
+            160,
+            60
+          ],
+          [
+            40,
+            87,
+            74,
+            120
+          ],
+          [
+            256,
+            90,
+            295,
+            126
+          ],
+          [
+            190,
+            59,
+            225,
+            95
+          ]
+        ],
+        "margin": 2
+      },
+      "domain": "diagnostic-real",
+      "note": "Diagnostic with known phrase supplied; not independent phrase inference."
+    },
+    {
+      "id": "1008_gray_four",
+      "type": 1008,
+      "image": "tests/fixtures/capability_20261211/yidun/spatial/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "question": "请点击灰色数字4"
+      },
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            24,
+            95,
+            57,
+            139
+          ]
+        ],
+        "margin": 0
+      },
+      "domain": "public-real",
+      "note": ""
+    },
+    {
+      "id": "1009_baidu",
+      "type": 1009,
+      "image": "tests/fixtures/capability_20261211/baidu/rotate/001/bg.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "angle",
+        "value": 60,
+        "tolerance": 6
+      },
+      "domain": "public-real",
+      "note": "Source manual angle, review pending; PIL positive rotation convention."
+    },
+    {
+      "id": "1006_geetest",
+      "type": 1006,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1017_geetest",
+      "type": 1017,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1023_geetest",
+      "type": 1023,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1026_geetest",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1006_bilibili",
+      "type": 1006,
+      "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1017_bilibili",
+      "type": 1017,
+      "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1023_bilibili",
+      "type": 1023,
+      "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1026_bilibili",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "public-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source."
+    },
+    {
+      "id": "1023_yidun_panel",
+      "type": 1023,
+      "image": "tests/fixtures/capability_20261211/yidun/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "boxes",
+        "value": [
+          [
+            230,
+            70,
+            265,
+            105
+          ],
+          [
+            55,
+            82,
+            99,
+            124
+          ],
+          [
+            116,
+            88,
+            159,
+            128
+          ]
+        ],
+        "margin": 0
+      },
+      "domain": "public-real",
+      "note": "Manual boxes from input, prompt row0: wheel, USB drive, television."
+    },
+    {
+      "id": "1014_image",
+      "type": 1014,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-crush/001/bg.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "swap",
+        "board": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "domain": "public-real",
+      "note": "Any adjacent swap creating a triple is accepted; matrix route does not validate perception."
+    },
+    {
+      "id": "1014_matrix",
+      "type": 1014,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-crush/001/bg.png",
+      "gap_image": null,
+      "extra": {
+        "ques": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "oracle": {
+        "kind": "swap",
+        "board": [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ]
+      },
+      "domain": "diagnostic-real",
+      "note": "Any adjacent swap creating a triple is accepted; matrix route does not validate perception."
+    },
+    {
+      "id": "1016_semantic_bus",
+      "type": 1016,
+      "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "target": "公交车"
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "domain": "public-real",
+      "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+    },
+    {
+      "id": "1018_semantic_bus",
+      "type": 1018,
+      "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "target": "公交车"
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "domain": "public-real",
+      "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+    },
+    {
+      "id": "1019_semantic_bus",
+      "type": 1019,
+      "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "target": "公交车"
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "domain": "public-real",
+      "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+    },
+    {
+      "id": "1026_semantic_bus",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "target": "公交车"
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "domain": "public-real",
+      "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+    },
+    {
+      "id": "1018_positions_only",
+      "type": 1018,
+      "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "positions": [
+          3,
+          4,
+          5
+        ]
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "domain": "conversion-only",
+      "note": "Answers supplied; validates coordinate conversion only."
+    },
+    {
+      "id": "1019_positions_only",
+      "type": 1019,
+      "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "positions": [
+          3,
+          4,
+          5
+        ]
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "domain": "conversion-only",
+      "note": "Answers supplied; validates coordinate conversion only."
+    },
+    {
+      "id": "1026_positions_only",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "positions": [
+          3,
+          4,
+          5
+        ]
+      },
+      "oracle": {
+        "kind": "grid",
+        "value": [
+          3,
+          4,
+          5
+        ],
+        "width": 308,
+        "height": 308
+      },
+      "domain": "conversion-only",
+      "note": "Answers supplied; validates coordinate conversion only."
+    },
+    {
+      "id": "1021_invisible",
+      "type": 1021,
+      "image": null,
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "passthrough"
+      },
+      "domain": "protocol-only",
+      "note": ""
+    },
+    {
+      "id": "1024_tianai_curve",
+      "type": 1024,
+      "image": "tests/fixtures/capability_20261211/tianai/curve/001/restored.jpg",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "number",
+        "path": "moveX",
+        "value": 159,
+        "tolerance": 6
+      },
+      "domain": "public-real",
+      "note": "Reviewed image-fit reference; missing server randomX prevents independent online acceptance."
+    },
+    {
+      "id": "1024_stroke_control",
+      "type": 1024,
+      "image": "tests/fixtures/capability_20261211/generated/stroke.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "path",
+        "value": [
+          [
+            35,
+            35
+          ],
+          [
+            220,
+            35
+          ],
+          [
+            220,
+            155
+          ],
+          [
+            60,
+            155
+          ]
+        ],
+        "tolerance": 10
+      },
+      "domain": "synthetic-control",
+      "note": "Known polyline drawing; output needs a path, not a contour-center click."
+    },
+    {
+      "id": "1025_gesture",
+      "type": 1025,
+      "image": "tests/fixtures/capability_20261211/tianai/gesture/001/restored.jpg",
+      "gap_image": null,
+      "extra": {
+        "kind": "gesture"
+      },
+      "oracle": {
+        "kind": "path",
+        "value": [
+          [
+            217.4,
+            128.2
+          ],
+          [
+            221.4,
+            128.4
+          ],
+          [
+            225.4,
+            128.7
+          ],
+          [
+            229.4,
+            129.1
+          ],
+          [
+            233.3,
+            129.5
+          ],
+          [
+            237.3,
+            130.0
+          ],
+          [
+            241.3,
+            130.5
+          ],
+          [
+            245.3,
+            130.9
+          ],
+          [
+            249.2,
+            131.4
+          ],
+          [
+            253.2,
+            132.1
+          ],
+          [
+            257.1,
+            132.8
+          ],
+          [
+            261.0,
+            133.5
+          ],
+          [
+            265.0,
+            134.3
+          ],
+          [
+            268.9,
+            135.1
+          ],
+          [
+            272.8,
+            136.0
+          ],
+          [
+            276.7,
+            137.0
+          ],
+          [
+            280.5,
+            138.2
+          ],
+          [
+            284.3,
+            139.1
+          ],
+          [
+            288.3,
+            139.8
+          ],
+          [
+            292.2,
+            140.4
+          ],
+          [
+            296.2,
+            140.7
+          ],
+          [
+            300.2,
+            141.3
+          ],
+          [
+            304.1,
+            141.8
+          ],
+          [
+            308.1,
+            142.3
+          ],
+          [
+            312.1,
+            142.9
+          ],
+          [
+            316.0,
+            143.5
+          ],
+          [
+            320.0,
+            144.0
+          ],
+          [
+            324.0,
+            144.5
+          ],
+          [
+            327.9,
+            145.0
+          ],
+          [
+            331.9,
+            145.5
+          ],
+          [
+            335.9,
+            145.8
+          ],
+          [
+            339.8,
+            146.3
+          ],
+          [
+            343.8,
+            146.7
+          ],
+          [
+            347.8,
+            147.2
+          ],
+          [
+            351.8,
+            147.6
+          ],
+          [
+            355.8,
+            147.8
+          ],
+          [
+            359.7,
+            148.1
+          ],
+          [
+            363.7,
+            148.4
+          ],
+          [
+            367.7,
+            148.7
+          ],
+          [
+            371.7,
+            149.2
+          ],
+          [
+            375.7,
+            149.7
+          ],
+          [
+            379.6,
+            150.1
+          ],
+          [
+            383.6,
+            150.5
+          ],
+          [
+            387.6,
+            150.7
+          ],
+          [
+            391.6,
+            151.2
+          ],
+          [
+            395.6,
+            151.6
+          ],
+          [
+            399.5,
+            152.3
+          ],
+          [
+            403.4,
+            153.2
+          ],
+          [
+            407.3,
+            154.1
+          ],
+          [
+            411.1,
+            155.3
+          ],
+          [
+            414.9,
+            156.4
+          ],
+          [
+            418.7,
+            157.8
+          ],
+          [
+            422.5,
+            159.1
+          ],
+          [
+            426.2,
+            160.5
+          ],
+          [
+            429.8,
+            162.2
+          ],
+          [
+            433.3,
+            164.1
+          ],
+          [
+            436.3,
+            166.8
+          ],
+          [
+            439.3,
+            169.4
+          ],
+          [
+            442.5,
+            171.8
+          ],
+          [
+            445.5,
+            174.5
+          ],
+          [
+            448.3,
+            177.3
+          ],
+          [
+            450.8,
+            180.4
+          ],
+          [
+            452.8,
+            183.9
+          ],
+          [
+            453.7,
+            187.8
+          ],
+          [
+            454.3,
+            191.7
+          ],
+          [
+            454.6,
+            195.7
+          ],
+          [
+            454.3,
+            199.7
+          ],
+          [
+            452.9,
+            203.4
+          ],
+          [
+            451.3,
+            207.1
+          ],
+          [
+            449.4,
+            210.6
+          ],
+          [
+            447.0,
+            213.8
+          ],
+          [
+            444.4,
+            216.9
+          ],
+          [
+            442.0,
+            220.0
+          ],
+          [
+            439.6,
+            223.2
+          ],
+          [
+            437.0,
+            226.2
+          ],
+          [
+            434.0,
+            229.0
+          ],
+          [
+            431.2,
+            231.8
+          ],
+          [
+            428.2,
+            234.4
+          ],
+          [
+            424.8,
+            236.5
+          ],
+          [
+            421.1,
+            238.0
+          ],
+          [
+            417.3,
+            239.1
+          ],
+          [
+            413.4,
+            240.2
+          ],
+          [
+            409.7,
+            241.5
+          ],
+          [
+            405.9,
+            242.8
+          ],
+          [
+            402.1,
+            244.1
+          ],
+          [
+            398.3,
+            245.3
+          ],
+          [
+            394.5,
+            246.6
+          ],
+          [
+            390.7,
+            247.8
+          ],
+          [
+            386.8,
+            248.7
+          ],
+          [
+            383.0,
+            250.0
+          ],
+          [
+            379.2,
+            251.3
+          ],
+          [
+            375.6,
+            252.8
+          ],
+          [
+            371.8,
+            254.3
+          ],
+          [
+            368.2,
+            255.9
+          ],
+          [
+            364.6,
+            257.7
+          ],
+          [
+            361.1,
+            259.6
+          ],
+          [
+            357.5,
+            261.4
+          ],
+          [
+            354.2,
+            263.6
+          ],
+          [
+            350.9,
+            265.9
+          ],
+          [
+            347.7,
+            268.2
+          ],
+          [
+            344.3,
+            270.3
+          ],
+          [
+            340.9,
+            272.5
+          ],
+          [
+            337.4,
+            274.3
+          ],
+          [
+            333.7,
+            276.0
+          ],
+          [
+            330.2,
+            277.8
+          ],
+          [
+            326.4,
+            279.3
+          ],
+          [
+            322.6,
+            280.5
+          ],
+          [
+            318.8,
+            281.5
+          ],
+          [
+            315.0,
+            282.7
+          ],
+          [
+            311.1,
+            283.7
+          ],
+          [
+            307.3,
+            285.0
+          ],
+          [
+            303.4,
+            285.9
+          ],
+          [
+            299.5,
+            286.8
+          ],
+          [
+            295.6,
+            287.5
+          ],
+          [
+            291.7,
+            288.3
+          ],
+          [
+            287.7,
+            288.8
+          ],
+          [
+            283.7,
+            289.4
+          ],
+          [
+            279.8,
+            290.1
+          ],
+          [
+            275.9,
+            290.9
+          ],
+          [
+            271.9,
+            291.5
+          ],
+          [
+            268.0,
+            291.8
+          ],
+          [
+            264.0,
+            292.3
+          ],
+          [
+            260.0,
+            292.6
+          ],
+          [
+            256.0,
+            293.2
+          ],
+          [
+            252.1,
+            293.6
+          ],
+          [
+            248.1,
+            294.0
+          ],
+          [
+            244.1,
+            294.3
+          ],
+          [
+            240.1,
+            294.7
+          ],
+          [
+            236.2,
+            295.3
+          ],
+          [
+            232.2,
+            295.8
+          ],
+          [
+            228.3,
+            296.5
+          ],
+          [
+            224.3,
+            297.3
+          ],
+          [
+            220.4,
+            298.2
+          ],
+          [
+            216.6,
+            299.3
+          ],
+          [
+            212.8,
+            300.4
+          ],
+          [
+            208.9,
+            301.6
+          ],
+          [
+            205.1,
+            302.8
+          ],
+          [
+            201.3,
+            304.0
+          ],
+          [
+            197.5,
+            305.1
+          ],
+          [
+            193.7,
+            306.4
+          ],
+          [
+            189.9,
+            307.6
+          ],
+          [
+            186.1,
+            308.9
+          ],
+          [
+            182.3,
+            310.1
+          ],
+          [
+            178.5,
+            311.3
+          ],
+          [
+            174.6,
+            312.5
+          ],
+          [
+            170.8,
+            313.7
+          ],
+          [
+            167.0,
+            314.9
+          ],
+          [
+            163.2,
+            316.2
+          ],
+          [
+            159.7,
+            318.1
+          ],
+          [
+            156.6,
+            320.6
+          ],
+          [
+            155.6,
+            321.4
+          ]
+        ],
+        "tolerance": 15
+      },
+      "domain": "public-real",
+      "note": "Restored 600x360 input, manual reference path; both endpoint orientations accepted."
+    },
+    {
+      "id": "1025_line",
+      "type": 1025,
+      "image": "tests/fixtures/capability_20261211/meituan/line-connect/001/bg.png",
+      "gap_image": null,
+      "extra": {
+        "kind": "line",
+        "color": "蓝"
+      },
+      "oracle": {
+        "kind": "endpoints",
+        "value": [
+          [
+            90,
+            410
+          ],
+          [
+            410,
+            410
+          ]
+        ],
+        "tolerance": 15
+      },
+      "domain": "public-real",
+      "note": "Manual input correction: source labels blue but its first coordinate270,410 is green. Actual blue dots90,410 and410,410; source retained unmodified."
+    },
+    {
+      "id": "1025_avoid",
+      "type": 1025,
+      "image": "tests/fixtures/capability_20261211/yidun/avoid/001/bg.jpg",
+      "gap_image": "tests/fixtures/capability_20261211/yidun/avoid/001/aux-01.png",
+      "extra": {
+        "kind": "avoid"
+      },
+      "oracle": {
+        "kind": "avoid",
+        "target": [
+          199,
+          129
+        ],
+        "obstacles": [
+          [
+            26,
+            84,
+            31,
+            26
+          ],
+          [
+            78,
+            13,
+            30,
+            26
+          ],
+          [
+            208,
+            43,
+            24,
+            29
+          ],
+          [
+            76,
+            117,
+            24,
+            31
+          ],
+          [
+            122,
+            118,
+            28,
+            28
+          ]
+        ],
+        "tolerance": 15,
+        "radius": 10
+      },
+      "domain": "public-real",
+      "note": "Must match target AND keep dragged-ball center >=10px from obstacle bounding boxes."
+    },
+    {
+      "id": "1027_math_10",
+      "type": 1027,
+      "image": "tests/fixtures/capability_20261211/math/010.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "84"
+      },
+      "domain": "public-synthetic-train-split",
+      "note": "MathCaptcha10k labeled train split; potential prior training overlap, not held-out accuracy."
+    },
+    {
+      "id": "1027_math_11",
+      "type": 1027,
+      "image": "tests/fixtures/capability_20261211/math/011.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "33"
+      },
+      "domain": "public-synthetic-train-split",
+      "note": "MathCaptcha10k labeled train split; potential prior training overlap, not held-out accuracy."
+    },
+    {
+      "id": "1027_math_12",
+      "type": 1027,
+      "image": "tests/fixtures/capability_20261211/math/012.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "69"
+      },
+      "domain": "public-synthetic-train-split",
+      "note": "MathCaptcha10k labeled train split; potential prior training overlap, not held-out accuracy."
+    },
+    {
+      "id": "1027_math_13",
+      "type": 1027,
+      "image": "tests/fixtures/capability_20261211/math/013.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "32"
+      },
+      "domain": "public-synthetic-train-split",
+      "note": "MathCaptcha10k labeled train split; potential prior training overlap, not held-out accuracy."
+    },
+    {
+      "id": "1027_math_14",
+      "type": 1027,
+      "image": "tests/fixtures/capability_20261211/math/014.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "76"
+      },
+      "domain": "public-synthetic-train-split",
+      "note": "MathCaptcha10k labeled train split; potential prior training overlap, not held-out accuracy."
+    },
+    {
+      "id": "1027_math_15",
+      "type": 1027,
+      "image": "tests/fixtures/capability_20261211/math/015.png",
+      "gap_image": null,
+      "extra": {},
+      "oracle": {
+        "kind": "text",
+        "value": "52"
+      },
+      "domain": "public-synthetic-train-split",
+      "note": "MathCaptcha10k labeled train split; potential prior training overlap, not held-out accuracy."
+    },
+    {
+      "id": "1017_geetest_data_uri",
+      "type": 1017,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "diagnostic-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining.",
+      "input_encoding": "data-uri"
+    },
+    {
+      "id": "1017_bilibili_data_uri",
+      "type": 1017,
+      "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "diagnostic-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining.",
+      "input_encoding": "data-uri"
+    },
+    {
+      "id": "1023_geetest_data_uri",
+      "type": 1023,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "diagnostic-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining.",
+      "input_encoding": "data-uri"
+    },
+    {
+      "id": "1023_bilibili_data_uri",
+      "type": 1023,
+      "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "diagnostic-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining.",
+      "input_encoding": "data-uri"
+    },
+    {
+      "id": "1026_geetest_data_uri",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/geetest/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/geetest_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            133,
+            58
+          ],
+          [
+            215,
+            124
+          ],
+          [
+            53,
+            121
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "diagnostic-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining.",
+      "input_encoding": "data-uri"
+    },
+    {
+      "id": "1026_bilibili_data_uri",
+      "type": 1026,
+      "image": "tests/fixtures/capability_20261211/bilibili/icon-click/001/bg.jpg",
+      "gap_image": null,
+      "extra": {
+        "icons": [
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_0.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_1.png"
+          },
+          {
+            "$file": "tests/fixtures/capability_20261211/generated/bilibili_icon_2.png"
+          }
+        ]
+      },
+      "oracle": {
+        "kind": "points",
+        "value": [
+          [
+            98,
+            65
+          ],
+          [
+            254,
+            45
+          ],
+          [
+            114,
+            153
+          ]
+        ],
+        "tolerance": 18,
+        "ordered": true
+      },
+      "domain": "diagnostic-real",
+      "note": "Reference crops exclude caption digits; ordered points manually checked against source. Data URI transport control; same pixels, no retraining.",
+      "input_encoding": "data-uri"
+    }
+  ]
+}

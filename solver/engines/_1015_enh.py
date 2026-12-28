@@ -26,7 +26,11 @@ from . import _text_select_v8 as _T
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_HERE))
-_CKPT = os.path.join(_ROOT, "cnn", "glyphcnn", "glyph_cnn_ep4.pt")
+_CKPTS = [
+    os.path.join(_ROOT, "cnn", "glyphcnn", "glyph_cnn_ft3b.pt"),
+    os.path.join(_ROOT, "cnn", "glyphcnn", "glyph_cnn_ft4.pt"),
+    os.path.join(_ROOT, "cnn", "glyphcnn", "glyph_cnn_ft5.pt"),
+]
 _META_PATH = os.path.join(_ROOT, "cnn", "glyphcnn", "meta_t.json")
 
 _SIZE = 48
@@ -59,19 +63,39 @@ def _build_net(ncls=3755, w=32):
     return GlyphNet()
 
 
+class _GlyphEnsemble:
+    def __init__(self, nets):
+        self.nets = nets
+
+    def eval(self):
+        for net in self.nets:
+            net.eval()
+        return self
+
+    def __call__(self, x):
+        out = self.nets[0](x)
+        for net in self.nets[1:]:
+            out = out + net(x)
+        return out / len(self.nets)
+
+
 def _load():
     global _MODEL, _META
     if _MODEL is None:
         import torch
-        if not os.path.exists(_CKPT):
-            raise FileNotFoundError(_CKPT)
-        ck = torch.load(_CKPT, map_location="cpu")
-        net = _build_net(ncls=ck.get("ncls", 3755))
-        net.load_state_dict(ck["sd"])
-        net.eval()
+        paths = [path for path in _CKPTS if os.path.exists(path)]
+        if not paths:
+            raise FileNotFoundError(_CKPTS[0])
+        nets = []
+        for path in paths:
+            ck = torch.load(path, map_location="cpu")
+            net = _build_net(ncls=ck.get("ncls", 3755))
+            net.load_state_dict(ck["sd"])
+            net.eval()
+            nets.append(net)
         meta = json.load(open(_META_PATH, encoding="utf-8"))
         meta["_cidx"] = {c: i for i, c in enumerate(meta["chars"])}
-        _MODEL = net
+        _MODEL = nets[0] if len(nets) == 1 else _GlyphEnsemble(nets)
         _META = meta
     return _MODEL, _META
 

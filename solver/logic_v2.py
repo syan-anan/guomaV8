@@ -84,6 +84,9 @@ def _pool(ocrs, regions=None):
 
 
 def solve_word_order_v2(img_src, target_phrase=None):
+    if not target_phrase:
+        from solver.idiom import solve_idiom
+        return solve_idiom(img_src)
     img = load_to_cv(img_src)
     if img is None:
         return {"points": [], "error": "image load failed"}
@@ -160,8 +163,20 @@ def solve_spatial_reasoning_v2(img_src, question=None):
         q = _clean_seq(str(question))
         if q:
             hit = [m for m in merged if q in m["text"] or m["text"] in q]
-            if hit:
-                merged = hit
+            merged = hit
+        if "灰" in str(question):
+            hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+            def gray_ink(item):
+                x, y = int(item["cx"]), int(item["cy"])
+                roi = hsv[max(0, y - 18):y + 19, max(0, x - 18):x + 19]
+                ink = roi[:, :, 2] < 200
+                return bool(ink.any() and float((roi[:, :, 1][ink] < 45).mean()) >= 0.8)
+            merged = [m for m in merged if gray_ink(m)]
+    unique = []
+    for m in sorted(merged, key=lambda item: -item["conf"]):
+        if all(math.hypot(m["cx"] - other["cx"], m["cy"] - other["cy"]) >= 10 for other in unique):
+            unique.append(m)
+    merged = unique
     merged.sort(key=lambda m: (m["cy"], m["cx"]))
     points = [{"x": m["cx"], "y": m["cy"], "text": m["text"], "confidence": m["conf"]} for m in merged]
     return {"points": points, "count": len(points), "engine": "logic_v2"}

@@ -1,0 +1,386 @@
+{
+  "frozen": [
+    {
+      "case_id": "1011_no_gap_boundary",
+      "type": 1011,
+      "status": "failed",
+      "cause": "缺少gap，两个无gap检测器都没有有效检测；保留-101，数值oracle仍未匹配。",
+      "next_step": "提供拼图图像或原点；仅有背景无法可靠确定移动距离。",
+      "input": {
+        "id": "1011_no_gap_boundary",
+        "type": 1011,
+        "image": "tests/fixtures/capability_20261211/geetest/slide/001/bg.png",
+        "gap_image": null,
+        "extra": {},
+        "oracle": {
+          "kind": "slide",
+          "value": 118,
+          "tolerance": 5
+        },
+        "domain": "diagnostic-real",
+        "note": "Missing optional gap must infer visible distance or reject; silent 10px is wrong."
+      },
+      "actual": {
+        "code": -101,
+        "message": "long slider requires gap image; distance was not detected",
+        "type": 1011,
+        "name": "长滑块专用",
+        "data": {
+          "code": -101,
+          "error": "long slider requires gap image; distance was not detected"
+        },
+        "conf": 0.0,
+        "cost_ms": 4.3
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1011_no_gap_boundary"
+    },
+    {
+      "case_id": "1016_semantic_bus",
+      "type": 1016,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1016_semantic_bus",
+        "type": 1016,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1016,
+        "name": "极验-四代点过",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 5764.9
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1016_semantic_bus"
+    },
+    {
+      "case_id": "1018_semantic_bus",
+      "type": 1018,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1018_semantic_bus",
+        "type": 1018,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1018,
+        "name": "极验-四代九宫格",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 5828.3
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1018_semantic_bus"
+    },
+    {
+      "case_id": "1019_semantic_bus",
+      "type": 1019,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1019_semantic_bus",
+        "type": 1019,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1019,
+        "name": "极验-三代九宫格",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 2626.5
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1019_semantic_bus"
+    },
+    {
+      "case_id": "1026_semantic_bus",
+      "type": 1026,
+      "status": "dependency-blocked",
+      "cause": "默认模型图像探针HTTP404 cc_switch_upstream_error；目录模型gpt-6.1-sol图像探针HTTP403 client_not_allowed。",
+      "next_step": "当前客户端取得可调用的图像模型与端点后，复验四个语义入口；未绕过403或更改代理。",
+      "input": {
+        "id": "1026_semantic_bus",
+        "type": 1026,
+        "image": "tests/fixtures/capability_20261211/recaptcha/grid-independent/001/bg.jpg",
+        "gap_image": null,
+        "extra": {
+          "target": "公交车"
+        },
+        "oracle": {
+          "kind": "grid",
+          "value": [
+            3,
+            4,
+            5
+          ],
+          "width": 308,
+          "height": 308
+        },
+        "domain": "public-real",
+        "note": "Manual input review: buses in cells3,4,5. Semantic route requires external VLM."
+      },
+      "actual": {
+        "code": -502,
+        "message": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error",
+        "type": 1026,
+        "name": "趣味-图文组合点选",
+        "data": {
+          "code": -502,
+          "error": "VLM 请求失败 (HTTP 404): cc_switch_upstream_error"
+        },
+        "conf": 0.0,
+        "cost_ms": 5352.4
+      },
+      "measure": null,
+      "evidence": "logs/repair2_20261211/final2/results.json#1026_semantic_bus"
+    }
+  ],
+  "independent": [
+    {
+      "kind": "OCR independent control",
+      "record": {
+        "id": 3,
+        "type": 1001,
+        "font": "consola.ttf",
+        "truth": "jWl1r",
+        "before": "jw1r",
+        "after": "jw1r",
+        "regressed": false,
+        "gained": false
+      },
+      "next_step": "补触字分割、大小写证据与独立字体域；控制集不能当线上准确率。"
+    },
+    {
+      "kind": "OCR independent control",
+      "record": {
+        "id": 9,
+        "type": 1001,
+        "font": "times.ttf",
+        "truth": "6I9nF",
+        "before": "6I9HF",
+        "after": "6I9HF",
+        "regressed": false,
+        "gained": false
+      },
+      "next_step": "补触字分割、大小写证据与独立字体域；控制集不能当线上准确率。"
+    },
+    {
+      "kind": "OCR independent control",
+      "record": {
+        "id": 11,
+        "type": 1003,
+        "font": "consola.ttf",
+        "truth": "WbYmk",
+        "before": "WbYmK",
+        "after": "WbYmK",
+        "regressed": false,
+        "gained": false
+      },
+      "next_step": "补触字分割、大小写证据与独立字体域；控制集不能当线上准确率。"
+    },
+    {
+      "kind": "OCR independent control",
+      "record": {
+        "id": 12,
+        "type": 1001,
+        "font": "arial.ttf",
+        "truth": "geglI",
+        "before": "gegl",
+        "after": "gegl",
+        "regressed": false,
+        "gained": false
+      },
+      "next_step": "补触字分割、大小写证据与独立字体域；控制集不能当线上准确率。"
+    },
+    {
+      "kind": "OCR independent control",
+      "record": {
+        "id": 21,
+        "type": 1001,
+        "font": "times.ttf",
+        "truth": "TBOuD",
+        "before": "TCU9",
+        "after": "TCU9",
+        "regressed": false,
+        "gained": false
+      },
+      "next_step": "补触字分割、大小写证据与独立字体域；控制集不能当线上准确率。"
+    },
+    {
+      "kind": "OCR independent control",
+      "record": {
+        "id": 23,
+        "type": 1003,
+        "font": "consola.ttf",
+        "truth": "QBDvj",
+        "before": "QBDVJ",
+        "after": "QBDvJ",
+        "regressed": false,
+        "gained": false
+      },
+      "next_step": "补触字分割、大小写证据与独立字体域；控制集不能当线上准确率。"
+    },
+    {
+      "kind": "overlap independent control",
+      "record": {
+        "index": 0,
+        "text": "春山云",
+        "overlay": true,
+        "result": null,
+        "truths": [
+          [
+            50.0,
+            52.5
+          ],
+          [
+            155.0,
+            124.0
+          ],
+          [
+            268.0,
+            57.5
+          ]
+        ],
+        "error": null,
+        "matched": false,
+        "rejected": true
+      },
+      "next_step": "扩候选召回和遮挡域，当前拒绝未计入通过。"
+    },
+    {
+      "kind": "overlap independent control",
+      "record": {
+        "index": 1,
+        "text": "江湖月",
+        "overlay": true,
+        "result": null,
+        "truths": [
+          [
+            50.0,
+            52.0
+          ],
+          [
+            155.0,
+            124.0
+          ],
+          [
+            268.0,
+            58.0
+          ]
+        ],
+        "error": null,
+        "matched": false,
+        "rejected": true
+      },
+      "next_step": "扩候选召回和遮挡域，当前拒绝未计入通过。"
+    },
+    {
+      "kind": "duplicate character order",
+      "total": 6,
+      "ordered_passed": 5,
+      "visually_equivalent_passed": 6,
+      "next_step": "百发百中两个百按左到右，与随机插入顺序不同；保留原始失败。"
+    },
+    {
+      "kind": "rotation cold-start latency and angle margin",
+      "elapsed_ms": 51757.8,
+      "measure": {
+        "actual": 65.5,
+        "expected": 60,
+        "error": 5.5,
+        "tolerance": 6
+      },
+      "earlier_timeout": "logs/repair2_20261211/final2/before_followup/type_1009.jsonl",
+      "batch4_timeout": "logs/repair2_20261211/rotation_api_batch4.jsonl",
+      "next_step": "维持原55秒期限；当前51.76秒余量小，角度65.5对60±6也近边界，需独立旋转图及实际负载复验。"
+    },
+    {
+      "kind": "gesture tolerance margin",
+      "measure": {
+        "endpoints": [
+          [
+            147.0,
+            327.4
+          ],
+          [
+            226.0,
+            128.2
+          ]
+        ],
+        "path_points": 151,
+        "endpoint_error": 10.486181383134658,
+        "path_hausdorff_px": 14.995799411835286
+      },
+      "next_step": "14.996px接近15px，需扩独立细管、弯曲、端帽图后继续改进。"
+    }
+  ]
+}

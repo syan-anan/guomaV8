@@ -43,6 +43,13 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "info")
 CACHE_LIMIT = int(os.getenv("CACHE_LIMIT", "1000"))
 INFER_TIMEOUT = int(os.getenv("INFER_TIMEOUT", "120000"))  # VLM 逐格型（1016/1018 target）单请求 27 次模型调用，30s 不够
 RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "120"))
+INFER_WORKERS = max(1, int(os.getenv("INFER_WORKERS", "2")))
+INFER_QUEUE_LIMIT = max(0, int(os.getenv("INFER_QUEUE_LIMIT", "2")))
+CPU_THREADS = max(1, int(os.getenv("CPU_THREADS", "2")))
+PRELOAD_MODE = os.getenv("PRELOAD_MODE", "core").lower()
+
+for _thread_var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[_thread_var] = str(CPU_THREADS)
 
 # 全局偏移补偿（单位：像素）。键为 type_code 或 "default"。
 # 例：{"default": [0, 0], "1005": [2, -1]}

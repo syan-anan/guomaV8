@@ -5,6 +5,8 @@ __pycache__/
 .Python
 .git
 .gitignore
+.venv/
+venv/
 .env
 logs/
 __cache/*
@@ -17,7 +19,7 @@ projects/
 bench_tool/
 xunlian2/
 reports/
-tools/
+tests/
 _real/
 dist/
 *.har

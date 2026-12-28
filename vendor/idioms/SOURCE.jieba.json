@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/fxsjy/jieba",
+  "ref": "master",
+  "immutable_commit": null,
+  "fetched": "2026-12-11",
+  "source": "jieba/dict.txt",
+  "source_sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+  "entries": 28289,
+  "frequency_sha256": "3e46e9465264bb194a855f3eb1b96fa6834b724b1421ef754dbcfebccdfbadfd",
+  "license": "MIT",
+  "use": "Prior for idioms with identical visible character multisets."
+}

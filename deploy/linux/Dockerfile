@@ -12,7 +12,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libglib2.0-0 libgomp1 ca-certificates \
+ && apt-get install -y --no-install-recommends libglib2.0-0 libgomp1 ca-certificates fonts-wqy-microhei \
  && rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man /usr/share/locale
 
 COPY --from=py /usr/local /usr/local
@@ -23,13 +23,14 @@ RUN rm -rf /usr/local/include /usr/local/lib/python3.12/idlelib \
 WORKDIR /app
 
 COPY deploy/linux/requirements-linux.txt /app/requirements-linux.txt
-COPY run.py config.py VERSION /app/
+COPY run.py config.py VERSION models.manifest.json /app/
 COPY api /app/api
+COPY tools /app/tools
 COPY deploy/linux/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 15666
 HEALTHCHECK --interval=30s --timeout=5s --start-period=600s --retries=3 \
-  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:15666/health',timeout=3).status==200 else 1)"
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:15666/ready',timeout=3).status==200 else 1)"
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

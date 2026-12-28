@@ -577,7 +577,7 @@ def _get_fallback_model(type_code, beta=None):
 def _fallback_text(raw, type_code):
     """Rescue low-confidence cases without letting the second engine drive normal traffic."""
     try:
-        result = str(_get_fallback_model(type_code).classification(raw)).strip().upper()
+        result = str(_get_fallback_model(type_code).classification(raw)).strip()
         if type_code == 1002:
             return "".join(c for c in result if c.isdigit())
         if type_code == 1003:

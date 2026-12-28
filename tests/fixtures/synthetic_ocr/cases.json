@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "synthetic_smoke_not_real_accuracy",
+  "seed": 20261211,
+  "font_families": [
+    "C:\\Windows\\Fonts\\arialbd.ttf",
+    "C:\\Windows\\Fonts\\segoeuib.ttf"
+  ],
+  "cases": [
+    {
+      "type": 1002,
+      "image": "ocr_01.png",
+      "answer": "261211",
+      "sha256": "aade14550ac7ced8badecf2a55958a51d007f0db2d2180542e1af1a6844ef31d",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "261211",
+      "baseline_code": 0,
+      "known_failure": false
+    },
+    {
+      "type": 1002,
+      "image": "ocr_02.png",
+      "answer": "269130",
+      "sha256": "a7054842ce8d0e534a2aa6baa41b4457abc0f5e00b4d222da53cbb442e8d49c9",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "26930",
+      "baseline_code": 0,
+      "known_failure": true
+    },
+    {
+      "type": 1002,
+      "image": "ocr_03.png",
+      "answer": "277049",
+      "sha256": "0274c5004ced65ac91f2aa524944c2ebc927963190fc09855268dc1dca41ce81",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "277049",
+      "baseline_code": 0,
+      "known_failure": false
+    },
+    {
+      "type": 1002,
+      "image": "ocr_04.png",
+      "answer": "284968",
+      "sha256": "6897a71f2db2b88c8bac70614e3e2bae42c7a9728ca860e296b7ea1839a9b41c",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "284968",
+      "baseline_code": 0,
+      "known_failure": false
+    },
+    {
+      "type": 1002,
+      "image": "ocr_05.png",
+      "answer": "292887",
+      "sha256": "70f147a7e82b64979eac8caaf5975a279bd8ca7ddf9a893d06e0d3cd01f1e6d0",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "292887",
+      "baseline_code": 0,
+      "known_failure": false
+    },
+    {
+      "type": 1002,
+      "image": "ocr_06.png",
+      "answer": "300806",
+      "sha256": "9022aaf4cd2fd3d8440aa3ee02ca2b562cfee55c76abe530ccc4dd186761dace",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "300806",
+      "baseline_code": 0,
+      "known_failure": false
+    },
+    {
+      "type": 1002,
+      "image": "ocr_07.png",
+      "answer": "308725",
+      "sha256": "b2951ee7bd9f6abcd7f092c4ede644e087c297f0d49fbc1105ec8f09b4c22866",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "308725",
+      "baseline_code": 0,
+      "known_failure": false
+    },
+    {
+      "type": 1002,
+      "image": "ocr_08.png",
+      "answer": "316644",
+      "sha256": "5c57a96d9559743aef4c24de2460fc4045ff81b0603877e3c06e169c9f47236f",
+      "generated": true,
+      "accuracy_claim": false,
+      "baseline_text": "3166",
+      "baseline_code": 0,
+      "known_failure": true
+    }
+  ],
+  "baseline": {
+    "api": "D20 before upgrade",
+    "ocr_source": "unchanged D20 solver.ocr",
+    "ground_truth_exact": 6,
+    "total": 8,
+    "known_failures_retained": true
+  }
+}

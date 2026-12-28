@@ -3,9 +3,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: syandav8:d20
+    image: syandav8:d21
     container_name: captcha-solver
     restart: unless-stopped
+    mem_limit: 4g
+    cpus: 2.0
     ports:
       - "15666:15666"
     environment:
@@ -13,6 +15,10 @@ services:
       PORT: "15666"
       INFER_TIMEOUT: "120000"
       LOG_LEVEL: "info"
+      CPU_THREADS: "2"
+      INFER_WORKERS: "2"
+      INFER_QUEUE_LIMIT: "2"
+      PRELOAD_MODE: "core"
     volumes:
       - ./logs:/app/logs
 

@@ -23,7 +23,7 @@ RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         libglib2.0-0 libsm6 libxext6 libxrender1 libgomp1 libgl1 \
-        ca-certificates; \
+        ca-certificates fonts-wqy-microhei; \
     rm -rf /var/lib/apt/lists/*
 
 # pip 需要认识 manylinux_2_28 标签
@@ -47,6 +47,6 @@ COPY . .
 EXPOSE 15666
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=3 \
-    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:15666/health',timeout=5).status==200 else 1)" || exit 1
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:15666/ready',timeout=5).status==200 else 1)" || exit 1
 
 CMD ["python", "run.py"]
