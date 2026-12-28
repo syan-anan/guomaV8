@@ -26,3 +26,9 @@ Thumbs.db
 # GitHub 100MB 单文件限制：1009 CLIP 视觉模型只入库 part00/part01，本地单文件不入库
 cnn/rot1009_clip_visual_fp16.pt
 
+
+# ---- self-contained runtime: large binaries ship as .partNN shards (see runtime/split_manifest.json, runtime/join.py) ----
+runtime/site-packages/torch/lib/torch_cpu.dll
+runtime/site-packages/cv2/cv2.pyd
+runtime/site-packages/ddddocr/common.onnx
+runtime/**/*.joining

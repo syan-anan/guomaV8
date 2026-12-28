@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "site-packages/torch/lib/torch_cpu.dll",
+      "size": 309509120,
+      "sha256": "844ee58a0dd98ed80a7c0f732e478f01f22533958ae66269d12b87b5023da225",
+      "parts": [
+        "site-packages/torch/lib/torch_cpu.dll.part00",
+        "site-packages/torch/lib/torch_cpu.dll.part01",
+        "site-packages/torch/lib/torch_cpu.dll.part02",
+        "site-packages/torch/lib/torch_cpu.dll.part03",
+        "site-packages/torch/lib/torch_cpu.dll.part04",
+        "site-packages/torch/lib/torch_cpu.dll.part05",
+        "site-packages/torch/lib/torch_cpu.dll.part06",
+        "site-packages/torch/lib/torch_cpu.dll.part07"
+      ]
+    },
+    {
+      "path": "site-packages/cv2/cv2.pyd",
+      "size": 86293504,
+      "sha256": "f1e76ab01cf4d33af780adf8ada1a26c5eaeecc55d2cbe8a5e288195e8f9b0dd",
+      "parts": [
+        "site-packages/cv2/cv2.pyd.part00",
+        "site-packages/cv2/cv2.pyd.part01",
+        "site-packages/cv2/cv2.pyd.part02"
+      ]
+    },
+    {
+      "path": "site-packages/ddddocr/common.onnx",
+      "size": 54088400,
+      "sha256": "33b5cd351ee94e73a6bf8fa18c415ed8b819b3ffd342e267c30d8ad8334e34e8",
+      "parts": [
+        "site-packages/ddddocr/common.onnx.part00",
+        "site-packages/ddddocr/common.onnx.part01"
+      ]
+    }
+  ]
+}

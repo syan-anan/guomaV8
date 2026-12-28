@@ -1,17 +1,22 @@
-﻿@echo off
+@echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
 
-REM === syandaV8 Windows Launcher ===
+REM === syandaV8 Windows Launcher (self-contained runtime) ===
 cd /d "%~dp0"
 
-REM Create venv if missing
-if not exist ".venv\Scripts\python.exe" (
-    echo Creating virtual environment...
-    python -m venv .venv
-    .venv\Scripts\python.exe -m pip install --upgrade pip
-    echo Installing dependencies...
-    .venv\Scripts\python.exe -m pip install -r requirements.txt
+if not exist "runtime\python\python.exe" (
+    echo [ERROR] runtime\python\python.exe missing.
+    pause >nul
+    exit /b 1
+)
+
+rem Rejoin split large runtime files when starting from a GitHub clone.
+"runtime\python\python.exe" -X utf8 runtime\join.py
+if errorlevel 1 (
+    echo [ERROR] runtime join failed.
+    pause >nul
+    exit /b 1
 )
 
 REM Load .env vars
@@ -26,10 +31,13 @@ if exist ".env" (
 if not defined PORT set PORT=15666
 if not defined HOST set HOST=0.0.0.0
 
-echo syandaV8 D18 on !HOST!:!PORT!
+set "PYTHONNOUSERSITE=1"
+set "PYTHONPATH=%~dp0runtime\site-packages"
+
+echo syandaV8 D21 on !HOST!:!PORT!
 echo Checking solver registry...
 
-.venv\Scripts\python.exe run.py
+"runtime\python\python.exe" -X utf8 -s run.py
 
 echo.
 echo Service stopped.
